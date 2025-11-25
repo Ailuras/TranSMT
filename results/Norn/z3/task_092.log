@@ -1,0 +1,100 @@
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-997.smt2
+START: 2025-11-25 14:00:40
+END: 2025-11-25 14:00:40
+DURATION_SEC: 0.078
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-998.smt2
+START: 2025-11-25 14:00:40
+END: 2025-11-25 14:00:40
+DURATION_SEC: 0.094
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-999.smt2
+START: 2025-11-25 14:00:40
+END: 2025-11-25 14:00:40
+DURATION_SEC: 0.055
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-0.smt2
+START: 2025-11-25 14:00:40
+END: 2025-11-25 14:00:40
+DURATION_SEC: 0.035
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-10.smt2
+START: 2025-11-25 14:00:40
+END: 2025-11-25 14:00:40
+DURATION_SEC: 0.102
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-12.smt2
+START: 2025-11-25 14:00:40
+END: 2025-11-25 14:00:41
+DURATION_SEC: 0.113
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-14.smt2
+START: 2025-11-25 14:00:41
+END: 2025-11-25 14:00:41
+DURATION_SEC: 0.048
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-19.smt2
+START: 2025-11-25 14:00:41
+END: 2025-11-25 14:00:41
+DURATION_SEC: 0.059
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-2.smt2
+START: 2025-11-25 14:00:41
+END: 2025-11-25 14:00:41
+DURATION_SEC: 0.066
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-21.smt2
+START: 2025-11-25 14:00:41
+END: 2025-11-25 14:00:41
+DURATION_SEC: 0.041
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+

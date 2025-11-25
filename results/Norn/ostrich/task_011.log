@@ -1,0 +1,100 @@
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-16.smt2
+START: 2025-11-25 15:43:50
+END: 2025-11-25 15:43:52
+DURATION_SEC: 2.059
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-18.smt2
+START: 2025-11-25 15:43:52
+END: 2025-11-25 15:43:53
+DURATION_SEC: 1.719
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-19.smt2
+START: 2025-11-25 15:43:53
+END: 2025-11-25 15:43:55
+DURATION_SEC: 1.690
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-2.smt2
+START: 2025-11-25 15:43:55
+END: 2025-11-25 15:43:57
+DURATION_SEC: 1.596
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-20.smt2
+START: 2025-11-25 15:43:57
+END: 2025-11-25 15:43:58
+DURATION_SEC: 1.566
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-21.smt2
+START: 2025-11-25 15:43:58
+END: 2025-11-25 15:44:00
+DURATION_SEC: 1.819
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-22.smt2
+START: 2025-11-25 15:44:00
+END: 2025-11-25 15:44:01
+DURATION_SEC: 1.234
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-23.smt2
+START: 2025-11-25 15:44:01
+END: 2025-11-25 15:44:03
+DURATION_SEC: 1.309
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-24.smt2
+START: 2025-11-25 15:44:03
+END: 2025-11-25 15:44:05
+DURATION_SEC: 1.790
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-25.smt2
+START: 2025-11-25 15:44:05
+END: 2025-11-25 15:44:08
+DURATION_SEC: 2.886
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+

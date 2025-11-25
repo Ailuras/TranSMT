@@ -1,0 +1,100 @@
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-890.smt2
+START: 2025-11-25 15:50:41
+END: 2025-11-25 15:50:43
+DURATION_SEC: 2.252
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-892.smt2
+START: 2025-11-25 15:50:43
+END: 2025-11-25 15:50:47
+DURATION_SEC: 3.945
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-893.smt2
+START: 2025-11-25 15:50:47
+END: 2025-11-25 15:50:52
+DURATION_SEC: 5.213
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-894.smt2
+START: 2025-11-25 15:50:53
+END: 2025-11-25 15:50:58
+DURATION_SEC: 5.053
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-895.smt2
+START: 2025-11-25 15:50:58
+END: 2025-11-25 15:51:00
+DURATION_SEC: 2.528
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-897.smt2
+START: 2025-11-25 15:51:00
+END: 2025-11-25 15:51:05
+DURATION_SEC: 4.632
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-898.smt2
+START: 2025-11-25 15:51:05
+END: 2025-11-25 15:51:10
+DURATION_SEC: 4.698
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-899.smt2
+START: 2025-11-25 15:51:10
+END: 2025-11-25 15:51:15
+DURATION_SEC: 4.959
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-90.smt2
+START: 2025-11-25 15:51:15
+END: 2025-11-25 15:51:22
+DURATION_SEC: 7.309
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-900.smt2
+START: 2025-11-25 15:51:22
+END: 2025-11-25 15:51:29
+DURATION_SEC: 6.863
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+

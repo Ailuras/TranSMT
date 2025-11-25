@@ -1,0 +1,100 @@
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-133.smt2
+START: 2025-11-25 15:38:25
+END: 2025-11-25 15:39:25
+DURATION_SEC: 60.074
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+cvc5 interrupted by SIGTERM.
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-134.smt2
+START: 2025-11-25 15:39:25
+END: 2025-11-25 15:39:25
+DURATION_SEC: 0.065
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-135.smt2
+START: 2025-11-25 15:39:25
+END: 2025-11-25 15:39:25
+DURATION_SEC: 0.077
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-136.smt2
+START: 2025-11-25 15:39:25
+END: 2025-11-25 15:39:25
+DURATION_SEC: 0.055
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-137.smt2
+START: 2025-11-25 15:39:25
+END: 2025-11-25 15:39:25
+DURATION_SEC: 0.056
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-138.smt2
+START: 2025-11-25 15:39:25
+END: 2025-11-25 15:39:25
+DURATION_SEC: 0.064
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-139.smt2
+START: 2025-11-25 15:39:25
+END: 2025-11-25 15:40:25
+DURATION_SEC: 60.052
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+cvc5 interrupted by SIGTERM.
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-14.smt2
+START: 2025-11-25 15:40:26
+END: 2025-11-25 15:40:26
+DURATION_SEC: 0.065
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-140.smt2
+START: 2025-11-25 15:40:26
+END: 2025-11-25 15:40:26
+DURATION_SEC: 0.084
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-141.smt2
+START: 2025-11-25 15:40:26
+END: 2025-11-25 15:40:26
+DURATION_SEC: 0.118
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+

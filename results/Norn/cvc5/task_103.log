@@ -1,0 +1,70 @@
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-87.smt2
+START: 2025-11-25 15:39:26
+END: 2025-11-25 15:39:26
+DURATION_SEC: 0.065
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-89.smt2
+START: 2025-11-25 15:39:26
+END: 2025-11-25 15:40:26
+DURATION_SEC: 60.065
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+cvc5 interrupted by SIGTERM.
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-90.smt2
+START: 2025-11-25 15:40:26
+END: 2025-11-25 15:41:26
+DURATION_SEC: 60.042
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+cvc5 interrupted by SIGTERM.
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-91.smt2
+START: 2025-11-25 15:41:26
+END: 2025-11-25 15:41:26
+DURATION_SEC: 0.027
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-94.smt2
+START: 2025-11-25 15:41:26
+END: 2025-11-25 15:41:26
+DURATION_SEC: 0.039
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-96.smt2
+START: 2025-11-25 15:41:26
+END: 2025-11-25 15:41:26
+DURATION_SEC: 0.055
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-98.smt2
+START: 2025-11-25 15:41:26
+END: 2025-11-25 15:41:26
+DURATION_SEC: 0.028
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+

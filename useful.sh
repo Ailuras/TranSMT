@@ -47,3 +47,8 @@ python experiments/analysis_solve.py \
 python scripts/preprocess_0321.py test/test.smt2 test/after.smt2
 
 ./trace.sh 1 0 test/after.smt2
+
+./scripts/batch/batch.sh -s z3 -i benchmarks/2015-Norn -o results/Norn/z3 -g 10
+./scripts/batch/batch.sh -s cvc5 -i benchmarks/2015-Norn -o results/Norn/cvc5 -g 10
+./scripts/batch/batch.sh -s ostrich -i benchmarks/2015-Norn -o results/Norn/ostrich -g 10
+./scripts/batch/batch.sh -s z3-noodler -i benchmarks/2015-Norn -o results/Norn/z3-noodler -g 10

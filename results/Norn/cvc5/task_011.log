@@ -1,0 +1,100 @@
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-16.smt2
+START: 2025-11-25 15:29:51
+END: 2025-11-25 15:29:51
+DURATION_SEC: 0.055
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-18.smt2
+START: 2025-11-25 15:29:51
+END: 2025-11-25 15:30:52
+DURATION_SEC: 60.035
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+cvc5 interrupted by SIGTERM.
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-19.smt2
+START: 2025-11-25 15:30:52
+END: 2025-11-25 15:31:52
+DURATION_SEC: 60.055
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+cvc5 interrupted by SIGTERM.
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-2.smt2
+START: 2025-11-25 15:31:52
+END: 2025-11-25 15:31:52
+DURATION_SEC: 0.061
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-20.smt2
+START: 2025-11-25 15:31:52
+END: 2025-11-25 15:31:52
+DURATION_SEC: 0.144
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-21.smt2
+START: 2025-11-25 15:31:52
+END: 2025-11-25 15:32:52
+DURATION_SEC: 60.084
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+cvc5 interrupted by SIGTERM.
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-22.smt2
+START: 2025-11-25 15:32:52
+END: 2025-11-25 15:32:52
+DURATION_SEC: 0.056
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-23.smt2
+START: 2025-11-25 15:32:52
+END: 2025-11-25 15:33:52
+DURATION_SEC: 60.077
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+cvc5 interrupted by SIGTERM.
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-24.smt2
+START: 2025-11-25 15:33:52
+END: 2025-11-25 15:33:52
+DURATION_SEC: 0.061
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-25.smt2
+START: 2025-11-25 15:33:52
+END: 2025-11-25 15:33:52
+DURATION_SEC: 0.091
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+

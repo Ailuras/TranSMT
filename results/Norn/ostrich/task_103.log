@@ -1,0 +1,70 @@
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-87.smt2
+START: 2025-11-25 15:52:11
+END: 2025-11-25 15:52:14
+DURATION_SEC: 2.857
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-89.smt2
+START: 2025-11-25 15:52:14
+END: 2025-11-25 15:52:16
+DURATION_SEC: 1.914
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-90.smt2
+START: 2025-11-25 15:52:16
+END: 2025-11-25 15:52:19
+DURATION_SEC: 3.248
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-91.smt2
+START: 2025-11-25 15:52:19
+END: 2025-11-25 15:52:21
+DURATION_SEC: 2.458
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-94.smt2
+START: 2025-11-25 15:52:21
+END: 2025-11-25 15:52:24
+DURATION_SEC: 3.037
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-96.smt2
+START: 2025-11-25 15:52:24
+END: 2025-11-25 15:52:26
+DURATION_SEC: 1.872
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-98.smt2
+START: 2025-11-25 15:52:26
+END: 2025-11-25 15:52:28
+DURATION_SEC: 1.511
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+

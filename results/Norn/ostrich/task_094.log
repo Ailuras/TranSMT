@@ -1,0 +1,100 @@
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-6.smt2
+START: 2025-11-25 15:51:39
+END: 2025-11-25 15:51:41
+DURATION_SEC: 2.052
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-65.smt2
+START: 2025-11-25 15:51:41
+END: 2025-11-25 15:51:43
+DURATION_SEC: 1.995
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-70.smt2
+START: 2025-11-25 15:51:43
+END: 2025-11-25 15:51:45
+DURATION_SEC: 1.675
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/Levenshtein/norn-benchmark-84.smt2
+START: 2025-11-25 15:51:45
+END: 2025-11-25 15:51:47
+DURATION_SEC: 1.956
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-0.smt2
+START: 2025-11-25 15:51:47
+END: 2025-11-25 15:51:49
+DURATION_SEC: 1.772
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-1.smt2
+START: 2025-11-25 15:51:49
+END: 2025-11-25 15:51:51
+DURATION_SEC: 1.786
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-10.smt2
+START: 2025-11-25 15:51:51
+END: 2025-11-25 15:51:53
+DURATION_SEC: 1.847
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-100.smt2
+START: 2025-11-25 15:51:53
+END: 2025-11-25 15:51:54
+DURATION_SEC: 1.766
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-102.smt2
+START: 2025-11-25 15:51:54
+END: 2025-11-25 15:51:56
+DURATION_SEC: 1.955
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-103.smt2
+START: 2025-11-25 15:51:56
+END: 2025-11-25 15:52:00
+DURATION_SEC: 3.464
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+

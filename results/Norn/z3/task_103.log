@@ -1,0 +1,68 @@
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-87.smt2
+START: 2025-11-25 14:02:41
+END: 2025-11-25 14:02:41
+DURATION_SEC: 0.302
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-89.smt2
+START: 2025-11-25 14:02:41
+END: 2025-11-25 14:03:41
+DURATION_SEC: 60.180
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-90.smt2
+START: 2025-11-25 14:03:41
+END: 2025-11-25 14:04:41
+DURATION_SEC: 60.138
+STATUS: ERROR
+EXIT_CODE: 143
+-----------------------------------------------------------
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-91.smt2
+START: 2025-11-25 14:04:41
+END: 2025-11-25 14:04:41
+DURATION_SEC: 0.059
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-94.smt2
+START: 2025-11-25 14:04:41
+END: 2025-11-25 14:04:41
+DURATION_SEC: 0.069
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-96.smt2
+START: 2025-11-25 14:04:41
+END: 2025-11-25 14:04:42
+DURATION_SEC: 0.032
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-98.smt2
+START: 2025-11-25 14:04:42
+END: 2025-11-25 14:04:42
+DURATION_SEC: 0.025
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
