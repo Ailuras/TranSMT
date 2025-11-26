@@ -1,0 +1,120 @@
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-144.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:23
+END: 2025-11-26 20:57:23
+DURATION_SEC: 0.090
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-145.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:23
+END: 2025-11-26 20:57:23
+DURATION_SEC: 0.055
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-146.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:23
+END: 2025-11-26 20:57:23
+DURATION_SEC: 0.032
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-147.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:23
+END: 2025-11-26 20:57:23
+DURATION_SEC: 0.044
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-148.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:23
+END: 2025-11-26 20:57:23
+DURATION_SEC: 0.070
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-149.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:23
+END: 2025-11-26 20:57:23
+DURATION_SEC: 0.069
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-14.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:23
+END: 2025-11-26 20:57:23
+DURATION_SEC: 0.036
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-151.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:23
+END: 2025-11-26 20:57:24
+DURATION_SEC: 0.391
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-152.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:24
+END: 2025-11-26 20:57:24
+DURATION_SEC: 0.145
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-153.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:57:24
+END: 2025-11-26 20:57:24
+DURATION_SEC: 0.041
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+

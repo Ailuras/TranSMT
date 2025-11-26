@@ -1,6 +1,6 @@
 # collect.py（用例收集）
 
-基于 `scripts/report/aggregate.py` 生成的 Excel（`Results` 工作表），按一致性或指定求解器的结果筛选用例，并复制对应的 `file` 路径。去掉了体积/数量/展平等附加功能，保持精简。
+基于 `scripts/report/aggregate.py` 生成的 Excel（`Results` 工作表），按一致性或指定求解器的结果筛选用例，并复制对应的 `path + filename`。去掉了体积/数量/展平等附加功能，保持精简。
 
 求解器表达式支持：
 - AND：`+`、`&`、`&&`、`and`

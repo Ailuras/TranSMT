@@ -1,0 +1,120 @@
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-51.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:29
+END: 2025-11-26 20:56:29
+DURATION_SEC: 0.212
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-521.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:30
+END: 2025-11-26 20:56:30
+DURATION_SEC: 0.626
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-522.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:30
+END: 2025-11-26 20:56:31
+DURATION_SEC: 0.531
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-523.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:31
+END: 2025-11-26 20:56:31
+DURATION_SEC: 0.319
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-524.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:31
+END: 2025-11-26 20:56:32
+DURATION_SEC: 0.530
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-525.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:32
+END: 2025-11-26 20:56:32
+DURATION_SEC: 0.551
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-529.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:32
+END: 2025-11-26 20:56:33
+DURATION_SEC: 0.534
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-530.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:33
+END: 2025-11-26 20:56:34
+DURATION_SEC: 0.694
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-531.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:34
+END: 2025-11-26 20:56:34
+DURATION_SEC: 0.230
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-532.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:34
+END: 2025-11-26 20:56:35
+DURATION_SEC: 0.900
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+

@@ -1,0 +1,120 @@
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-225.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:08
+END: 2025-11-26 20:56:08
+DURATION_SEC: 0.051
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-226.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:08
+END: 2025-11-26 20:56:08
+DURATION_SEC: 0.042
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-227.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:08
+END: 2025-11-26 20:56:08
+DURATION_SEC: 0.053
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-228.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:08
+END: 2025-11-26 20:56:08
+DURATION_SEC: 0.316
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-229.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:08
+END: 2025-11-26 20:56:08
+DURATION_SEC: 0.057
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-22.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:08
+END: 2025-11-26 20:56:08
+DURATION_SEC: 0.035
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-230.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:08
+END: 2025-11-26 20:56:09
+DURATION_SEC: 0.056
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-231.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:09
+END: 2025-11-26 20:56:09
+DURATION_SEC: 0.047
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-232.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:09
+END: 2025-11-26 20:56:09
+DURATION_SEC: 0.056
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-233.smt2
+TIMEOUT: 60s
+START: 2025-11-26 20:56:09
+END: 2025-11-26 20:56:09
+DURATION_SEC: 0.056
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+

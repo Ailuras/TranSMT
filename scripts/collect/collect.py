@@ -2,8 +2,8 @@
 """Collect SMT examples from the aggregate Excel report.
 
 Works with the output of scripts/report/aggregate.py. Supports filtering by
-consistency and/or solver results (AND/OR expressions). Matching rows' `file`
-paths are copied to the output directory.
+consistency and/or solver results (AND/OR expressions). Matching rows'
+`path` + `filename` are joined and copied to the output directory.
 """
 
 from __future__ import annotations
@@ -118,9 +118,10 @@ def collect_file_paths(
             for idx, cell in enumerate(worksheet[1], start=1)
             if cell.value
         }
-        file_col = headers.get("file")
-        if file_col is None:
-            print("error: 'file' column not found in Results sheet", file=sys.stderr)
+        path_col = headers.get("path")
+        filename_col = headers.get("filename")
+        if path_col is None or filename_col is None:
+            print("error: 'path' and/or 'filename' column not found in Results sheet", file=sys.stderr)
             sys.exit(1)
         consistency_col = headers.get("consistency")
         if consistency and consistency_col is None:
@@ -151,8 +152,10 @@ def collect_file_paths(
 
         file_paths: Set[Path] = set()
         for row in worksheet.iter_rows(min_row=2):
-            file_cell = row[file_col - 1].value
-            if not file_cell:
+            path_cell = row[path_col - 1].value
+            filename_cell = row[filename_col - 1].value
+
+            if not filename_cell:
                 continue
 
             if consistency_check and consistency_col:
@@ -168,7 +171,12 @@ def collect_file_paths(
             if not matches_solver_filter(normalized_target, solver_groups, solver_results):
                 continue
 
-            file_paths.add(Path(str(file_cell)).expanduser())
+            path_str = str(path_cell).strip() if path_cell is not None else ""
+            filename_str = str(filename_cell).strip()
+            if not filename_str:
+                continue
+            base_path = Path(path_str).expanduser() if path_str else Path()
+            file_paths.add((base_path / filename_str).expanduser())
 
         return file_paths, available_solvers
     finally:

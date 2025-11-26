@@ -20,7 +20,8 @@
 - 结果字段标准化为 `SAT / UNSAT / UNKNOWN / TIMEOUT / ERROR`。
 
 ## 输出列
-- 基础：`file | suite | category | consistency`
+- 基础：`path | filename | suite | category | consistency`
+  - `path` 为目录部分，`filename` 为文件名，可方便对比不同目录下的同名用例。
 - 每求解器：`<solver>_result | <solver>_time | <solver>_output`
 - 统计页：Overall、Consistency、By Suite、By Category（含时间统计）。
 

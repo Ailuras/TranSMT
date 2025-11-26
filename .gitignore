@@ -22,8 +22,6 @@ venv/
 env/
 
 # Solver runs and logs
-results/
-*.log
 *.out
 *.tmp
 *.bak

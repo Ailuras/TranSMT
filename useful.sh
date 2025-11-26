@@ -48,11 +48,18 @@ python scripts/preprocess_0321.py test/test.smt2 test/after.smt2
 
 ./trace.sh 1 0 test/after.smt2
 
-./scripts/batch/batch.sh -s z3 -i benchmarks/2015-Norn -o results/Norn/z3 -g 10
-./scripts/batch/batch.sh -s cvc5 -i benchmarks/2015-Norn -o results/Norn/cvc5 -g 10
-./scripts/batch/batch.sh -s ostrich -i benchmarks/2015-Norn -o results/Norn/ostrich -g 10
-./scripts/batch/batch.sh -s z3-noodler -i benchmarks/2015-Norn -o results/Norn/z3-noodler -g 10
+nohup ./scripts/batch/batch.sh -s z3 -i benchmarks/2015-Norn -o results/Norn/z3 -g 10 -j 10 &
+nohup ./scripts/batch/batch.sh -s cvc5 -i benchmarks/2015-Norn -o results/Norn/cvc5 -g 10 -j 10 &
+nohup ./scripts/batch/batch.sh -s ostrich -i benchmarks/2015-Norn -o results/Norn/ostrich -g 10 -j 10 &
+nohup ./scripts/batch/batch.sh -s z3-noodler -i benchmarks/2015-Norn -o results/Norn/z3-noodler -g 10 -j 10 &
 
 python3 scripts/report/aggregate.py results/Norn --output charts/Norn.xlsx
 python3 scripts/collect/collect.py charts/result.xlsx --result TIMEOUT --solvers z3+cvc5
 python3 scripts/convert/convert.py test/2015-Norn test/2015-Norn-Converted
+
+python3 scripts/convert/convert.py benchmarks/2015-Norn benchmarks/2015-Norn-REG
+nohup ./scripts/batch/batch.sh -s z3 -i benchmarks/2015-Norn-REG -o results/Norn-REG/z3 -g 10 -j 10 &
+nohup ./scripts/batch/batch.sh -s cvc5 -i benchmarks/2015-Norn-REG -o results/Norn-REG/cvc5 -g 10 -j 10 &
+nohup ./scripts/batch/batch.sh -s ostrich -i benchmarks/2015-Norn-REG -o results/Norn-REG/ostrich -g 10 -j 10 &
+nohup ./scripts/batch/batch.sh -s z3-noodler -i benchmarks/2015-Norn-REG -o results/Norn-REG/z3-noodler -g 10 -j 40 &
+

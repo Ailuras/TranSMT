@@ -275,9 +275,12 @@ def build_rows(entries: Iterable[LogEntry]) -> tuple[List[str], List[Dict[str, o
 
     for entry in entries:
         file_key = str(entry.file_path)
+        path_str = str(entry.file_path.parent)
+        filename = entry.file_path.name
         if file_key not in by_file:
             by_file[file_key] = {
-                "file": file_key,
+                "path": path_str,
+                "filename": filename,
                 "suite": entry.suite,
                 "category": entry.category,
             }
@@ -296,7 +299,7 @@ def build_rows(entries: Iterable[LogEntry]) -> tuple[List[str], List[Dict[str, o
         record[f"{solver_prefix}_output"] = entry.raw_output
 
     solvers = sorted(set(solvers))
-    fieldnames = ["file", "suite", "category", "consistency"]
+    fieldnames = ["path", "filename", "suite", "category", "consistency"]
     for solver in solvers:
         fieldnames.extend(
             [
@@ -430,7 +433,7 @@ def build_statistics(fieldnames: List[str], rows: List[Dict[str, object]]) -> Di
 
         if len(details["examples"]) < 5:
             example_info = {
-                "file": row.get("file", ""),
+                "file": str(Path(str(row.get("path", ""))) / str(row.get("filename", ""))),
                 "suite": suite,
                 "results": {solver: row.get(f"{solver}_result", "") for solver in solvers},
             }
