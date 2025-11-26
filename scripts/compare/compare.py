@@ -6,7 +6,8 @@
 的例子，计算每个报表的结果并对比是否一致。
 
 输出一个新的 Excel，总表包含：
-- filename | suite | category | consistency(对比结果) | result_a | result_b
+- filename | suite | category | consistency(对比结果) | result_<A> | result_<B>
+  - <A>/<B> 取自输入文件名（stem），如 charts/Norn.xlsx → result_Norn。
   - consistency：两个报表结果相同为 Consistent，不同为 Conflict，仅单边可用则标记 Missing。
 """
 
@@ -29,6 +30,7 @@ ALLOWED_CONSISTENCY = {"CONSISTENT", "OTHER"}
 class ExampleResult:
     result: str  # "SAT" or "UNSAT"
     source_consistency: str
+    suite: str
 
 
 def parse_args() -> argparse.Namespace:
@@ -46,7 +48,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_results(xlsx_path: Path) -> Dict[Tuple[str, str, str], ExampleResult]:
+def load_results(xlsx_path: Path) -> Dict[Tuple[str, str], ExampleResult]:
     """Load usable rows from a report."""
     if not xlsx_path.exists():
         print(f"error: Excel file not found: {xlsx_path}", file=sys.stderr)
@@ -88,7 +90,7 @@ def load_results(xlsx_path: Path) -> Dict[Tuple[str, str, str], ExampleResult]:
             print(f"error: no <solver>_result columns found in {xlsx_path}", file=sys.stderr)
             sys.exit(1)
 
-        results: Dict[Tuple[str, str, str], ExampleResult] = {}
+        results: Dict[Tuple[str, str], ExampleResult] = {}
 
         for row in ws.iter_rows(min_row=2):
             filename_raw = row[filename_col - 1].value
@@ -97,6 +99,8 @@ def load_results(xlsx_path: Path) -> Dict[Tuple[str, str, str], ExampleResult]:
             consistency_raw = row[consistency_col - 1].value
 
             filename = str(filename_raw).strip() if filename_raw else ""
+            if filename:
+                filename = Path(filename).name  # 兼容老版“file”列含路径的情况
             suite = str(suite_raw).strip() if suite_raw else ""
             category = str(category_raw).strip() if category_raw else ""
             consistency = str(consistency_raw).strip().upper() if consistency_raw else ""
@@ -126,37 +130,45 @@ def load_results(xlsx_path: Path) -> Dict[Tuple[str, str, str], ExampleResult]:
             else:
                 continue
 
-            key = (filename, suite, category)
+            key = (filename, category)
             if key in results:
                 # 若重复，保留首次出现，避免覆盖
                 continue
-            results[key] = ExampleResult(result=derived, source_consistency=consistency)
+            results[key] = ExampleResult(result=derived, source_consistency=consistency, suite=suite)
 
         return results
     finally:
         wb.close()
 
 
+def normalize_label(xlsx_path: Path) -> str:
+    label = xlsx_path.stem.strip()
+    if not label:
+        return "report"
+    return label.replace(" ", "_")
+
+
 def compare_results(
-    a: Dict[Tuple[str, str, str], ExampleResult],
-    b: Dict[Tuple[str, str, str], ExampleResult],
+    a: Dict[Tuple[str, str], ExampleResult],
+    b: Dict[Tuple[str, str], ExampleResult],
 ) -> List[Tuple[str, str, str, str, str, str]]:
     rows: List[Tuple[str, str, str, str, str, str]] = []
     keys = sorted(set(a.keys()) | set(b.keys()))
 
-    for filename, suite, category in keys:
-        res_a = a.get((filename, suite, category))
-        res_b = b.get((filename, suite, category))
+    for filename, category in keys:
+        res_a = a.get((filename, category))
+        res_b = b.get((filename, category))
 
         if res_a and res_b:
             combined = "Consistent" if res_a.result == res_b.result else "Conflict"
         else:
             combined = "Missing"
 
+        suite_val = res_a.suite if res_a else (res_b.suite if res_b else "")
         rows.append(
             (
                 filename,
-                suite,
+                suite_val,
                 category,
                 combined,
                 res_a.result if res_a else "",
@@ -166,7 +178,12 @@ def compare_results(
     return rows
 
 
-def write_output(output_path: Path, rows: List[Tuple[str, str, str, str, str, str]]) -> None:
+def write_output(
+    output_path: Path,
+    rows: List[Tuple[str, str, str, str, str, str]],
+    label_a: str,
+    label_b: str,
+) -> None:
     wb = Workbook()
     ws = wb.active
     ws.title = "Comparison"
@@ -179,7 +196,14 @@ def write_output(output_path: Path, rows: List[Tuple[str, str, str, str, str, st
         "Missing": PatternFill(start_color="D9D9D9", end_color="D9D9D9", fill_type="solid"),
     }
 
-    headers = ["filename", "suite", "category", "consistency", "result_a", "result_b"]
+    headers = [
+        "filename",
+        "suite",
+        "category",
+        "consistency",
+        f"result_{label_a}",
+        f"result_{label_b}",
+    ]
     ws.append(headers)
     for cell in ws[1]:
         cell.fill = header_fill
@@ -216,7 +240,9 @@ def main() -> int:
     if not rows:
         print("warning: no comparable rows found", file=sys.stderr)
 
-    write_output(args.output, rows)
+    label_a = normalize_label(args.xlsx_a)
+    label_b = normalize_label(args.xlsx_b)
+    write_output(args.output, rows, label_a, label_b)
     print(f"Comparison written to: {args.output}")
     print(f"Total rows: {len(rows)}")
     return 0

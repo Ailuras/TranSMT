@@ -62,4 +62,5 @@ nohup ./scripts/batch/batch.sh -s z3 -i benchmarks/2015-Norn-REG -o results/Norn
 nohup ./scripts/batch/batch.sh -s cvc5 -i benchmarks/2015-Norn-REG -o results/Norn-REG/cvc5 -g 10 -j 10 &
 nohup ./scripts/batch/batch.sh -s ostrich -i benchmarks/2015-Norn-REG -o results/Norn-REG/ostrich -g 10 -j 10 &
 nohup ./scripts/batch/batch.sh -s z3-noodler -i benchmarks/2015-Norn-REG -o results/Norn-REG/z3-noodler -g 10 -j 40 &
-
+python3 scripts/report/aggregate.py results/Norn-REG --output charts/Norn-REG.xlsx
+python3 scripts/compare/compare.py charts/Norn.xlsx charts/Norn-REG.xlsx --output charts/Norn-compare.xlsx
