@@ -1,98 +1,118 @@
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-737.smt2
-START: 2025-11-25 15:36:59
-END: 2025-11-25 15:36:59
-DURATION_SEC: 0.051
+TIMEOUT: 60s
+START: 2025-11-26 16:40:23
+END: 2025-11-26 16:40:23
+DURATION_SEC: 0.038
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-738.smt2
-START: 2025-11-25 15:36:59
-END: 2025-11-25 15:36:59
-DURATION_SEC: 0.068
+TIMEOUT: 60s
+START: 2025-11-26 16:40:23
+END: 2025-11-26 16:40:23
+DURATION_SEC: 0.129
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-739.smt2
-START: 2025-11-25 15:36:59
-END: 2025-11-25 15:36:59
-DURATION_SEC: 0.059
+TIMEOUT: 60s
+START: 2025-11-26 16:40:23
+END: 2025-11-26 16:40:23
+DURATION_SEC: 0.112
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-740.smt2
-START: 2025-11-25 15:36:59
-END: 2025-11-25 15:36:59
-DURATION_SEC: 0.094
+TIMEOUT: 60s
+START: 2025-11-26 16:40:23
+END: 2025-11-26 16:40:23
+DURATION_SEC: 0.132
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-741.smt2
-START: 2025-11-25 15:36:59
-END: 2025-11-25 15:36:59
-DURATION_SEC: 0.082
+TIMEOUT: 60s
+START: 2025-11-26 16:40:23
+END: 2025-11-26 16:40:23
+DURATION_SEC: 0.145
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-742.smt2
-START: 2025-11-25 15:36:59
-END: 2025-11-25 15:37:00
-DURATION_SEC: 0.116
+TIMEOUT: 60s
+START: 2025-11-26 16:40:23
+END: 2025-11-26 16:40:23
+DURATION_SEC: 0.128
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-743.smt2
-START: 2025-11-25 15:37:00
-END: 2025-11-25 15:38:00
-DURATION_SEC: 60.050
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:40:23
+END: 2025-11-26 16:41:23
+DURATION_SEC: 60.023
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 cvc5 interrupted by SIGTERM.
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-746.smt2
-START: 2025-11-25 15:38:00
-END: 2025-11-25 15:38:00
-DURATION_SEC: 0.065
+TIMEOUT: 60s
+START: 2025-11-26 16:41:23
+END: 2025-11-26 16:41:24
+DURATION_SEC: 0.088
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-747.smt2
-START: 2025-11-25 15:38:00
-END: 2025-11-25 15:38:00
-DURATION_SEC: 0.182
+TIMEOUT: 60s
+START: 2025-11-26 16:41:24
+END: 2025-11-26 16:41:24
+DURATION_SEC: 0.089
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-748.smt2
-START: 2025-11-25 15:38:00
-END: 2025-11-25 15:38:00
-DURATION_SEC: 0.080
+TIMEOUT: 60s
+START: 2025-11-26 16:41:24
+END: 2025-11-26 16:41:24
+DURATION_SEC: 0.087
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

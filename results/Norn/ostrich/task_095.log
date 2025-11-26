@@ -1,100 +1,120 @@
 ===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-104.smt2
-START: 2025-11-25 15:51:40
-END: 2025-11-25 15:51:43
-DURATION_SEC: 2.875
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-108.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:09
+END: 2025-11-26 15:19:12
+DURATION_SEC: 2.638
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-106.smt2
-START: 2025-11-25 15:51:43
-END: 2025-11-25 15:51:45
-DURATION_SEC: 1.927
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-11.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:12
+END: 2025-11-26 15:19:13
+DURATION_SEC: 1.202
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-107.smt2
-START: 2025-11-25 15:51:45
-END: 2025-11-25 15:51:49
-DURATION_SEC: 3.671
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-110.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:13
+END: 2025-11-26 15:19:14
+DURATION_SEC: 1.309
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-11.smt2
-START: 2025-11-25 15:51:49
-END: 2025-11-25 15:51:51
-DURATION_SEC: 2.534
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-110.smt2
-START: 2025-11-25 15:51:51
-END: 2025-11-25 15:51:54
-DURATION_SEC: 2.907
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-112.smt2
-START: 2025-11-25 15:51:54
-END: 2025-11-25 15:51:56
-DURATION_SEC: 1.726
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-112.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:14
+END: 2025-11-26 15:19:16
+DURATION_SEC: 1.333
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-113.smt2
-START: 2025-11-25 15:51:56
-END: 2025-11-25 15:52:00
-DURATION_SEC: 3.565
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-113.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:16
+END: 2025-11-26 15:19:18
+DURATION_SEC: 2.688
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-115.smt2
-START: 2025-11-25 15:52:00
-END: 2025-11-25 15:52:03
-DURATION_SEC: 3.580
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-117.smt2
-START: 2025-11-25 15:52:03
-END: 2025-11-25 15:52:05
-DURATION_SEC: 2.100
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-116.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:18
+END: 2025-11-26 15:19:20
+DURATION_SEC: 1.800
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-118.smt2
-START: 2025-11-25 15:52:05
-END: 2025-11-25 15:52:11
-DURATION_SEC: 5.311
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-117.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:20
+END: 2025-11-26 15:19:22
+DURATION_SEC: 1.668
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-118.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:22
+END: 2025-11-26 15:19:23
+DURATION_SEC: 1.477
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-119.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:23
+END: 2025-11-26 15:19:25
+DURATION_SEC: 1.573
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
+
+===========================================================
+Solver: ostrich
+FILE: benchmarks/2015-Norn/ab/norn-benchmark-12.smt2
+TIMEOUT: 60s
+START: 2025-11-26 15:19:25
+END: 2025-11-26 15:19:26
+DURATION_SEC: 1.167
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
 

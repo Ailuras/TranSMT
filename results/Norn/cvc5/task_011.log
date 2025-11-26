@@ -1,100 +1,120 @@
 ===========================================================
-FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-16.smt2
-START: 2025-11-25 15:29:51
-END: 2025-11-25 15:29:51
-DURATION_SEC: 0.055
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-18.smt2
-START: 2025-11-25 15:29:51
-END: 2025-11-25 15:30:52
-DURATION_SEC: 60.035
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:40:19
+END: 2025-11-26 16:41:19
+DURATION_SEC: 60.026
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 cvc5 interrupted by SIGTERM.
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-19.smt2
-START: 2025-11-25 15:30:52
-END: 2025-11-25 15:31:52
-DURATION_SEC: 60.055
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:41:19
+END: 2025-11-26 16:42:19
+DURATION_SEC: 60.048
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 cvc5 interrupted by SIGTERM.
 
 ===========================================================
-FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-2.smt2
-START: 2025-11-25 15:31:52
-END: 2025-11-25 15:31:52
-DURATION_SEC: 0.061
+Solver: cvc5
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-1.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:42:19
+END: 2025-11-26 16:42:19
+DURATION_SEC: 0.027
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-20.smt2
-START: 2025-11-25 15:31:52
-END: 2025-11-25 15:31:52
-DURATION_SEC: 0.144
+TIMEOUT: 60s
+START: 2025-11-26 16:42:19
+END: 2025-11-26 16:42:19
+DURATION_SEC: 0.027
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-21.smt2
-START: 2025-11-25 15:31:52
-END: 2025-11-25 15:32:52
-DURATION_SEC: 60.084
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:42:19
+END: 2025-11-26 16:43:19
+DURATION_SEC: 60.025
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 cvc5 interrupted by SIGTERM.
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-22.smt2
-START: 2025-11-25 15:32:52
-END: 2025-11-25 15:32:52
-DURATION_SEC: 0.056
+TIMEOUT: 60s
+START: 2025-11-26 16:43:19
+END: 2025-11-26 16:43:19
+DURATION_SEC: 0.027
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-23.smt2
-START: 2025-11-25 15:32:52
-END: 2025-11-25 15:33:52
-DURATION_SEC: 60.077
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:43:19
+END: 2025-11-26 16:44:19
+DURATION_SEC: 60.094
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 cvc5 interrupted by SIGTERM.
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-24.smt2
-START: 2025-11-25 15:33:52
-END: 2025-11-25 15:33:52
-DURATION_SEC: 0.061
+TIMEOUT: 60s
+START: 2025-11-26 16:44:20
+END: 2025-11-26 16:44:20
+DURATION_SEC: 0.044
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-25.smt2
-START: 2025-11-25 15:33:52
-END: 2025-11-25 15:33:52
-DURATION_SEC: 0.091
+TIMEOUT: 60s
+START: 2025-11-26 16:44:20
+END: 2025-11-26 16:44:20
+DURATION_SEC: 0.105
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-26.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:44:20
+END: 2025-11-26 16:44:20
+DURATION_SEC: 0.030
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
 

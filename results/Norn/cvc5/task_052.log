@@ -1,98 +1,118 @@
 ===========================================================
-FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-397.smt2
-START: 2025-11-25 15:33:53
-END: 2025-11-25 15:33:53
-DURATION_SEC: 0.077
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-398.smt2
-START: 2025-11-25 15:33:53
-END: 2025-11-25 15:33:53
-DURATION_SEC: 0.053
+TIMEOUT: 60s
+START: 2025-11-26 16:40:19
+END: 2025-11-26 16:40:21
+DURATION_SEC: 2.426
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-399.smt2
-START: 2025-11-25 15:33:53
-END: 2025-11-25 15:33:53
-DURATION_SEC: 0.113
+TIMEOUT: 60s
+START: 2025-11-26 16:40:22
+END: 2025-11-26 16:40:22
+DURATION_SEC: 0.043
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-39.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:40:22
+END: 2025-11-26 16:40:22
+DURATION_SEC: 0.031
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-400.smt2
-START: 2025-11-25 15:33:53
-END: 2025-11-25 15:34:53
-DURATION_SEC: 60.055
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:40:22
+END: 2025-11-26 16:41:22
+DURATION_SEC: 60.033
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 cvc5 interrupted by SIGTERM.
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-401.smt2
-START: 2025-11-25 15:34:53
-END: 2025-11-25 15:34:53
-DURATION_SEC: 0.048
+TIMEOUT: 60s
+START: 2025-11-26 16:41:22
+END: 2025-11-26 16:41:22
+DURATION_SEC: 0.029
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-402.smt2
-START: 2025-11-25 15:34:53
-END: 2025-11-25 15:34:53
-DURATION_SEC: 0.049
+TIMEOUT: 60s
+START: 2025-11-26 16:41:22
+END: 2025-11-26 16:41:22
+DURATION_SEC: 0.037
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-403.smt2
-START: 2025-11-25 15:34:53
-END: 2025-11-25 15:34:53
-DURATION_SEC: 0.060
+TIMEOUT: 60s
+START: 2025-11-26 16:41:22
+END: 2025-11-26 16:41:22
+DURATION_SEC: 0.083
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-405.smt2
-START: 2025-11-25 15:34:53
-END: 2025-11-25 15:34:53
-DURATION_SEC: 0.075
+TIMEOUT: 60s
+START: 2025-11-26 16:41:22
+END: 2025-11-26 16:41:22
+DURATION_SEC: 0.027
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-415.smt2
-START: 2025-11-25 15:34:53
-END: 2025-11-25 15:34:53
-DURATION_SEC: 0.053
+TIMEOUT: 60s
+START: 2025-11-26 16:41:22
+END: 2025-11-26 16:41:22
+DURATION_SEC: 0.065
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-418.smt2
-START: 2025-11-25 15:34:54
-END: 2025-11-25 15:34:54
-DURATION_SEC: 0.047
+TIMEOUT: 60s
+START: 2025-11-26 16:41:22
+END: 2025-11-26 16:41:22
+DURATION_SEC: 0.037
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

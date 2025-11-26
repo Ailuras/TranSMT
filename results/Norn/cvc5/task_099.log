@@ -1,100 +1,120 @@
 ===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-153.smt2
-START: 2025-11-25 15:39:07
-END: 2025-11-25 15:39:07
-DURATION_SEC: 0.078
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-154.smt2
-START: 2025-11-25 15:39:07
-END: 2025-11-25 15:40:07
-DURATION_SEC: 60.072
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:40:39
+END: 2025-11-26 16:41:39
+DURATION_SEC: 60.111
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 cvc5 interrupted by SIGTERM.
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-155.smt2
-START: 2025-11-25 15:40:07
-END: 2025-11-25 15:40:07
-DURATION_SEC: 0.142
+TIMEOUT: 60s
+START: 2025-11-26 16:41:39
+END: 2025-11-26 16:41:39
+DURATION_SEC: 0.021
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-156.smt2
-START: 2025-11-25 15:40:07
-END: 2025-11-25 15:40:07
+TIMEOUT: 60s
+START: 2025-11-26 16:41:39
+END: 2025-11-26 16:41:39
+DURATION_SEC: 0.022
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-17.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:41:39
+END: 2025-11-26 16:41:39
+DURATION_SEC: 0.055
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-1.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:41:39
+END: 2025-11-26 16:41:39
+DURATION_SEC: 0.024
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-20.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:41:39
+END: 2025-11-26 16:41:39
+DURATION_SEC: 0.141
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-21.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:41:39
+END: 2025-11-26 16:41:39
+DURATION_SEC: 0.035
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-24.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:41:39
+END: 2025-11-26 16:41:39
 DURATION_SEC: 0.049
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
-
-===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-17.smt2
-START: 2025-11-25 15:40:07
-END: 2025-11-25 15:40:07
-DURATION_SEC: 0.060
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
 sat
 
 ===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-2.smt2
-START: 2025-11-25 15:40:07
-END: 2025-11-25 15:40:07
-DURATION_SEC: 0.076
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-unsat
-
-===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-20.smt2
-START: 2025-11-25 15:40:07
-END: 2025-11-25 15:40:08
-DURATION_SEC: 0.113
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-unsat
-
-===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-21.smt2
-START: 2025-11-25 15:40:08
-END: 2025-11-25 15:40:08
-DURATION_SEC: 0.066
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
-FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-24.smt2
-START: 2025-11-25 15:40:08
-END: 2025-11-25 15:40:08
-DURATION_SEC: 0.090
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
+Solver: cvc5
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-27.smt2
-START: 2025-11-25 15:40:08
-END: 2025-11-25 15:40:08
-DURATION_SEC: 0.126
+TIMEOUT: 60s
+START: 2025-11-26 16:41:39
+END: 2025-11-26 16:41:40
+DURATION_SEC: 0.140
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
+
+===========================================================
+Solver: cvc5
+FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-28.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:41:40
+END: 2025-11-26 16:42:40
+DURATION_SEC: 60.023
+STATUS: TIMEOUT
+EXIT_CODE: 143
+-----------------------------------------------------------
+cvc5 interrupted by SIGTERM.
 

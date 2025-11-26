@@ -1,96 +1,115 @@
 ===========================================================
-FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-16.smt2
-START: 2025-11-25 13:50:27
-END: 2025-11-25 13:50:28
-DURATION_SEC: 0.056
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-18.smt2
-START: 2025-11-25 13:50:28
-END: 2025-11-25 13:51:28
-DURATION_SEC: 60.084
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:21:39
+END: 2025-11-26 16:22:39
+DURATION_SEC: 60.145
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-19.smt2
-START: 2025-11-25 13:51:28
-END: 2025-11-25 13:52:28
-DURATION_SEC: 60.267
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:22:39
+END: 2025-11-26 16:23:39
+DURATION_SEC: 60.108
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 
 ===========================================================
-FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-2.smt2
-START: 2025-11-25 13:52:28
-END: 2025-11-25 13:52:28
-DURATION_SEC: 0.036
+Solver: z3
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-1.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:23:39
+END: 2025-11-26 16:23:39
+DURATION_SEC: 0.070
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-20.smt2
-START: 2025-11-25 13:52:28
-END: 2025-11-25 13:52:28
-DURATION_SEC: 0.043
+TIMEOUT: 60s
+START: 2025-11-26 16:23:39
+END: 2025-11-26 16:23:39
+DURATION_SEC: 0.038
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-21.smt2
-START: 2025-11-25 13:52:28
-END: 2025-11-25 13:53:28
-DURATION_SEC: 60.168
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:23:39
+END: 2025-11-26 16:24:39
+DURATION_SEC: 60.163
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-22.smt2
-START: 2025-11-25 13:53:28
-END: 2025-11-25 13:53:28
-DURATION_SEC: 0.054
+TIMEOUT: 60s
+START: 2025-11-26 16:24:39
+END: 2025-11-26 16:24:39
+DURATION_SEC: 0.034
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-23.smt2
-START: 2025-11-25 13:53:28
-END: 2025-11-25 13:54:28
-DURATION_SEC: 60.121
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:24:39
+END: 2025-11-26 16:25:40
+DURATION_SEC: 60.069
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-24.smt2
-START: 2025-11-25 13:54:29
-END: 2025-11-25 13:54:29
-DURATION_SEC: 0.108
+TIMEOUT: 60s
+START: 2025-11-26 16:25:40
+END: 2025-11-26 16:25:40
+DURATION_SEC: 0.062
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-25.smt2
-START: 2025-11-25 13:54:29
-END: 2025-11-25 13:54:29
-DURATION_SEC: 0.250
+TIMEOUT: 60s
+START: 2025-11-26 16:25:40
+END: 2025-11-26 16:25:40
+DURATION_SEC: 0.296
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
+
+===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn/ChunkSplit/norn-benchmark-26.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:25:40
+END: 2025-11-26 16:26:40
+DURATION_SEC: 60.051
+STATUS: TIMEOUT
+EXIT_CODE: 143
+-----------------------------------------------------------
 

@@ -318,10 +318,18 @@ run_task() {
                 failure=1
                 ;;
         esac
+        local is_timeout
+        is_timeout=$(awk "BEGIN {print ($duration_raw >= $TIMEOUT) ? 1 : 0}")
+        if [[ "$is_timeout" -eq 1 ]]; then
+            result="TIMEOUT"
+            failure=1
+        fi
 
         {
             echo "$header_separator"
+            echo "Solver: $SOLVER"
             echo "FILE: $file_path"
+            echo "TIMEOUT: ${TIMEOUT}s"
             echo "START: $file_start_wall"
             echo "END: $file_end_wall"
             echo "DURATION_SEC: $duration_formatted"

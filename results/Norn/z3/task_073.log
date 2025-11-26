@@ -1,98 +1,118 @@
 ===========================================================
-FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-695.smt2
-START: 2025-11-25 13:58:39
-END: 2025-11-25 13:58:39
-DURATION_SEC: 0.061
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-sat
-
-===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-696.smt2
-START: 2025-11-25 13:58:39
-END: 2025-11-25 13:58:39
-DURATION_SEC: 0.039
+TIMEOUT: 60s
+START: 2025-11-26 16:21:44
+END: 2025-11-26 16:21:44
+DURATION_SEC: 0.152
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-697.smt2
-START: 2025-11-25 13:58:39
-END: 2025-11-25 13:58:39
-DURATION_SEC: 0.060
+TIMEOUT: 60s
+START: 2025-11-26 16:21:44
+END: 2025-11-26 16:21:44
+DURATION_SEC: 0.257
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-698.smt2
-START: 2025-11-25 13:58:39
-END: 2025-11-25 13:58:39
-DURATION_SEC: 0.057
+TIMEOUT: 60s
+START: 2025-11-26 16:21:44
+END: 2025-11-26 16:21:45
+DURATION_SEC: 0.353
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-699.smt2
-START: 2025-11-25 13:58:40
-END: 2025-11-25 13:58:40
-DURATION_SEC: 0.067
+TIMEOUT: 60s
+START: 2025-11-26 16:21:45
+END: 2025-11-26 16:21:45
+DURATION_SEC: 0.192
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
+FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-69.smt2
+TIMEOUT: 60s
+START: 2025-11-26 16:21:45
+END: 2025-11-26 16:21:46
+DURATION_SEC: 0.196
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-700.smt2
-START: 2025-11-25 13:58:40
-END: 2025-11-25 13:59:40
-DURATION_SEC: 60.060
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:21:46
+END: 2025-11-26 16:22:46
+DURATION_SEC: 60.110
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-702.smt2
-START: 2025-11-25 13:59:40
-END: 2025-11-25 13:59:40
-DURATION_SEC: 0.080
+TIMEOUT: 60s
+START: 2025-11-26 16:22:46
+END: 2025-11-26 16:22:46
+DURATION_SEC: 0.136
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-703.smt2
-START: 2025-11-25 13:59:40
-END: 2025-11-25 13:59:40
-DURATION_SEC: 0.084
+TIMEOUT: 60s
+START: 2025-11-26 16:22:46
+END: 2025-11-26 16:22:46
+DURATION_SEC: 0.138
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-704.smt2
-START: 2025-11-25 13:59:40
-END: 2025-11-25 13:59:40
-DURATION_SEC: 0.093
+TIMEOUT: 60s
+START: 2025-11-26 16:22:46
+END: 2025-11-26 16:22:46
+DURATION_SEC: 0.131
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/HammingDistance/norn-benchmark-705.smt2
-START: 2025-11-25 13:59:40
-END: 2025-11-25 14:00:40
-DURATION_SEC: 60.090
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:22:46
+END: 2025-11-26 16:23:46
+DURATION_SEC: 60.038
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 

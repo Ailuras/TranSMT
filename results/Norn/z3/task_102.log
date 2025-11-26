@@ -1,95 +1,115 @@
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-70.smt2
-START: 2025-11-25 14:02:00
-END: 2025-11-25 14:03:00
-DURATION_SEC: 60.079
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:22:41
+END: 2025-11-26 16:23:41
+DURATION_SEC: 60.059
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-71.smt2
-START: 2025-11-25 14:03:00
-END: 2025-11-25 14:03:00
-DURATION_SEC: 0.077
+TIMEOUT: 60s
+START: 2025-11-26 16:23:41
+END: 2025-11-26 16:23:41
+DURATION_SEC: 0.061
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 unsat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-72.smt2
-START: 2025-11-25 14:03:00
-END: 2025-11-25 14:03:01
-DURATION_SEC: 0.041
+TIMEOUT: 60s
+START: 2025-11-26 16:23:41
+END: 2025-11-26 16:23:41
+DURATION_SEC: 0.044
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-74.smt2
-START: 2025-11-25 14:03:01
-END: 2025-11-25 14:03:01
-DURATION_SEC: 0.046
+TIMEOUT: 60s
+START: 2025-11-26 16:23:41
+END: 2025-11-26 16:23:41
+DURATION_SEC: 0.050
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-76.smt2
-START: 2025-11-25 14:03:01
-END: 2025-11-25 14:04:01
-DURATION_SEC: 60.076
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:23:41
+END: 2025-11-26 16:24:41
+DURATION_SEC: 60.061
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-77.smt2
-START: 2025-11-25 14:04:01
-END: 2025-11-25 14:04:01
-DURATION_SEC: 0.112
+TIMEOUT: 60s
+START: 2025-11-26 16:24:41
+END: 2025-11-26 16:24:42
+DURATION_SEC: 0.153
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-79.smt2
-START: 2025-11-25 14:04:01
-END: 2025-11-25 14:05:01
-DURATION_SEC: 60.075
-STATUS: ERROR
+TIMEOUT: 60s
+START: 2025-11-26 16:24:42
+END: 2025-11-26 16:25:42
+DURATION_SEC: 60.053
+STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-80.smt2
-START: 2025-11-25 14:05:01
-END: 2025-11-25 14:05:01
-DURATION_SEC: 0.053
+TIMEOUT: 60s
+START: 2025-11-26 16:25:42
+END: 2025-11-26 16:25:42
+DURATION_SEC: 0.121
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-83.smt2
-START: 2025-11-25 14:05:01
-END: 2025-11-25 14:05:01
-DURATION_SEC: 0.047
+TIMEOUT: 60s
+START: 2025-11-26 16:25:42
+END: 2025-11-26 16:25:42
+DURATION_SEC: 0.091
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
 sat
 
 ===========================================================
+Solver: z3
 FILE: benchmarks/2015-Norn/StringReplace/norn-benchmark-86.smt2
-START: 2025-11-25 14:05:01
-END: 2025-11-25 14:05:01
-DURATION_SEC: 0.095
+TIMEOUT: 60s
+START: 2025-11-26 16:25:42
+END: 2025-11-26 16:25:42
+DURATION_SEC: 0.075
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
