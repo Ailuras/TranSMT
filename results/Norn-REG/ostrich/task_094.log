@@ -1,6 +1,6 @@
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-65.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-65.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:36
 END: 2025-11-26 21:03:37
@@ -12,7 +12,7 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-6.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-6.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:37
 END: 2025-11-26 21:03:39
@@ -24,7 +24,7 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-70.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-70.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:39
 END: 2025-11-26 21:03:40
@@ -36,7 +36,7 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-84.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-84.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:40
 END: 2025-11-26 21:03:42
@@ -48,7 +48,7 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-0.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-0.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:42
 END: 2025-11-26 21:03:43
@@ -60,7 +60,7 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-100.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-100.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:43
 END: 2025-11-26 21:03:45
@@ -72,7 +72,7 @@ unsat
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-102.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-102.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:45
 END: 2025-11-26 21:03:46
@@ -84,7 +84,7 @@ unsat
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-103.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-103.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:46
 END: 2025-11-26 21:03:48
@@ -96,7 +96,7 @@ unsat
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-104.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-104.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:48
 END: 2025-11-26 21:03:50
@@ -108,7 +108,7 @@ unsat
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-106.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-106.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:03:50
 END: 2025-11-26 21:03:51

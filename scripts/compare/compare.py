@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Compare two aggregate Excel reports and highlight per-example differences.
 
-匹配键：filename + suite + category（忽略 path）。
+匹配键：filename + suite + category（要求三者都相同）。
 只处理两个报表中 consistency 属于 Consistent 或 Other，且能得出唯一 SAT/UNSAT
 的例子，计算每个报表的结果并对比是否一致。
 
 输出一个新的 Excel，总表包含：
-- filename | suite | category | consistency(对比结果) | result_<A> | result_<B>
-  - <A>/<B> 取自输入文件名（stem），如 charts/Norn.xlsx → result_Norn。
+- filename | suite | category | consistency(对比结果) | path_<A> | result_<A> | path_<B> | result_<B>
+  - <A>/<B> 取自输入文件名（stem），如 charts/Norn.xlsx → result_Norn/path_Norn。
   - consistency：两个报表结果相同为 Consistent，不同为 Conflict，仅单边可用则标记 Missing。
 """
 
@@ -31,6 +31,7 @@ class ExampleResult:
     result: str  # "SAT" or "UNSAT"
     source_consistency: str
     suite: str
+    path: str
 
 
 def parse_args() -> argparse.Namespace:
@@ -48,7 +49,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_results(xlsx_path: Path) -> Dict[Tuple[str, str], ExampleResult]:
+def load_results(xlsx_path: Path) -> Dict[Tuple[str, str, str], ExampleResult]:
     """Load usable rows from a report."""
     if not xlsx_path.exists():
         print(f"error: Excel file not found: {xlsx_path}", file=sys.stderr)
@@ -68,11 +69,13 @@ def load_results(xlsx_path: Path) -> Dict[Tuple[str, str], ExampleResult]:
         }
 
         filename_col = headers.get("filename")
-        if filename_col is None and headers.get("file") is not None:
-            filename_col = headers["file"]
+        file_col = headers.get("file")
+        if filename_col is None and file_col is not None:
+            filename_col = file_col
         suite_col = headers.get("suite")
         category_col = headers.get("category")
         consistency_col = headers.get("consistency")
+        path_col = headers.get("path")
 
         if filename_col is None or suite_col is None or category_col is None or consistency_col is None:
             print(
@@ -90,22 +93,39 @@ def load_results(xlsx_path: Path) -> Dict[Tuple[str, str], ExampleResult]:
             print(f"error: no <solver>_result columns found in {xlsx_path}", file=sys.stderr)
             sys.exit(1)
 
-        results: Dict[Tuple[str, str], ExampleResult] = {}
+        results: Dict[Tuple[str, str, str], ExampleResult] = {}
 
         for row in ws.iter_rows(min_row=2):
-            filename_raw = row[filename_col - 1].value
+            filename_raw = row[filename_col - 1].value if filename_col else None
             suite_raw = row[suite_col - 1].value
             category_raw = row[category_col - 1].value
             consistency_raw = row[consistency_col - 1].value
+            path_raw = row[path_col - 1].value if path_col else None
 
             filename = str(filename_raw).strip() if filename_raw else ""
             if filename:
-                filename = Path(filename).name  # 兼容老版“file”列含路径的情况
+                filename_only = Path(filename).name  # 兼容老版“file”列含路径的情况
+            else:
+                filename_only = ""
             suite = str(suite_raw).strip() if suite_raw else ""
             category = str(category_raw).strip() if category_raw else ""
             consistency = str(consistency_raw).strip().upper() if consistency_raw else ""
+            path_str = str(path_raw).strip() if path_raw else ""
 
-            if not filename or not suite or not category:
+            # 若没有独立 path 列，则尝试从 file/filename 列提取完整路径
+            file_col_value = str(row[file_col - 1].value).strip() if file_col and row[file_col - 1].value else ""
+            if not path_str and file_col_value:
+                extracted_parent = Path(file_col_value).parent
+                path_str = "" if str(extracted_parent) == "." else str(extracted_parent)
+            if not filename_only and file_col_value:
+                filename_only = Path(file_col_value).name
+
+            if path_str and filename_only:
+                file_path = str(Path(path_str) / filename_only)
+            else:
+                file_path = file_col_value or filename_only or path_str
+
+            if not filename_only or not suite or not category:
                 continue
             if consistency not in ALLOWED_CONSISTENCY:
                 continue
@@ -130,11 +150,16 @@ def load_results(xlsx_path: Path) -> Dict[Tuple[str, str], ExampleResult]:
             else:
                 continue
 
-            key = (filename, category)
+            key = (filename_only, suite, category)
             if key in results:
                 # 若重复，保留首次出现，避免覆盖
                 continue
-            results[key] = ExampleResult(result=derived, source_consistency=consistency, suite=suite)
+            results[key] = ExampleResult(
+                result=derived,
+                source_consistency=consistency,
+                suite=suite,
+                path=file_path,
+            )
 
         return results
     finally:
@@ -149,29 +174,31 @@ def normalize_label(xlsx_path: Path) -> str:
 
 
 def compare_results(
-    a: Dict[Tuple[str, str], ExampleResult],
-    b: Dict[Tuple[str, str], ExampleResult],
-) -> List[Tuple[str, str, str, str, str, str]]:
-    rows: List[Tuple[str, str, str, str, str, str]] = []
+    a: Dict[Tuple[str, str, str], ExampleResult],
+    b: Dict[Tuple[str, str, str], ExampleResult],
+) -> List[Tuple[str, str, str, str, str, str, str, str]]:
+    rows: List[Tuple[str, str, str, str, str, str, str, str]] = []
     keys = sorted(set(a.keys()) | set(b.keys()))
 
-    for filename, category in keys:
-        res_a = a.get((filename, category))
-        res_b = b.get((filename, category))
+    for filename, suite, category in keys:
+        res_a = a.get((filename, suite, category))
+        res_b = b.get((filename, suite, category))
 
         if res_a and res_b:
             combined = "Consistent" if res_a.result == res_b.result else "Conflict"
         else:
             combined = "Missing"
 
-        suite_val = res_a.suite if res_a else (res_b.suite if res_b else "")
+        suite_val = suite
         rows.append(
             (
                 filename,
                 suite_val,
                 category,
                 combined,
+                res_a.path if res_a else "",
                 res_a.result if res_a else "",
+                res_b.path if res_b else "",
                 res_b.result if res_b else "",
             )
         )
@@ -180,7 +207,7 @@ def compare_results(
 
 def write_output(
     output_path: Path,
-    rows: List[Tuple[str, str, str, str, str, str]],
+    rows: List[Tuple[str, str, str, str, str, str, str, str]],
     label_a: str,
     label_b: str,
 ) -> None:
@@ -201,7 +228,9 @@ def write_output(
         "suite",
         "category",
         "consistency",
+        f"path_{label_a}",
         f"result_{label_a}",
+        f"path_{label_b}",
         f"result_{label_b}",
     ]
     ws.append(headers)

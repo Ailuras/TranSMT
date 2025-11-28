@@ -1,6 +1,6 @@
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-87.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-87.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -12,7 +12,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-89.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-89.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -24,7 +24,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-90.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-90.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -36,7 +36,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-91.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-91.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -48,7 +48,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-94.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-94.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -60,7 +60,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-96.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-96.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -72,7 +72,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-98.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-98.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:16

@@ -1,6 +1,6 @@
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-554.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-554.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:32
 END: 2025-11-26 20:56:33
@@ -12,7 +12,7 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-557.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-557.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:33
 END: 2025-11-26 20:56:33
@@ -24,7 +24,7 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-560.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-560.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:33
 END: 2025-11-26 20:56:33
@@ -36,7 +36,7 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-562.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-562.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:33
 END: 2025-11-26 20:56:33
@@ -48,7 +48,7 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-564.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-564.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:33
 END: 2025-11-26 20:56:33
@@ -60,7 +60,7 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-566.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-566.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:33
 END: 2025-11-26 20:56:34
@@ -72,7 +72,7 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-568.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-568.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:34
 END: 2025-11-26 20:56:34
@@ -84,7 +84,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-569.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-569.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:34
 END: 2025-11-26 20:56:34
@@ -96,7 +96,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-570.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-570.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:34
 END: 2025-11-26 20:56:34
@@ -108,7 +108,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-571.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-571.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:34
 END: 2025-11-26 20:56:34

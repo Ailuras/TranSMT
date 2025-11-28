@@ -1,6 +1,6 @@
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-997.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-997.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:14
 END: 2025-11-26 20:56:14
@@ -12,7 +12,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-998.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-998.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:14
 END: 2025-11-26 20:56:14
@@ -24,7 +24,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-999.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-999.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:14
 END: 2025-11-26 20:56:14
@@ -36,7 +36,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-0.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-0.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:14
 END: 2025-11-26 20:56:14
@@ -48,7 +48,7 @@ sat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-10.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-10.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -60,7 +60,7 @@ sat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-12.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-12.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -72,7 +72,7 @@ sat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-14.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-14.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -84,7 +84,7 @@ sat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-19.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-19.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -96,7 +96,7 @@ sat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-21.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-21.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15
@@ -108,7 +108,7 @@ sat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/Levenshtein/norn-benchmark-22.smt2
+FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-22.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:15
 END: 2025-11-26 20:56:15

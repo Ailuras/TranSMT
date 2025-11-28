@@ -1,6 +1,6 @@
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-70.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-70.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:24
 END: 2025-11-26 20:57:24
@@ -12,7 +12,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-71.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-71.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:24
 END: 2025-11-26 20:57:24
@@ -24,7 +24,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-72.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-72.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:25
 END: 2025-11-26 20:57:25
@@ -36,7 +36,7 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-74.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-74.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:25
 END: 2025-11-26 20:57:25
@@ -48,7 +48,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-76.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-76.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:25
 END: 2025-11-26 20:57:25
@@ -60,7 +60,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-77.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-77.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:25
 END: 2025-11-26 20:57:25
@@ -72,7 +72,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-79.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-79.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:25
 END: 2025-11-26 20:57:25
@@ -84,7 +84,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-80.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-80.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:25
 END: 2025-11-26 20:57:25
@@ -96,7 +96,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-83.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-83.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:25
 END: 2025-11-26 20:57:25
@@ -108,7 +108,7 @@ unsat
 
 ===========================================================
 Solver: cvc5
-FILE: benchmarks/2015-Norn-REG/StringReplace/norn-benchmark-86.smt2
+FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-86.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:57:25
 END: 2025-11-26 20:57:25

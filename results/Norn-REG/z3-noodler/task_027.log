@@ -1,6 +1,6 @@
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-1141.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1141.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:27:09
 END: 2025-11-26 21:27:09
@@ -12,7 +12,7 @@ unsat
 
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-1147.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1147.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:27:09
 END: 2025-11-26 21:28:09
@@ -23,7 +23,7 @@ EXIT_CODE: 143
 
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-1148.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1148.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:28:09
 END: 2025-11-26 21:29:09
@@ -34,7 +34,7 @@ EXIT_CODE: 143
 
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-1149.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1149.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:29:09
 END: 2025-11-26 21:30:09
@@ -45,7 +45,7 @@ EXIT_CODE: 143
 
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-114.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-114.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:30:09
 END: 2025-11-26 21:30:09
@@ -57,7 +57,7 @@ unsat
 
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-1150.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1150.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:30:09
 END: 2025-11-26 21:31:09
@@ -68,7 +68,7 @@ EXIT_CODE: 143
 
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-1151.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1151.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:31:10
 END: 2025-11-26 21:32:10
@@ -79,7 +79,7 @@ EXIT_CODE: 143
 
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-1152.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1152.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:32:10
 END: 2025-11-26 21:32:10
@@ -91,7 +91,7 @@ unsat
 
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-1153.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1153.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:32:10
 END: 2025-11-26 21:32:10
@@ -103,7 +103,7 @@ unsat
 
 ===========================================================
 Solver: z3-noodler
-FILE: benchmarks/2015-Norn-REG/HammingDistance/norn-benchmark-1154.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1154.smt2
 TIMEOUT: 60s
 START: 2025-11-26 21:32:10
 END: 2025-11-26 21:32:10

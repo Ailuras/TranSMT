@@ -1,6 +1,6 @@
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-18.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-18.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:05
 END: 2025-11-26 20:56:05
@@ -12,7 +12,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-19.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-19.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:05
 END: 2025-11-26 20:56:05
@@ -24,7 +24,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-1.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-1.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:05
 END: 2025-11-26 20:56:05
@@ -36,7 +36,7 @@ sat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-20.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-20.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:05
 END: 2025-11-26 20:56:05
@@ -48,7 +48,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-21.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-21.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:05
 END: 2025-11-26 20:56:05
@@ -60,7 +60,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-22.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-22.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:05
 END: 2025-11-26 20:56:05
@@ -72,7 +72,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-23.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-23.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:05
 END: 2025-11-26 20:56:06
@@ -84,7 +84,7 @@ unsat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-24.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-24.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:06
 END: 2025-11-26 20:56:06
@@ -96,7 +96,7 @@ sat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-25.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-25.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:06
 END: 2025-11-26 20:56:06
@@ -108,7 +108,7 @@ sat
 
 ===========================================================
 Solver: z3
-FILE: benchmarks/2015-Norn-REG/ChunkSplit/norn-benchmark-26.smt2
+FILE: benchmarks_REG/2015-Norn/ChunkSplit/norn-benchmark-26.smt2
 TIMEOUT: 60s
 START: 2025-11-26 20:56:06
 END: 2025-11-26 20:57:06

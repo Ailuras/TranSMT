@@ -191,40 +191,11 @@ def parse_block(block: str, default_solver: Optional[str]) -> Optional[LogEntry]
 
 
 def derive_metadata(file_path: Path) -> tuple[str, str]:
-    """Return (suite, category) derived from the SMT file path.
+    """Return (suite, category) where category is the file's parent folder and suite is its parent."""
 
-    The new Norn layout is `benchmarks/<suite>/<category>/<file>.smt2`.
-    A legacy fallback keeps supporting `benchmarks/Converted/...` by
-    mapping mode -> suite and type -> category.
-    """
-
-    parts = file_path.parts
-
-    # Legacy Converted layout (best-effort support)
-    if "Converted" in parts:
-        converted_idx = parts.index("Converted")
-        relative = parts[converted_idx + 1 :]
-        if len(relative) >= 3:
-            suite = relative[1]
-            category = relative[2]
-            return suite, category
-
-    # Preferred layout: benchmarks/<suite>/<category>/...
-    suite = ""
-    category = ""
-    if "benchmarks" in parts:
-        bench_idx = parts.index("benchmarks")
-        if len(parts) > bench_idx + 1:
-            suite = parts[bench_idx + 1]
-        if len(parts) > bench_idx + 2:
-            category = parts[bench_idx + 2]
-    else:
-        suite = parts[0] if len(parts) >= 1 else ""
-        category = parts[1] if len(parts) >= 2 else ""
-
-    if not suite:
-        suite = "unknown"
-
+    parent = file_path.parent
+    category = parent.name
+    suite = parent.parent.name if parent != parent.parent else ""
     return suite, category
 
 
