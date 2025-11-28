@@ -1,217 +1,54 @@
-# Check Scripts
+# check.py
 
-该目录包含用于检查和比较求解器结果的工具。
+`scripts/check/check.py` 用于校验同一求解器在正则分裂前后的求解结果是否一致。流程如下：
+- 调用 `src/REG-Split.py` 对输入 SMT2 进行转换（默认使用临时文件且执行结束后清理）。
+- 在原始文件与转换文件上分别调用指定求解器脚本（位于 `solvers/<platform>/<solver>/run.sh`）。
+- 打印结果对比表格，标出差异、超时或执行错误。
 
-## check.py
+## 平台与求解器
+- macOS 使用 `solvers/macos/`；Linux 使用 `solvers/linux/`；`--platform auto` 会自动选择。
+- 默认仅运行 `z3-noodler`，可选求解器：`z3-noodler`、`z3`、`cvc5`、`ostrich`，或使用 `all` 运行全部求解器。
+- 求解器脚本接口统一为：`run.sh <timeout> <smt_file>`，超时时间单位为秒。
 
-该脚本用于在单个 SMT-LIB 文件上运行所有绑定的求解器，并比较它们的输出结果。
-
-### 功能
-
-- 支持多个求解器：z3、z3-noodler、cvc5、ostrich
-- 自动根据系统平台选择对应的求解器脚本（macOS 使用 `solvers/macos/`，Linux 使用 `solvers/linux/`）
-- 可设置每个求解器的超时时间
-- 可选择运行特定的求解器子集
-- 显示每个求解器的状态、运行时间和退出码
-- 显示详细的输出信息或仅显示摘要
-- 当不同求解器结果不一致时返回非零退出码
-
-### 使用方法
-
-基本用法：
-
+## 用法
 ```bash
-python3 scripts/check/check.py <smt_file>
+python3 scripts/check/check.py <smt_file> [选项]
 ```
 
-运行指定的求解器：
+常用选项：
+- `--solver <names...>`：选择求解器（默认 z3-noodler），传入 `all` 等价于全部求解器。
+- `--timeout <seconds>`：默认的单次求解超时时间，默认 300 秒。
+- `--solver-timeout name=seconds`：为特定求解器单独设定超时，可重复传入。
+- `--platform auto|macos|linux`：强制选择求解器脚本平台目录。
+- `--save <dir>`：将 REG-Split 的输出复制到指定目录下，文件名与原始输入文件一致；默认不保留转换结果。
+- `--keep-temp`：保留用于求解的临时转换文件，便于进一步排查。
+- `--reg-split-level <int>` / `--reg-split-tree`：透传给 `src/REG-Split.py` 的日志级别与树形输出。
+- `--details`：打印 REG-Split 与求解器的 stdout/stderr。
+- `--no-color`：禁用彩色输出。
 
-```bash
-python3 scripts/check/check.py <smt_file> --solvers z3 cvc5
-```
+## 示例
+- 默认检查（z3-noodler，300 秒超时）：
+  ```bash
+  python3 scripts/check/check.py benchmarks/example.smt2
+  ```
+- 同时检查多个求解器并单独设置超时：
+  ```bash
+  python3 scripts/check/check.py benchmarks/example.smt2 \
+    --solver z3-noodler z3 cvc5 \
+    --solver-timeout z3=120 --solver-timeout cvc5=90
+  ```
+- 保存转换后的 SMT2 文件并查看详情：
+  ```bash
+  python3 scripts/check/check.py benchmarks/example.smt2 \
+    --save /tmp/reg-split-out --details
+  ```
 
-设置超时时间（秒）：
+## 输出与返回值
+- 表格列含义：`Solver`（求解器）、`Target`（original/reg-split）、`Status`、`Time`、`Exit`。
+- 状态会尝试从求解器输出中识别 `sat`/`unsat`/`unknown`，若超时返回 `timeout`，缺失脚本返回 `missing`，权限问题返回 `permission`。
+- 返回码：`0`（未发现可比较结果差异且无致命错误）、`1`（可比较结果不一致），`2`（参数错误、REG-Split 失败、求解器脚本缺失/无权限或其他执行错误）。
 
-```bash
-python3 scripts/check/check.py <smt_file> --timeout 600
-```
-
-仅显示摘要表格，不显示详细输出：
-
-```bash
-python3 scripts/check/check.py <smt_file> --no-details
-```
-
-### 参数说明
-
-- `smt_file`: 要测试的 SMT-LIB v2 文件路径（必需）
-- `--timeout <秒数>`: 每个求解器的超时时间，默认为 300 秒
-- `--no-details`: 只打印摘要表格，不输出 stdout/stderr 详细信息
-- `--solvers <求解器列表>`: 可选，指定要运行的求解器子集。可用选项：z3、z3-noodler、cvc5、ostrich。默认运行所有求解器
-
-### 输出说明
-
-脚本会输出一个摘要表格，显示每个求解器的：
-
-- **Solver**: 求解器名称
-- **Status**: 求解结果状态（sat/unsat/unknown/timeout/error/missing/permission/ok）
-- **Time**: 运行时间
-- **Exit**: 退出码
-
-如果未使用 `--no-details` 选项，还会显示每个求解器的详细输出（stdout 和 stderr）。
-
-### 平台支持
-
-脚本会自动检测运行平台并选择对应的求解器脚本：
-
-- **macOS** (darwin): 使用 `solvers/macos/{solver}/run.sh`
-- **Linux**: 使用 `solvers/linux/{solver}/run.sh`
-
-如果运行在不支持的平台上，脚本会显示明确的错误信息。
-
-### 返回值
-
-- `0`: 所有求解器结果一致（或无错误）
-- `1`: 不同求解器给出了不同的结果状态
-- `2`: 参数错误、文件不存在或求解器脚本未找到
-
-### 示例
-
-```bash
-python3 scripts/check/check.py test/1.smt2
-
-Solver       Status     Time     Exit
-----------------------------------------
-z3           sat        0.05s    0
-z3-noodler   sat        0.03s    0
-cvc5         sat        0.08s    0
-ostrich      sat        0.12s    0
-```
-
-## check_all.py
-
-该脚本对单个输入公式进行完整的模式转化与求解测试。它会自动生成 12 个临时转化后的公式（3 种模式 × 4 种求解器），然后让每个求解器分别求解其对应的 3 个模式变体。
-
-### 功能
-
-- 自动调用 `prepare.py` 的转化逻辑，为每个求解器和模式组合生成转化后的文件
-- 支持 3 种模式：UF、RA、REC
-- 支持 4 种求解器：z3、z3-noodler、cvc5、ostrich
-- 每个求解器求解其对应的 3 个模式文件（共 12 次求解任务）
-- 自动清理临时文件（可选择保留）
-- 显示详细的结果矩阵（求解器 × 模式）
-- 检测冲突的求解结果
-
-### 使用方法
-
-基本用法：
-
-```bash
-python3 scripts/check/check_all.py <smt_file>
-```
-
-设置超时时间：
-
-```bash
-python3 scripts/check/check_all.py <smt_file> --timeout 600
-```
-
-保留临时文件用于调试：
-
-```bash
-python3 scripts/check/check_all.py <smt_file> --keep-temp
-```
-
-仅显示摘要：
-
-```bash
-python3 scripts/check/check_all.py <smt_file> --no-details
-```
-
-### 参数说明
-
-- `smt_file`: 要测试的 SMT-LIB v2 文件路径（必需）
-- `--timeout <秒数>`: 每个求解器的超时时间，默认为 300 秒
-- `--no-details`: 只打印摘要表格，不输出 stdout/stderr 详细信息
-- `--no-color`: 禁用彩色输出
-- `--keep-temp`: 执行后保留临时转化文件（默认自动清理）
-
-### 输出说明
-
-脚本会输出结果矩阵，显示每个求解器在各个模式下的求解结果：
-
-```
-Solver         Mode   Status       Time
-----------------------------------------
-z3             UF     sat          0.05s
-               RA     sat          0.06s
-               REC    sat          0.04s
-----------------------------------------
-z3-noodler     UF     sat          0.03s
-               RA     sat          0.04s
-               REC    sat          0.03s
-----------------------------------------
-cvc5           UF     sat          0.08s
-               RA     sat          0.09s
-               REC    sat          0.07s
-----------------------------------------
-ostrich        UF     sat          0.12s
-               RA     sat          0.11s
-               REC    sat          0.10s
-----------------------------------------
-```
-
-状态说明：
-- **sat**: 可满足
-- **unsat**: 不可满足
-- **unknown**: 未知
-- **timeout**: 超时（运行时间超过设定的 timeout 值）
-- **error**: 执行错误
-
-### 工作流程
-
-1. 读取输入的 SMT2 文件
-2. 在临时目录中为每个（求解器，模式）组合生成转化后的文件
-3. 每个求解器依次运行其 3 个模式的转化文件
-4. 汇总并展示所有结果
-5. 分析是否存在冲突的求解结果
-6. 清理临时文件（除非使用 `--keep-temp`）
-
-### 返回值
-
-- `0`: 所有求解结果一致且有效
-- `1`: 检测到冲突的求解结果或无有效结果
-- `2`: 参数错误、文件不存在或求解器配置问题
-
-### 示例
-
-```bash
-python3 scripts/check/check_all.py test/1.smt2
-
-Preparing transformed files for all mode×solver combinations...
-Temporary directory: /tmp/check_all_abc123/
-Prepared 12 files.
-
-Running solvers (each solver on its 3 mode variants)...
-
-Solver         Mode   Status       Time
-----------------------------------------
-z3             UF     sat          0.05s
-               RA     sat          0.06s
-               REC    sat          0.04s
-----------------------------------------
-z3-noodler     UF     sat          0.03s
-               RA     sat          0.04s
-               REC    sat          0.03s
-----------------------------------------
-cvc5           UF     sat          0.08s
-               RA     sat          0.09s
-               REC    sat          0.07s
-----------------------------------------
-ostrich        UF     sat          0.12s
-               RA     sat          0.11s
-               REC    sat          0.10s
-----------------------------------------
-
-Cleaned up temporary directory.
-```
+## 注意事项
+- 求解器脚本路径需存在且可执行；其内部依赖的二进制需自行配置。
+- 未指定 `--save` 或 `--keep-temp` 时，转换文件会在脚本结束后清理。
+- `--solver` 接受多个值，会持续读取后续位置参数；若要把 `--solver` 写在文件路径之前，请使用 `--solver ... -- <smt_file>` 或直接将 `<smt_file>` 放在命令最前。

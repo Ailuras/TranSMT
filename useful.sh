@@ -66,3 +66,5 @@ nohup ./scripts/batch/batch.sh -s z3-noodler -i benchmarks/2015-Norn-REG -o resu
 python3 scripts/report/aggregate.py results/Norn-REG --output charts/Norn-REG.xlsx
 python3 scripts/compare/compare.py charts/Norn.xlsx charts/Norn-REG.xlsx --output charts/Norn-compare.xlsx
 python3 scripts/collect/collect_compare.py charts/Norn-compare.xlsx --output test/Norn --flatten
+
+python3 scripts/check/check.py test/Norn/2015-Norn+ab+norn-benchmark-10.smt2
