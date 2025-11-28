@@ -3,7 +3,8 @@
 
 Works with the output of scripts/report/aggregate.py. Supports filtering by
 consistency and/or solver results (AND/OR expressions). Matching rows'
-`path` + `filename` are joined and copied to the output directory.
+`path` + `filename` are joined and copied to the output directory, with options
+to keep or flatten directory structure and to clear the output directory first.
 """
 
 from __future__ import annotations
@@ -13,7 +14,8 @@ import re
 import shutil
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Set, Tuple
+from dataclasses import dataclass
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from openpyxl import load_workbook
 
@@ -50,12 +52,31 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="复制到的输出目录前缀（默认当前工作目录）。",
     )
+    structure_group = parser.add_mutually_exclusive_group()
+    structure_group.add_argument(
+        "--flatten",
+        action="store_true",
+        help="不保持原始目录结构，目标文件名将重命名为 suite+category+filename。",
+    )
+    parser.add_argument(
+        "--clear-output",
+        action="store_true",
+        help="复制前清空输出目录（默认不清空，存在则覆盖）。",
+    )
     parser.add_argument(
         "--dry-run",
         action="store_true",
         help="仅展示匹配文件，不执行复制。",
     )
     return parser.parse_args()
+
+
+@dataclass
+class CollectedFile:
+    source: Path
+    suite: str
+    category: str
+    filename: str
 
 
 def parse_solver_expression(expr: Optional[str]) -> List[Tuple[str, ...]]:
@@ -105,7 +126,7 @@ def collect_file_paths(
     consistency: Optional[str],
     target_result: Optional[str],
     solver_groups: Sequence[Tuple[str, ...]],
-) -> tuple[Set[Path], List[str]]:
+) -> tuple[List[CollectedFile], List[str]]:
     workbook = load_workbook(xlsx_file, read_only=True, data_only=True)
     try:
         if "Results" not in workbook.sheetnames:
@@ -120,8 +141,14 @@ def collect_file_paths(
         }
         path_col = headers.get("path")
         filename_col = headers.get("filename")
+        suite_col = headers.get("suite")
+        category_col = headers.get("category")
+
         if path_col is None or filename_col is None:
             print("error: 'path' and/or 'filename' column not found in Results sheet", file=sys.stderr)
+            sys.exit(1)
+        if suite_col is None or category_col is None:
+            print("error: 'suite' and/or 'category' column not found in Results sheet", file=sys.stderr)
             sys.exit(1)
         consistency_col = headers.get("consistency")
         if consistency and consistency_col is None:
@@ -150,10 +177,12 @@ def collect_file_paths(
                 file=sys.stderr,
             )
 
-        file_paths: Set[Path] = set()
+        file_records: Dict[Path, CollectedFile] = {}
         for row in worksheet.iter_rows(min_row=2):
             path_cell = row[path_col - 1].value
             filename_cell = row[filename_col - 1].value
+            suite_cell = row[suite_col - 1].value
+            category_cell = row[category_col - 1].value
 
             if not filename_cell:
                 continue
@@ -176,38 +205,68 @@ def collect_file_paths(
             if not filename_str:
                 continue
             base_path = Path(path_str).expanduser() if path_str else Path()
-            file_paths.add((base_path / filename_str).expanduser())
+            source_path = (base_path / filename_str).expanduser()
+            if source_path not in file_records:
+                file_records[source_path] = CollectedFile(
+                    source=source_path,
+                    suite=str(suite_cell).strip() if suite_cell else "",
+                    category=str(category_cell).strip() if category_cell else "",
+                    filename=Path(filename_str).name,
+                )
 
-        return file_paths, available_solvers
+        return list(file_records.values()), available_solvers
     finally:
         workbook.close()
 
 
 def copy_files(
-    file_paths: Set[Path],
+    files: Sequence[CollectedFile],
     output_prefix: Path,
+    keep_structure: bool,
+    clear_output: bool,
     dry_run: bool = False,
 ) -> tuple[int, int, int]:
     copied = 0
     skipped = 0
     failed = 0
-    for file_path in sorted(file_paths):
-        target_relative = file_path if not file_path.is_absolute() else file_path.relative_to(file_path.anchor)
-        target_path = output_prefix / target_relative
-        if not file_path.exists():
-            print(f"warning: source file not found: {file_path}", file=sys.stderr)
+
+    if clear_output and not dry_run and output_prefix.exists():
+        try:
+            shutil.rmtree(output_prefix)
+        except Exception as exc:
+            print(f"error clearing output directory {output_prefix}: {exc}", file=sys.stderr)
+            return 0, 0, 1
+
+    if not dry_run:
+        output_prefix.mkdir(parents=True, exist_ok=True)
+
+    for file_entry in sorted(files, key=lambda x: str(x.source)):
+        source_path = file_entry.source
+        if keep_structure:
+            target_relative = (
+                source_path if not source_path.is_absolute() else source_path.relative_to(source_path.anchor)
+            )
+            target_path = output_prefix / target_relative
+        else:
+            suite_part = file_entry.suite or "unknown"
+            category_part = file_entry.category or "unknown"
+            target_filename = f"{suite_part}+{category_part}+{file_entry.filename}"
+            target_path = output_prefix / target_filename
+
+        if not source_path.exists():
+            print(f"warning: source file not found: {source_path}", file=sys.stderr)
             skipped += 1
             continue
         if dry_run:
-            print(f"would copy: {file_path} -> {target_path}")
+            print(f"would copy: {source_path} -> {target_path}")
             copied += 1
             continue
         try:
             target_path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(file_path, target_path)
+            shutil.copy2(source_path, target_path)
             copied += 1
         except Exception as exc:
-            print(f"error copying {file_path}: {exc}", file=sys.stderr)
+            print(f"error copying {source_path}: {exc}", file=sys.stderr)
             failed += 1
     return copied, skipped, failed
 
@@ -243,7 +302,9 @@ def main() -> int:
     print("=" * 60)
     print()
 
-    file_paths, available_solvers = collect_file_paths(
+    keep_structure = args.keep_structure or not args.flatten
+
+    file_records, available_solvers = collect_file_paths(
         args.xlsx_file,
         args.consistency,
         target_result,
@@ -252,15 +313,23 @@ def main() -> int:
 
     if available_solvers:
         print(f"Available solver columns: {', '.join(available_solvers)}")
-    print(f"Matching files found: {len(file_paths)}")
+    print(f"Matching files found: {len(file_records)}")
+    print(f"  Keep structure: {keep_structure}")
+    print(f"  Clear output first: {args.clear_output}")
 
     print()
-    if not file_paths:
+    if not file_records:
         print("No files to collect after filtering")
         return 0
 
-    print(f"Copying {len(file_paths)} file(s)...")
-    copied, skipped, failed = copy_files(file_paths, output_dir, args.dry_run)
+    print(f"Copying {len(file_records)} file(s)...")
+    copied, skipped, failed = copy_files(
+        file_records,
+        output_dir,
+        keep_structure=keep_structure,
+        clear_output=args.clear_output,
+        dry_run=args.dry_run,
+    )
     print()
     print("=" * 60)
     print("Summary:")
