@@ -9,7 +9,7 @@ show_usage() {
 Usage: batch.sh [OPTIONS]
 
 Options:
-  -s, --solver SOLVER        Solver name to use (required): z3, z3-noodler, cvc5, ostrich
+  -s, --solver SOLVER        Solver name to use (required): z3, z3-noodler, z3-noodler-mocha, cvc5, ostrich
   -t, --timeout SEC          Timeout per file in seconds (default: 60)
   -i, --input-dir DIR        Directory containing SMT-LIB files (default: benchmarks)
   -o, --output-dir DIR       Directory to store per-task logs (default: results)

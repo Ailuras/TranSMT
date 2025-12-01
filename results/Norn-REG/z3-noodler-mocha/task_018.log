@@ -1,0 +1,113 @@
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-104.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:33:48
+END: 2025-12-01 13:33:48
+DURATION_SEC: 0.108
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1052.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:33:48
+END: 2025-12-01 13:33:48
+DURATION_SEC: 0.034
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1053.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:33:48
+END: 2025-12-01 13:34:48
+DURATION_SEC: 60.022
+STATUS: TIMEOUT
+EXIT_CODE: 143
+-----------------------------------------------------------
+
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1054.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:34:48
+END: 2025-12-01 13:35:49
+DURATION_SEC: 61.014
+STATUS: TIMEOUT
+EXIT_CODE: 137
+-----------------------------------------------------------
+/home/hanrui/REG-Split/solvers/linux/z3-noodler-mocha/run.sh: line 44: 809150 Killed                  timeout --preserve-status --kill-after=1 "$TIMEOUT" "$Z3_NOODLER_MOCHA_BIN" -T:"$TIMEOUT" model=true "$SMT_FILE"
+
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1055.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:35:50
+END: 2025-12-01 13:36:50
+DURATION_SEC: 60.036
+STATUS: TIMEOUT
+EXIT_CODE: 143
+-----------------------------------------------------------
+
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1056.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:36:50
+END: 2025-12-01 13:37:50
+DURATION_SEC: 60.568
+STATUS: TIMEOUT
+EXIT_CODE: 143
+-----------------------------------------------------------
+
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1057.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:37:50
+END: 2025-12-01 13:38:50
+DURATION_SEC: 60.332
+STATUS: TIMEOUT
+EXIT_CODE: 143
+-----------------------------------------------------------
+
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1058.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:38:51
+END: 2025-12-01 13:39:51
+DURATION_SEC: 60.377
+STATUS: TIMEOUT
+EXIT_CODE: 143
+-----------------------------------------------------------
+
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1059.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:39:51
+END: 2025-12-01 13:40:52
+DURATION_SEC: 60.952
+STATUS: TIMEOUT
+EXIT_CODE: 143
+-----------------------------------------------------------
+
+===========================================================
+Solver: z3-noodler-mocha
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1060.smt2
+TIMEOUT: 60s
+START: 2025-12-01 13:40:52
+END: 2025-12-01 13:41:52
+DURATION_SEC: 60.269
+STATUS: TIMEOUT
+EXIT_CODE: 143
+-----------------------------------------------------------
+
