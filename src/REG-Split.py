@@ -3371,7 +3371,7 @@ class LemmaGenerator:
             if expr_tree:
                 logging.debug3(f"Got char expression tree for literal {lit_index}")
                 expr_tree_lemma_left = ExpressionTree.OR([ExpressionTree.LEAF(lit.index), expr_tree])
-                expr_tree_lemma_right = ExpressionTree.OR([ExpressionTree.NOT(expr_tree), ExpressionTree.LEAF(lit.index)])
+                expr_tree_lemma_right = ExpressionTree.OR([ExpressionTree.NOT(ExpressionTree.LEAF(lit.index)), expr_tree])
                 lemma_index_left = self.create_lemma(expr_tree_lemma_left, lemma_type='char')
                 lemma_index_right = self.create_lemma(expr_tree_lemma_right, lemma_type='char')
                 logging.debug3(f"Lemma({lemma_index_left}): {expr_tree_lemma_left.get_comment()}")

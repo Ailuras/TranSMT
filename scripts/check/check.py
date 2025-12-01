@@ -112,11 +112,6 @@ def parse_args() -> argparse.Namespace:
         help="Directory to copy REG-Split output into (filename will match the input).",
     )
     parser.add_argument(
-        "--keep-temp",
-        action="store_true",
-        help="Keep the temporary REG-Split output file.",
-    )
-    parser.add_argument(
         "--reg-split-level",
         type=int,
         help="Pass log level to REG-Split (--level/-l).",
@@ -439,8 +434,6 @@ def main() -> int:
         print_table(results)
         if save_path and reg_split_result.success:
             print(f"\nREG-Split output saved to: {save_path}")
-        elif args.keep_temp and reg_split_result.success:
-            print(f"\nREG-Split output kept at: {reg_split_result.output_path}")
         if args.details:
             print_details(reg_split_result, results)
 
@@ -450,7 +443,7 @@ def main() -> int:
             return 1
         return 0
     finally:
-        if temp_dir and not args.keep_temp:
+        if temp_dir:
             shutil.rmtree(temp_dir, ignore_errors=True)
 
 

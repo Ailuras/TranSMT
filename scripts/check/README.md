@@ -21,7 +21,6 @@ python3 scripts/check/check.py <smt_file> [选项]
 - `--solver-timeout name=seconds`：为特定求解器单独设定超时，可重复传入。
 - `--platform auto|macos|linux`：强制选择求解器脚本平台目录。
 - `--save <dir>`：将 REG-Split 的输出复制到指定目录下，文件名与原始输入文件一致；默认不保留转换结果。
-- `--keep-temp`：保留用于求解的临时转换文件，便于进一步排查。
 - `--reg-split-level <int>` / `--reg-split-tree`：透传给 `src/REG-Split.py` 的日志级别与树形输出。
 - `--details`：打印 REG-Split 与求解器的 stdout/stderr。
 - `--no-color`：禁用彩色输出。
@@ -50,5 +49,5 @@ python3 scripts/check/check.py <smt_file> [选项]
 
 ## 注意事项
 - 求解器脚本路径需存在且可执行；其内部依赖的二进制需自行配置。
-- 未指定 `--save` 或 `--keep-temp` 时，转换文件会在脚本结束后清理。
+- 未指定 `--save` 时，转换文件会在脚本结束后清理。
 - `--solver` 接受多个值，会持续读取后续位置参数；若要把 `--solver` 写在文件路径之前，请使用 `--solver ... -- <smt_file>` 或直接将 `<smt_file>` 放在命令最前。
