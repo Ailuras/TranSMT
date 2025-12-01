@@ -1,0 +1,96 @@
+===========================================================
+Solver: ostrich
+FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-77.smt2
+TIMEOUT: 60s
+START: 2025-12-01 22:00:36
+END: 2025-12-01 22:00:41
+DURATION_SEC: 5.200
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: ostrich
+FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-80.smt2
+TIMEOUT: 60s
+START: 2025-12-01 22:00:41
+END: 2025-12-01 22:00:43
+DURATION_SEC: 2.312
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: ostrich
+FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-83.smt2
+TIMEOUT: 60s
+START: 2025-12-01 22:00:43
+END: 2025-12-01 22:00:44
+DURATION_SEC: 1.416
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: ostrich
+FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-87.smt2
+TIMEOUT: 60s
+START: 2025-12-01 22:00:44
+END: 2025-12-01 22:00:46
+DURATION_SEC: 1.878
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: ostrich
+FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-91.smt2
+TIMEOUT: 60s
+START: 2025-12-01 22:00:46
+END: 2025-12-01 22:00:48
+DURATION_SEC: 1.749
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: ostrich
+FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-94.smt2
+TIMEOUT: 60s
+START: 2025-12-01 22:00:48
+END: 2025-12-01 22:00:50
+DURATION_SEC: 1.828
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: ostrich
+FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-96.smt2
+TIMEOUT: 60s
+START: 2025-12-01 22:00:50
+END: 2025-12-01 22:00:52
+DURATION_SEC: 2.333
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: ostrich
+FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-98.smt2
+TIMEOUT: 60s
+START: 2025-12-01 22:00:52
+END: 2025-12-01 22:00:55
+DURATION_SEC: 2.372
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+

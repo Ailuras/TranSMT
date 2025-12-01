@@ -3364,18 +3364,18 @@ class LemmaGenerator:
                         logging.debug3(f"Lemma({lemma_index_left}): {expr_tree_lemma_left.get_comment()}")
                         logging.debug3(f"Lemma({lemma_index_right}): {expr_tree_lemma_right.get_comment()}")
         
-        for lit_index in pure_none_lits + pure_false_lits:
-            lit = self.info_manager.literals[lit_index]
-            logging.debug2(f"Processing false literal {lit_index} for char lemmas")
-            expr_tree = self.get_exptree_char(lit)
-            if expr_tree:
-                logging.debug3(f"Got char expression tree for literal {lit_index}")
-                expr_tree_lemma_left = ExpressionTree.OR([ExpressionTree.LEAF(lit.index), expr_tree])
-                expr_tree_lemma_right = ExpressionTree.OR([ExpressionTree.NOT(ExpressionTree.LEAF(lit.index)), expr_tree])
-                lemma_index_left = self.create_lemma(expr_tree_lemma_left, lemma_type='char')
-                lemma_index_right = self.create_lemma(expr_tree_lemma_right, lemma_type='char')
-                logging.debug3(f"Lemma({lemma_index_left}): {expr_tree_lemma_left.get_comment()}")
-                logging.debug3(f"Lemma({lemma_index_right}): {expr_tree_lemma_right.get_comment()}")
+        # for lit_index in pure_none_lits + pure_false_lits:
+        #     lit = self.info_manager.literals[lit_index]
+        #     logging.debug2(f"Processing false literal {lit_index} for char lemmas")
+        #     expr_tree = self.get_exptree_char(lit)
+        #     if expr_tree:
+        #         logging.debug3(f"Got char expression tree for literal {lit_index}")
+        #         expr_tree_lemma_left = ExpressionTree.OR([ExpressionTree.LEAF(lit.index), expr_tree])
+        #         expr_tree_lemma_right = ExpressionTree.OR([ExpressionTree.NOT(ExpressionTree.LEAF(lit.index)), expr_tree])
+        #         lemma_index_left = self.create_lemma(expr_tree_lemma_left, lemma_type='char')
+        #         lemma_index_right = self.create_lemma(expr_tree_lemma_right, lemma_type='char')
+        #         logging.debug3(f"Lemma({lemma_index_left}): {expr_tree_lemma_left.get_comment()}")
+        #         logging.debug3(f"Lemma({lemma_index_right}): {expr_tree_lemma_right.get_comment()}")
 
     def get_exptree_var(self, lit, index):
         if lit.type != 'string' or not isinstance(lit.expr, list) or lit.expr[0] != 'str.in_re':

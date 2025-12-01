@@ -1,0 +1,120 @@
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ab+norn-benchmark-153.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:58
+END: 2025-12-01 21:58:58
+DURATION_SEC: 0.046
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ab+norn-benchmark-61.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:58
+END: 2025-12-01 21:58:58
+DURATION_SEC: 0.042
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ab+norn-benchmark-62.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:58
+END: 2025-12-01 21:58:58
+DURATION_SEC: 0.038
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ab+norn-benchmark-65.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:59
+END: 2025-12-01 21:58:59
+DURATION_SEC: 0.040
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ab+norn-benchmark-67.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:59
+END: 2025-12-01 21:58:59
+DURATION_SEC: 0.037
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ab+norn-benchmark-68.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:59
+END: 2025-12-01 21:58:59
+DURATION_SEC: 0.054
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ab+norn-benchmark-89.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:59
+END: 2025-12-01 21:58:59
+DURATION_SEC: 0.040
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ab+norn-benchmark-92.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:59
+END: 2025-12-01 21:58:59
+DURATION_SEC: 0.040
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ab+norn-benchmark-98.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:59
+END: 2025-12-01 21:58:59
+DURATION_SEC: 0.031
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+unsat
+
+===========================================================
+Solver: z3
+FILE: test/REG/2015-Norn+ChunkSplit+norn-benchmark-20.smt2
+TIMEOUT: 60s
+START: 2025-12-01 21:58:59
+END: 2025-12-01 21:58:59
+DURATION_SEC: 0.051
+STATUS: SUCCESS
+EXIT_CODE: 0
+-----------------------------------------------------------
+sat
+
