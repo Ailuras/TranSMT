@@ -37,7 +37,12 @@ def parse_args() -> argparse.Namespace:
         "--output",
         type=Path,
         default=None,
-        help="复制到的输出目录（默认当前工作目录）。",
+        help="复制到的输出目录（默认当前工作目录）。使用 --filter 时，此参数为用于筛选的路径。",
+    )
+    parser.add_argument(
+        "--filter",
+        action="store_true",
+        help="筛选模式：在原始文件夹中删除未出现在表格中的例子。",
     )
     structure_group = parser.add_mutually_exclusive_group()
     structure_group.add_argument(
@@ -136,6 +141,43 @@ def load_conflict_files(xlsx_file: Path, source_index: int) -> Tuple[List[Compar
         workbook.close()
 
 
+def filter_files(
+    files: Sequence[CompareFile],
+    filter_dir: Path,
+    dry_run: bool,
+) -> tuple[int, int, int, int]:
+    kept = 0
+    deleted = 0
+    failed = 0
+    total_scanned = 0
+    if not filter_dir.exists():
+        print(f"error: filter directory not found: {filter_dir}", file=sys.stderr)
+        return 0, 0, 1, 0
+    if not filter_dir.is_dir():
+        print(f"error: filter path is not a directory: {filter_dir}", file=sys.stderr)
+        return 0, 0, 1, 0
+    valid_paths = {file_entry.source.resolve() for file_entry in files}
+    for file_path in filter_dir.rglob("*"):
+        if not file_path.is_file():
+            continue
+        total_scanned += 1
+        file_path_resolved = file_path.resolve()
+        if file_path_resolved in valid_paths:
+            kept += 1
+            continue
+        if dry_run:
+            print(f"would delete: {file_path}")
+            deleted += 1
+            continue
+        try:
+            file_path.unlink()
+            deleted += 1
+        except Exception as exc:
+            print(f"error deleting {file_path}: {exc}", file=sys.stderr)
+            failed += 1
+    return kept, deleted, failed, total_scanned
+
+
 def copy_files(
     files: Sequence[CompareFile],
     output_dir: Path,
@@ -193,52 +235,87 @@ def copy_files(
 
 def main() -> int:
     args = parse_args()
-    keep_structure = args.keep_structure or not args.flatten
-    output_dir = args.output or Path.cwd()
-
-    files, path_label = load_conflict_files(args.xlsx_file, args.source_index)
-
-    print("=" * 60)
-    print("Configuration:")
-    print(f"  Excel file: {args.xlsx_file}")
-    print(f"  Using column: {path_label}")
-    print(f"  Source index: {args.source_index}")
-    print(f"  Output directory: {output_dir}")
-    print(f"  Keep structure: {keep_structure}")
-    print(f"  Clear output first: {args.clear_output}")
-    if args.dry_run:
-        print("  Mode: DRY RUN (no files will be copied)")
-    print("=" * 60)
-    print()
-
-    print(f"Conflict files found: {len(files)}")
-    if not files:
-        print("No conflict rows to collect")
-        return 0
-
-    print(f"Copying {len(files)} file(s)...")
-    copied, skipped, failed = copy_files(
-        files,
-        output_dir,
-        keep_structure=keep_structure,
-        clear_output=args.clear_output,
-        dry_run=args.dry_run,
-    )
-
-    print()
-    print("=" * 60)
-    print("Summary:")
-    if args.dry_run:
-        print(f"  Would copy: {copied}")
+    if args.filter:
+        if not args.output:
+            print("error: --output is required when using --filter", file=sys.stderr)
+            return 1
+        filter_dir = args.output
+        files, path_label = load_conflict_files(args.xlsx_file, args.source_index)
+        print("=" * 60)
+        print("Configuration:")
+        print(f"  Excel file: {args.xlsx_file}")
+        print(f"  Using column: {path_label}")
+        print(f"  Source index: {args.source_index}")
+        print(f"  Filter directory: {filter_dir}")
+        if args.dry_run:
+            print("  Mode: DRY RUN (no files will be deleted)")
+        print("=" * 60)
+        print()
+        print(f"Conflict files found: {len(files)}")
+        if not files:
+            print("No conflict rows to filter")
+            return 0
+        print(f"Filtering files in {filter_dir}...")
+        kept, deleted, failed, total_scanned = filter_files(
+            files,
+            filter_dir,
+            dry_run=args.dry_run,
+        )
+        print()
+        print("=" * 60)
+        print("Summary:")
+        print(f"  Total files scanned: {total_scanned}")
+        print(f"  Files kept: {kept}")
+        if args.dry_run:
+            print(f"  Files would be deleted: {deleted}")
+        else:
+            print(f"  Files deleted: {deleted}")
+        if failed:
+            print(f"  Failed operations: {failed}")
+        print("=" * 60)
+        return 1 if failed > 0 else 0
     else:
-        print(f"  Successfully copied: {copied}")
-    if skipped:
-        print(f"  Skipped (not found): {skipped}")
-    if failed:
-        print(f"  Failed: {failed}")
-    print("=" * 60)
-
-    return 1 if failed > 0 else 0
+        keep_structure = args.keep_structure or not args.flatten
+        output_dir = args.output or Path.cwd()
+        files, path_label = load_conflict_files(args.xlsx_file, args.source_index)
+        print("=" * 60)
+        print("Configuration:")
+        print(f"  Excel file: {args.xlsx_file}")
+        print(f"  Using column: {path_label}")
+        print(f"  Source index: {args.source_index}")
+        print(f"  Output directory: {output_dir}")
+        print(f"  Keep structure: {keep_structure}")
+        print(f"  Clear output first: {args.clear_output}")
+        if args.dry_run:
+            print("  Mode: DRY RUN (no files will be copied)")
+        print("=" * 60)
+        print()
+        print(f"Conflict files found: {len(files)}")
+        if not files:
+            print("No conflict rows to collect")
+            return 0
+        print(f"Copying {len(files)} file(s)...")
+        copied, skipped, failed = copy_files(
+            files,
+            output_dir,
+            keep_structure=keep_structure,
+            clear_output=args.clear_output,
+            dry_run=args.dry_run,
+        )
+        print()
+        print("=" * 60)
+        print("Summary:")
+        print(f"  Total conflict files in table: {len(files)}")
+        if args.dry_run:
+            print(f"  Files would be copied: {copied}")
+        else:
+            print(f"  Files successfully copied: {copied}")
+        if skipped:
+            print(f"  Files skipped (not found): {skipped}")
+        if failed:
+            print(f"  Failed operations: {failed}")
+        print("=" * 60)
+        return 1 if failed > 0 else 0
 
 
 if __name__ == "__main__":

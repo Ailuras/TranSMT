@@ -43,7 +43,9 @@ python3 scripts/collect/collect.py charts/result.xlsx --result TIMEOUT --solvers
 
 ## collect_compare.py（对比表收集）
 
-针对 `scripts/compare/compare.py` 生成的 `compare.xlsx`（`Comparison` 工作表），收集 `consistency` 为 `Conflict` 的用例。
+针对 `scripts/compare/compare.py` 生成的 `compare.xlsx`（`Comparison` 工作表），收集 `consistency` 为 `Conflict` 的用例。支持两种模式：
+- **收集模式**（默认）：将冲突用例复制到指定输出目录。
+- **筛选模式**（`--filter`）：在原始文件夹中删除未出现在表格中的例子。
 
 ### 用法示例
 ```bash
@@ -55,15 +57,25 @@ python3 scripts/collect/collect_compare.py charts/compare.xlsx --source-index 2 
 
 # 复制前清空输出目录
 python3 scripts/collect/collect_compare.py charts/compare.xlsx --clear-output --output /tmp/conflicts
+
+# 筛选模式：在原始文件夹中删除未出现在表格中的例子
+python3 scripts/collect/collect_compare.py charts/compare.xlsx --filter --output test/norn
+
+# 筛选模式：使用 path_2 列确定要保留的例子
+python3 scripts/collect/collect_compare.py charts/compare.xlsx --filter --output test/norn --source-index 2
+
+# 筛选模式：仅预览将要删除的文件
+python3 scripts/collect/collect_compare.py charts/compare.xlsx --filter --output test/norn --dry-run
 ```
 
 ### 参数
 - `xlsx_file`：`compare.py` 生成的对比表（`Comparison` 工作表）。
-- `--source-index`：选择使用哪一列路径，`1` 或 `2`（默认 `1`），对应 `Comparison` 表中第一/第二个 `path_*` 列（顺序与 compare 输入文件一致）。
-- `--output`：输出目录（默认当前工作目录）。
-- `--flatten`：不保持目录结构，文件名重命名为 `suite+category+filename`。
-- `--clear-output`：复制前清空输出目录（默认不清空，直接覆盖）。
-- `--dry-run`：仅打印将要复制的文件，不执行复制。
+- `--source-index`：选择使用哪一列路径，`1` 或 `2`（默认 `1`），对应 `Comparison` 表中第一/第二个 `path_*` 列（顺序与 compare 输入文件一致）。在筛选模式下，用于确定要保留的例子。
+- `--output`：输出目录（默认当前工作目录）。使用 `--filter` 时，此参数为用于筛选的路径（必需）。
+- `--filter`：筛选模式，在原始文件夹中删除未出现在表格中的例子。使用此参数后，`--output` 的含义变为筛选路径。
+- `--flatten`：不保持目录结构，文件名重命名为 `suite+category+filename`（筛选模式下无效）。
+- `--clear-output`：复制前清空输出目录（默认不清空，直接覆盖，筛选模式下无效）。
+- `--dry-run`：仅打印将要执行的操作，不实际执行。复制模式下显示将要复制的文件，筛选模式下显示将要删除的文件。
 
 ## 依赖
 ```bash

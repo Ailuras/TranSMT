@@ -85,3 +85,4 @@ nohup ./scripts/batch/batch.sh -s z3-noodler -i test/Norn -o results/Test-Norn/z
 python3 scripts/report/aggregate.py results/Test-Norn --output charts/Test-Norn.xlsx
 python3 scripts/report/aggregate.py results/Test-REG --output charts/Test-REG.xlsx
 python3 scripts/compare/compare.py charts/Test-Norn.xlsx charts/Test-REG.xlsx --soft --output charts/Test-compare.xlsx
+python3 scripts/collect/collect_compare.py charts/Test-compare.xlsx --filter --output test/Norn
