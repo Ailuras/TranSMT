@@ -3,54 +3,74 @@ import math
 import logging
 import argparse
 import itertools
-from colorama import Fore, Back, Style, init
+from colorama import Fore, Style, init
 from collections import deque
 from functools import reduce
+from pathlib import Path
 
 def setup_logger(level=20):
-    logging.basicConfig(
-        level=level,
-        format='%(asctime)s - %(levelname)s - %(message)s',
-        force=True
+    """
+    Logging levels (lower number = noisier, only shown when level threshold is low):
+      DEBUG0(10): trace-level churn (per literal creation/rewrites)
+      DEBUG1(11): verbose steps inside algorithms
+      DEBUG2(12): rule/phase decisions and summaries
+      DEBUG3(13): results (lemmas created, key outcomes)
+      DEBUG4(14): high-level phase markers
+      DEBUG5(15): reserved for rare top-level milestones
+    """
+    def normalize_level(lvl):
+        if isinstance(lvl, str) and lvl.isdigit():
+            lvl = int(lvl)
+        if isinstance(lvl, int) and 0 <= lvl <= 5:
+            return 10 + lvl
+        return lvl
+
+    resolved_level = normalize_level(level)
+    logging.addLevelName(logging.DEBUG, "DEBUG0")
+    for idx, lvl in enumerate(range(11, 16), start=1):
+        logging.addLevelName(lvl, f"DEBUG{idx}")
+
+    class ShortPathFormatter(logging.Formatter):
+        def __init__(self, root_path, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.root_path = Path(root_path).resolve()
+
+        def format(self, record):
+            try:
+                path = Path(record.pathname).resolve()
+                record.shortpath = str(path.relative_to(self.root_path))
+            except Exception:
+                record.shortpath = Path(record.pathname).name
+            return super().format(record)
+
+    formatter = ShortPathFormatter(
+        Path.cwd(),
+        fmt='[%(levelname)s] %(shortpath)s:%(lineno)4d %(funcName)-18s - %(message)s'
     )
-    logging.addLevelName(11, "DEBUG1")
-    logging.addLevelName(12, "DEBUG2")
-    logging.addLevelName(13, "DEBUG3")
-    logging.addLevelName(14, "DEBUG4")
-    logging.addLevelName(15, "DEBUG5")
-    def debug1(self, message, *args, **kwargs):
-        if self.isEnabledFor(11):
-            colored_message = f"{Back.RED}{message}{Style.RESET_ALL}"
-            self._log(11, colored_message, args, **kwargs)
-    def debug2(self, message, *args, **kwargs):
-        if self.isEnabledFor(12):
-            colored_message = f"{Back.BLUE}{message}{Style.RESET_ALL}"
-            self._log(12, colored_message, args, **kwargs)
-    def debug3(self, message, *args, **kwargs):
-        if self.isEnabledFor(13):
-            colored_message = f"{Back.CYAN}{message}{Style.RESET_ALL}"
-            self._log(13, colored_message, args, **kwargs)
-    def debug4(self, message, *args, **kwargs):
-        if self.isEnabledFor(14):
-            colored_message = f"{Back.GREEN}{message}{Style.RESET_ALL}"
-            self._log(14, colored_message, args, **kwargs)
-    def debug5(self, message, *args, **kwargs):
-        if self.isEnabledFor(15):
-            colored_message = f"{Back.YELLOW}{message}{Style.RESET_ALL}"
-            self._log(15, colored_message, args, **kwargs)
-    logging.Logger.debug1 = debug1
-    logging.Logger.debug2 = debug2
-    logging.Logger.debug3 = debug3
-    logging.Logger.debug4 = debug4
-    logging.Logger.debug5 = debug5
-    def colored_log(level, color, msg, *args, **kwargs):
-        colored_msg = f"{color}{msg}{Style.RESET_ALL}"
-        logging.log(level, colored_msg, *args, **kwargs)
-    setattr(logging, 'debug1', lambda msg, *args, **kwargs: colored_log(11, Back.RED, msg, *args, **kwargs))
-    setattr(logging, 'debug2', lambda msg, *args, **kwargs: colored_log(12, Back.BLUE, msg, *args, **kwargs))
-    setattr(logging, 'debug3', lambda msg, *args, **kwargs: colored_log(13, Back.CYAN, msg, *args, **kwargs))
-    setattr(logging, 'debug4', lambda msg, *args, **kwargs: colored_log(14, Back.GREEN, msg, *args, **kwargs))
-    setattr(logging, 'debug5', lambda msg, *args, **kwargs: colored_log(15, Back.YELLOW, msg, *args, **kwargs))
+    handler = logging.StreamHandler()
+    handler.setFormatter(formatter)
+    logging.basicConfig(level=resolved_level, handlers=[handler], force=True)
+
+    def make_debug(level_value, color):
+        def debug_fn(self, message, *args, **kwargs):
+            if self.isEnabledFor(level_value):
+                colored_message = f"{color}{message}{Style.RESET_ALL}"
+                self._log(level_value, colored_message, args, **kwargs, stacklevel=2)
+        return debug_fn
+    logging.Logger.debug0 = make_debug(logging.DEBUG, Style.DIM + Fore.WHITE)
+    logging.Logger.debug1 = make_debug(11, Style.DIM + Fore.BLUE)
+    logging.Logger.debug2 = make_debug(12, Style.NORMAL + Fore.GREEN)
+    logging.Logger.debug3 = make_debug(13, Style.BRIGHT + Fore.CYAN)
+    logging.Logger.debug4 = make_debug(14, Style.BRIGHT + Fore.MAGENTA)
+    logging.Logger.debug5 = make_debug(15, Style.BRIGHT + Fore.YELLOW)
+
+    root_logger = logging.getLogger()
+    logging.debug0 = root_logger.debug0
+    logging.debug1 = root_logger.debug1
+    logging.debug2 = root_logger.debug2
+    logging.debug3 = root_logger.debug3
+    logging.debug4 = root_logger.debug4
+    logging.debug5 = root_logger.debug5
     init()
 
 class Parser:
@@ -600,7 +620,11 @@ class ExpressionTree:
         if self.op == 'not':
             return f"(not {self.elements[0].get_comment()})"
         elif self.op == 'leaf':
-            return f"Leaf({self.elements[0]})"
+            lit_index = self.elements[0]
+            if self.info_manager and 0 <= lit_index < len(self.info_manager.literals):
+                lit = self.info_manager.literals[lit_index]
+                return f"Leaf({lit_index}: {Parser.to_str(lit.expr)})"
+            return f"Leaf({lit_index})"
         return f"({self.op} {' '.join([e.get_comment() for e in self.elements])})"
     
     def get_expr(self):
@@ -736,11 +760,12 @@ class SMTLemma:
         return None
     
     def get_comment(self):
+        type_tag = f"[{self.type}]" if self.type else "[unknown]"
         if self.comment:
-            return f"; {self.comment}"
+            return f"{type_tag} {self.comment}"
         if self.expr_tree:
-            return self.expr_tree.get_comment()
-        return f"Lemma({self.index})"
+            return f"{type_tag} {self.expr_tree.get_comment()}"
+        return f"{type_tag} Lemma({self.index})"
     
     def get_expr(self):
         if self.expr_tree:
@@ -966,6 +991,7 @@ class InfoManager:
         return var.index
 
     def add_literal(self, lit):
+        logging.debug0(f"Add literal({self.literal_counter}): {Parser.to_str(lit.expr)}")
         lit.index = self.literal_counter
         self.literals.append(lit)
         self.literal_counter += 1
@@ -1719,7 +1745,7 @@ class RegexProcessor:
             else:
                 return 'false'
         except Exception as e:
-            logging.debug1(f"Exception in is_str_in_regex: {e}, for string '{constant_str}' and pattern '{regex_pattern}'")
+            logging.debug2(f"Exception in is_str_in_regex: {e}, for string '{constant_str}' and pattern '{regex_pattern}'")
             return 'false'
 
     def is_union_kleen_star(self, re_expr):
@@ -2235,7 +2261,7 @@ class RegexProcessor:
         right_mid = re_expr[constant_in_index]
         right_right = re_expr[constant_in_index+1:]
         if not self.can_be_empty(right_left):
-            logging.debug1(f"{Parser.to_str(right_left)} can't be empty")
+            logging.debug2(f"{Parser.to_str(right_left)} can't be empty")
             return []
         deploy_pattern = self.get_deploy_pattern(right_mid, constant, mode='first')
         if not deploy_pattern:
@@ -3048,9 +3074,9 @@ class LemmaGenerator:
 
     def create_literal(self, expr):
         lit = SMTLit(expr)
-        logging.debug(f"Create literal: {Parser.to_str(expr)}")
+        logging.debug0(f"Create literal: {Parser.to_str(expr)}")
         lit = self.rewrite_lit(lit)
-        logging.debug(f"Rewrite literal: {Parser.to_str(lit.expr)}")
+        logging.debug0(f"Rewrite literal: {Parser.to_str(lit.expr)}")
         lit_find = self.info_manager.find_literal(lit)
         lit_index = lit_find.index if lit_find else self.info_manager.add_literal(lit)
         is_new = lit_find is None
@@ -3137,7 +3163,7 @@ class LemmaGenerator:
     def get_lemmas_length(self, lit):
         if lit.type != 'string':
             return
-        logging.debug4(f"Processing lit: {Parser.to_str(lit.expr)}")
+        logging.debug2(f"Processing lit: {Parser.to_str(lit.expr)}")
         length_exprs = self.arith_processor.get_length_expr(lit)
         if length_exprs:
             left_expr = lit.expr[1]
@@ -3194,10 +3220,10 @@ class LemmaGenerator:
     def get_lemmas_split(self, lit):
         if lit.type != 'string':
             return
-        logging.debug4(f"Processing clause: {Parser.to_str(lit.expr)}")
+        logging.debug2(f"Processing clause: {Parser.to_str(lit.expr)}")
         expr_tree = self.get_exptree_split(lit.expr)
         if expr_tree:
-            logging.debug4(f"Got expr_tree: {expr_tree.get_comment()}")
+            logging.debug2(f"Got expr_tree: {expr_tree.get_comment()}")
             expr_tree_lemma_left = ExpressionTree.OR([ExpressionTree.NOT(ExpressionTree.LEAF(lit.index)), expr_tree])
             expr_tree_lemma_right = ExpressionTree.OR([ExpressionTree.NOT(expr_tree), ExpressionTree.LEAF(lit.index)])
             lemma_index_left = self.create_lemma(expr_tree_lemma_left, lemma_type='split')
@@ -3220,7 +3246,7 @@ class LemmaGenerator:
         vars_found = self.regex_processor.get_variables(str_expr)
         if len(vars_found) == 0:
             lit_index, _ = self.create_literal(expr)
-            logging.debug(f"Got literal({lit_index}): {self.info_manager.literals[lit_index]}, reason: no variables")
+            logging.debug0(f"Got literal({lit_index}): {self.info_manager.literals[lit_index]}, reason: no variables")
             return ExpressionTree.LEAF(lit_index)
         if (isinstance(str_expr[0], str) and str_expr[0].startswith('"')) or (isinstance(str_expr[-1], str) and str_expr[-1].startswith('"')):
             reversed = False
@@ -3231,11 +3257,11 @@ class LemmaGenerator:
             constant_in_indices = self.regex_processor.get_index_constant_in_pattern(re_expr, str_expr[0])
             if not constant_in_indices:
                 lit_index, _ = self.create_literal('false')
-                logging.debug(f"Got literal({lit_index}): {self.info_manager.literals[lit_index]} which is false, reason: no constant in right_expr")
+                logging.debug0(f"Got literal({lit_index}): {self.info_manager.literals[lit_index]} which is false, reason: no constant in right_expr")
                 return ExpressionTree.LEAF(lit_index)
             exptrees = []
             for constant_in_index in constant_in_indices:
-                logging.debug(f"Processing constant_in_index: {constant_in_index}")
+                logging.debug0(f"Processing constant_in_index: {constant_in_index}")
                 re_expr_list = self.regex_processor.get_remove_pattern(str_expr, re_expr, constant_in_index)
                 for new_expr in re_expr_list:
                     if reversed and len(new_expr) == 3 and new_expr[0] == 'str.in_re':
@@ -3273,7 +3299,7 @@ class LemmaGenerator:
                 paired_list = self.regex_processor.get_split_pattern(str_expr, re_expr, constant_index, constant_in_index)
                 if paired_list == None:
                     lit_index, _ = self.create_literal('false')
-                    logging.debug(f"Got literal({lit_index}): {self.info_manager.literals[lit_index]} which is false, reason: still can not split")
+                    logging.debug0(f"Got literal({lit_index}): {self.info_manager.literals[lit_index]} which is false, reason: still can not split")
                     expr_tree.append(ExpressionTree.LEAF(lit_index))
                 else:
                     for left_re_expr, right_re_expr in paired_list:
@@ -3284,13 +3310,13 @@ class LemmaGenerator:
                 return expr_tree[0]
             return ExpressionTree.OR(expr_tree)
         lit_index, _ = self.create_literal(expr)
-        logging.debug(f"Got literal({lit_index}): {self.info_manager.literals[lit_index]}, reason: no rules matched")
+        logging.debug0(f"Got literal({lit_index}): {self.info_manager.literals[lit_index]}, reason: no rules matched")
         return ExpressionTree.LEAF(lit_index)
 
     def get_lemmas_var(self, var):
         if not var.lit_indices:
             return
-        logging.debug3(f"Processing variable: {var.name} with {len(var.lit_indices)} literals")
+        logging.debug2(f"Processing variable: {var.name} with {len(var.lit_indices)} literals")
         pure_none_lits = []
         pure_true_lits = []
         pure_false_lits = []
@@ -3298,7 +3324,7 @@ class LemmaGenerator:
             lit = self.info_manager.literals[lit_index]
             if lit.expr[1] != var.name:
                 continue
-            logging.debug3(f"Got literal: {Parser.to_str(lit.expr)}, pure: {lit.pure if lit.pure else 'none'}, unit: {lit.unit if lit.unit else 'none'}")
+            logging.debug1(f"Got literal: {Parser.to_str(lit.expr)}, pure: {lit.pure if lit.pure else 'none'}, unit: {lit.unit if lit.unit else 'none'}")
             if lit.pure is None:
                 pure_none_lits.append(lit_index)
             if lit.pure == 'true':
@@ -3351,10 +3377,10 @@ class LemmaGenerator:
             for var_tree in var_tree_list:
                 var_lit_index = var_tree.get_unit_lit()
                 var_lit = self.info_manager.literals[var_lit_index]
-                logging.debug3(f"Creating equal expression for lit {Parser.to_str(lit.expr)} and var_lit {Parser.to_str(var_lit.expr)}")
+                logging.debug2(f"Creating equal expression for lit {Parser.to_str(lit.expr)} and var_lit {Parser.to_str(var_lit.expr)}")
                 expr = self.regex_processor.get_equal_expr(lit, var_lit)
                 if expr:
-                    logging.debug(f"Got equal expression: {Parser.to_str(expr)}")
+                    logging.debug0(f"Got equal expression: {Parser.to_str(expr)}")
                     expr_tree = self.get_exptree_split(expr)
                     if expr_tree:
                         expr_tree_lemma_left = ExpressionTree.OR([ExpressionTree.NOT(ExpressionTree.LEAF(lit.index)), ExpressionTree.NOT(var_tree), expr_tree])
@@ -3493,19 +3519,24 @@ class SMTProcessor:
     def get_lemmas(self):
         # original_level = logging.getLogger().getEffectiveLevel()
         # logging.getLogger().setLevel(logging.ERROR)
+        logging.debug4(f"Begin get_lemmas_split")
         for index in range(len(self.info_manager.literals)):
             lit = self.info_manager.literals[index]
             self.lemma_generator.get_lemmas_split(lit)
+        logging.debug4(f"Begin get_lemmas_length")
         for index in range(len(self.info_manager.literals)):
             lit = self.info_manager.literals[index]
             if not lit.origin:
                 self.lemma_generator.get_lemmas_length(lit)
+        logging.debug4(f"Begin rewrite_lemmas")
         is_sat = self.lemma_generator.rewrite_lemmas(self.info_manager.clauses, self.info_manager.lemmas)
         if is_sat == 'UNSAT':
             return is_sat
+        logging.debug4(f"Begin get_lemmas_var")
         for index in range(len(self.info_manager.vars)):
             var = self.info_manager.vars[index]
             self.lemma_generator.get_lemmas_var(var)
+        logging.debug4(f"Begin get_lemmas_var_tmp")
         for index in range(len(self.info_manager.tmp_vars)):
             tmp_var = self.info_manager.tmp_vars[index]
             self.lemma_generator.get_lemmas_var(tmp_var)
@@ -3520,6 +3551,17 @@ class SMTProcessor:
         self.info_manager.update_info()
         is_sat = self.get_lemmas()
         print(is_sat)
+
+        def format_comment(label, index, raw):
+            if not raw:
+                return None
+            text = raw.strip()
+            if text.startswith(';'):
+                text = text[1:].strip()
+            if not text or text.lower() == 'none':
+                return None
+            return f"; [{label}{index}] {text}"
+
         outputs = []
         outputs.extend(self.info_manager.preamble)
         outputs.append("")
@@ -3533,24 +3575,21 @@ class SMTProcessor:
                 outputs.append(tmp_var_smt2)
         outputs.append("")
         for clause in self.info_manager.clauses:
-            outputs.append(clause.get_smt2())
+            clause_smt2 = clause.get_smt2()
+            if clause_smt2:
+                outputs.append(clause_smt2)
+            comment = format_comment('C', clause.index + 1, str(clause))
+            if comment:
+                outputs.append(comment)
         outputs.append("")
         for lemma in self.info_manager.lemmas:
             lemma_smt2 = lemma.get_smt2()
             if lemma_smt2:
                 outputs.append(lemma_smt2)
+            comment = format_comment('L', lemma.index + 1, str(lemma))
+            if comment:
+                outputs.append(comment)
         outputs.extend(self.info_manager.postamble)
-        outputs.append("\n; ========================== [comments] ==========================")
-        outputs.append("; Clause comments")
-        for clause in self.info_manager.clauses:
-            comment = str(clause)
-            if comment:
-                outputs.append(comment)
-        outputs.append("; Lemma comments")
-        for lemma in self.info_manager.lemmas:
-            comment = str(lemma)
-            if comment:
-                outputs.append(comment)
         out = output_file if output_file else input_file
         with open(out, 'w') as f:
             for o in outputs:
@@ -3560,7 +3599,7 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser(description='Process SMT2 files with regex preprocessing')
     parser.add_argument('input_file', help='Input SMT2 file')
     parser.add_argument('output_file', nargs='?', help='Output file (optional)')
-    parser.add_argument('-l', '--level', type=int, default=20, help='Set logging level (default: 20, info level)')
+    parser.add_argument('-l', '--level', default=3, help='Logging level: 0-5 map to DEBUG0-DEBUG5 (default: 3)', type=int)
     parser.add_argument('-t', '--tree', action='store_true', help='Enable tree-style output format')
     args = parser.parse_args()
     setup_logger(args.level)
