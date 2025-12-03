@@ -1,106 +1,105 @@
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ab+norn-benchmark-153.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:14
-END: 2025-12-01 21:59:24
-DURATION_SEC: 10.864
-STATUS: SUCCESS
-EXIT_CODE: 0
+TIMEOUT: 10s
+START: 2025-12-03 16:07:29
+END: 2025-12-03 16:07:39
+DURATION_SEC: 10.101
+STATUS: TIMEOUT
+EXIT_CODE: 143
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ab+norn-benchmark-61.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:24
-END: 2025-12-01 21:59:26
-DURATION_SEC: 1.090
+TIMEOUT: 10s
+START: 2025-12-03 16:07:39
+END: 2025-12-03 16:07:39
+DURATION_SEC: 0.179
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ab+norn-benchmark-62.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:26
-END: 2025-12-01 21:59:28
-DURATION_SEC: 1.959
+TIMEOUT: 10s
+START: 2025-12-03 16:07:39
+END: 2025-12-03 16:07:39
+DURATION_SEC: 0.120
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ab+norn-benchmark-65.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:28
-END: 2025-12-01 21:59:28
-DURATION_SEC: 0.843
+TIMEOUT: 10s
+START: 2025-12-03 16:07:39
+END: 2025-12-03 16:07:39
+DURATION_SEC: 0.191
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ab+norn-benchmark-67.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:28
-END: 2025-12-01 21:59:29
-DURATION_SEC: 0.757
+TIMEOUT: 10s
+START: 2025-12-03 16:07:39
+END: 2025-12-03 16:07:40
+DURATION_SEC: 0.397
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ab+norn-benchmark-68.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:29
-END: 2025-12-01 21:59:30
-DURATION_SEC: 1.035
+TIMEOUT: 10s
+START: 2025-12-03 16:07:40
+END: 2025-12-03 16:07:40
+DURATION_SEC: 0.189
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ab+norn-benchmark-89.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:30
-END: 2025-12-01 21:59:31
-DURATION_SEC: 0.459
+TIMEOUT: 10s
+START: 2025-12-03 16:07:40
+END: 2025-12-03 16:07:40
+DURATION_SEC: 0.138
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ab+norn-benchmark-92.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:31
-END: 2025-12-01 21:59:31
-DURATION_SEC: 0.527
+TIMEOUT: 10s
+START: 2025-12-03 16:07:40
+END: 2025-12-03 16:07:40
+DURATION_SEC: 0.204
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ab+norn-benchmark-98.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:31
-END: 2025-12-01 21:59:32
-DURATION_SEC: 0.251
+TIMEOUT: 10s
+START: 2025-12-03 16:07:40
+END: 2025-12-03 16:07:41
+DURATION_SEC: 0.148
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -109,10 +108,10 @@ unsat
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+ChunkSplit+norn-benchmark-20.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:32
-END: 2025-12-01 21:59:32
-DURATION_SEC: 0.061
+TIMEOUT: 10s
+START: 2025-12-03 16:07:41
+END: 2025-12-03 16:07:41
+DURATION_SEC: 0.095
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

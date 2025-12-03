@@ -1,10 +1,10 @@
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1072.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:58
-END: 2025-12-01 21:58:58
-DURATION_SEC: 0.043
+TIMEOUT: 10s
+START: 2025-12-03 16:07:15
+END: 2025-12-03 16:07:15
+DURATION_SEC: 0.094
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -13,10 +13,10 @@ unsat
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1073.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:58
-END: 2025-12-01 21:58:58
-DURATION_SEC: 0.049
+TIMEOUT: 10s
+START: 2025-12-03 16:07:15
+END: 2025-12-03 16:07:15
+DURATION_SEC: 0.482
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -25,96 +25,96 @@ unsat
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1078.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:58
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.043
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.133
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1079.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.045
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.148
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1080.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.054
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.157
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1081.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.044
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.134
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1082.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.050
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:17
+DURATION_SEC: 0.352
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1083.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.045
+TIMEOUT: 10s
+START: 2025-12-03 16:07:17
+END: 2025-12-03 16:07:17
+DURATION_SEC: 0.285
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1084.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.045
+TIMEOUT: 10s
+START: 2025-12-03 16:07:17
+END: 2025-12-03 16:07:17
+DURATION_SEC: 0.149
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1085.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.045
+TIMEOUT: 10s
+START: 2025-12-03 16:07:17
+END: 2025-12-03 16:07:17
+DURATION_SEC: 0.215
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 

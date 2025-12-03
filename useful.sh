@@ -72,15 +72,15 @@ python3 scripts/collect/collect_compare.py charts/Norn-compare.xlsx --output tes
 python3 scripts/check/check.py test/Norn/2015-Norn+ab+norn-benchmark-10.smt2
 
 python3 scripts/convert/convert.py test/Norn test/REG
-nohup ./scripts/batch/batch.sh -s z3 -i test/REG -o results/Test-REG/z3 -g 10 -j 10 &
-nohup ./scripts/batch/batch.sh -s cvc5 -i test/REG -o results/Test-REG/cvc5 -g 10 -j 10 &
-nohup ./scripts/batch/batch.sh -s ostrich -i test/REG -o results/Test-REG/ostrich -g 10 -j 10 &
-nohup ./scripts/batch/batch.sh -s z3-noodler -i test/REG -o results/Test-REG/z3-noodler -g 10 -j 10 &
+nohup ./scripts/batch/batch.sh -s z3 -i test/REG -o results/Test-REG/z3 -g 10 -j 10 -t 10 &
+nohup ./scripts/batch/batch.sh -s cvc5 -i test/REG -o results/Test-REG/cvc5 -g 10 -j 10 -t 10 &
+nohup ./scripts/batch/batch.sh -s ostrich -i test/REG -o results/Test-REG/ostrich -g 10 -j 10 -t 10 &
+nohup ./scripts/batch/batch.sh -s z3-noodler -i test/REG -o results/Test-REG/z3-noodler -g 10 -j 10 -t 10 &
 
-nohup ./scripts/batch/batch.sh -s z3 -i test/Norn -o results/Test-Norn/z3 -g 10 -j 10 &
-nohup ./scripts/batch/batch.sh -s cvc5 -i test/Norn -o results/Test-Norn/cvc5 -g 10 -j 10 &
-nohup ./scripts/batch/batch.sh -s ostrich -i test/Norn -o results/Test-Norn/ostrich -g 10 -j 10 &
-nohup ./scripts/batch/batch.sh -s z3-noodler -i test/Norn -o results/Test-Norn/z3-noodler -g 10 -j 10 &
+nohup ./scripts/batch/batch.sh -s z3 -i test/Norn -o results/Test-Norn/z3 -g 10 -j 10 -t 10 &
+nohup ./scripts/batch/batch.sh -s cvc5 -i test/Norn -o results/Test-Norn/cvc5 -g 10 -j 10 -t 10 &
+nohup ./scripts/batch/batch.sh -s ostrich -i test/Norn -o results/Test-Norn/ostrich -g 10 -j 10 -t 10 &
+nohup ./scripts/batch/batch.sh -s z3-noodler -i test/Norn -o results/Test-Norn/z3-noodler -g 10 -j 10 -t 10 &
 
 python3 scripts/report/aggregate.py results/Test-Norn --output charts/Test-Norn.xlsx
 python3 scripts/report/aggregate.py results/Test-REG --output charts/Test-REG.xlsx

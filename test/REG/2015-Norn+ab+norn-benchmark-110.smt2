@@ -21,45 +21,15 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x1_r2 () String)
 
 (assert (str.in_re x1 (re.* (re.range "a" "u"))))
+; [C1] x1 in [a-u]*
 (assert (str.in_re x1 (re.++ (re.* (re.union (str.to_re "a") (re.++ (str.to_re "b") (str.to_re "b")))) (str.to_re "b"))))
+; [C2] x1 in ["a" | ["b" + "b"]]* + "b"
 (assert (str.in_re x1 (re.++ (re.* (re.union (str.to_re "a") (str.to_re "b"))) (str.to_re "b") (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
+; [C3] x1 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
 (assert (not (str.in_re "" re.none)))
+; [C4] "" not in re.none
 
-(assert (str.in_re x1 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
-(assert (str.in_re x1 (re.++ (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
-(assert (str.in_re x1 (re.++ (str.to_re "b") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
-(assert (>= (- (str.len x1) 1) 0))
-(assert (not (= x1 (str.++ x1_l2 "b" x1_r2))))
-(assert (str.in_re x1 (re.++ (re.* (re.union (str.to_re "a") (str.to_re "b"))) (str.to_re "b") (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
-(assert (>= (- (str.len x1) 2) 0))
-(assert (str.in_re x1 (re.++ (re.* (re.union (str.to_re "a") (re.++ (str.to_re "b") (str.to_re "b")))) (str.to_re "b"))))
-(assert (not (str.in_re "" re.none)))
-(assert (not (= x1 (str.++ x1_l0 "b" x1_r0))))
-(assert (>= (+ (str.len x1) 0) 0))
-(assert (or (not (str.in_re x1_l0 (re.* (re.union (str.to_re "a") (re.++ (str.to_re "b") (str.to_re "b")))))) (str.in_re x1_l0 (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
-(assert (or (str.in_re x1 (re.++ (re.++ (str.to_re "a") (str.to_re "a")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x1 (re.++ (re.++ (str.to_re "a") (str.to_re "b")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x1 (re.++ (re.++ (str.to_re "b") (str.to_re "a")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x1 (re.++ (re.++ (str.to_re "b") (str.to_re "b")) (re.* (re.union (str.to_re "a") (str.to_re "b")))))))
-(assert (not (= x1 (str.++ x1_l1 "a" x1_r1))))
+(assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x1 in [a-u]*
-; x1 in ["a" | ["b" + "b"]]* + "b"
-; x1 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
-; "" not in re.none
-; Lemma comments
-; x1 in ["a" | "b"]*
-; x1 in "a" + ["a" | "b"]*
-; x1 in "b" + ["a" | "b"]*
-; len(x1) - 1 >= 0
-; not x1 = x1_l2 + "b" + x1_r2
-; x1 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
-; len(x1) - 2 >= 0
-; x1 in ["a" | ["b" + "b"]]* + "b"
-; "" not in re.none
-; not x1 = x1_l0 + "b" + x1_r0
-; len(x1) + 0 >= 0
-; x1_l0 not in ["a" | ["b" + "b"]]* or x1_l0 in ["a" | "b"]*
-; x1 in "a" + "a" + ["a" | "b"]* or x1 in "a" + "b" + ["a" | "b"]* or x1 in "b" + "a" + ["a" | "b"]* or x1 in "b" + "b" + ["a" | "b"]*
-; not x1 = x1_l1 + "a" + x1_r1

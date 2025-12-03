@@ -1,10 +1,10 @@
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+HammingDistance+norn-benchmark-999.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:27
-END: 2025-12-01 22:31:31
-DURATION_SEC: 3.829
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-35.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:58:56
+END: 2025-12-03 15:59:01
+DURATION_SEC: 4.569
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -12,11 +12,11 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-100.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:31
-END: 2025-12-01 22:31:32
-DURATION_SEC: 1.491
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-63.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:59:01
+END: 2025-12-03 15:59:03
+DURATION_SEC: 2.644
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -24,11 +24,11 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-104.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:32
-END: 2025-12-01 22:31:35
-DURATION_SEC: 2.394
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-65.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:59:03
+END: 2025-12-03 15:59:06
+DURATION_SEC: 2.794
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -36,11 +36,11 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-107.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:35
-END: 2025-12-01 22:31:37
-DURATION_SEC: 2.962
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-74.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:59:06
+END: 2025-12-03 15:59:07
+DURATION_SEC: 1.372
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -48,11 +48,11 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-110.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:38
-END: 2025-12-01 22:31:40
-DURATION_SEC: 2.699
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-77.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:59:07
+END: 2025-12-03 15:59:11
+DURATION_SEC: 3.217
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -60,11 +60,11 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-113.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:40
-END: 2025-12-01 22:31:44
-DURATION_SEC: 3.345
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-80.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:59:11
+END: 2025-12-03 15:59:14
+DURATION_SEC: 3.011
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -72,11 +72,11 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-115.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:44
-END: 2025-12-01 22:31:46
-DURATION_SEC: 2.422
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-83.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:59:14
+END: 2025-12-03 15:59:16
+DURATION_SEC: 2.782
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -84,11 +84,11 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-118.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:46
-END: 2025-12-01 22:31:49
-DURATION_SEC: 3.265
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-87.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:59:17
+END: 2025-12-03 15:59:19
+DURATION_SEC: 2.341
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -96,11 +96,11 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-120.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:49
-END: 2025-12-01 22:31:51
-DURATION_SEC: 1.214
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-91.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:59:19
+END: 2025-12-03 15:59:21
+DURATION_SEC: 2.124
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -108,11 +108,11 @@ sat
 
 ===========================================================
 Solver: ostrich
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-125.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:31:51
-END: 2025-12-01 22:31:52
-DURATION_SEC: 1.196
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-94.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:59:21
+END: 2025-12-03 15:59:23
+DURATION_SEC: 2.408
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

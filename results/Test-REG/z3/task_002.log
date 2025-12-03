@@ -1,34 +1,34 @@
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-138.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:58
-END: 2025-12-01 21:58:58
-DURATION_SEC: 0.047
+TIMEOUT: 10s
+START: 2025-12-03 16:07:15
+END: 2025-12-03 16:07:15
+DURATION_SEC: 0.107
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-139.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:58
-END: 2025-12-01 21:58:58
-DURATION_SEC: 0.036
+TIMEOUT: 10s
+START: 2025-12-03 16:07:15
+END: 2025-12-03 16:07:15
+DURATION_SEC: 0.417
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-13.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:58
-END: 2025-12-01 21:58:58
-DURATION_SEC: 0.048
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.045
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -37,84 +37,84 @@ sat
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-140.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:58
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.037
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.042
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-143.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.040
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.079
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-144.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.040
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.075
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-146.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.037
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.073
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-147.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.041
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.076
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-148.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.045
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.053
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+ab+norn-benchmark-152.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:58:59
-END: 2025-12-01 21:58:59
-DURATION_SEC: 0.041
+TIMEOUT: 10s
+START: 2025-12-03 16:07:16
+END: 2025-12-03 16:07:16
+DURATION_SEC: 0.053
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 

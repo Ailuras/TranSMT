@@ -1,82 +1,82 @@
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-999.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.043
+TIMEOUT: 10s
+START: 2025-12-03 16:07:21
+END: 2025-12-03 16:07:21
+DURATION_SEC: 0.069
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-100.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.049
+TIMEOUT: 10s
+START: 2025-12-03 16:07:21
+END: 2025-12-03 16:07:21
+DURATION_SEC: 0.131
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-104.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.041
+TIMEOUT: 10s
+START: 2025-12-03 16:07:21
+END: 2025-12-03 16:07:21
+DURATION_SEC: 0.079
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-107.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.051
+TIMEOUT: 10s
+START: 2025-12-03 16:07:21
+END: 2025-12-03 16:07:23
+DURATION_SEC: 2.124
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-110.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.046
+TIMEOUT: 10s
+START: 2025-12-03 16:07:24
+END: 2025-12-03 16:07:24
+DURATION_SEC: 0.143
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-113.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.065
+TIMEOUT: 10s
+START: 2025-12-03 16:07:24
+END: 2025-12-03 16:07:30
+DURATION_SEC: 6.137
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-115.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.041
+TIMEOUT: 10s
+START: 2025-12-03 16:07:30
+END: 2025-12-03 16:07:30
+DURATION_SEC: 0.196
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -85,22 +85,22 @@ sat
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-118.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.053
+TIMEOUT: 10s
+START: 2025-12-03 16:07:30
+END: 2025-12-03 16:07:34
+DURATION_SEC: 3.806
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-120.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.037
+TIMEOUT: 10s
+START: 2025-12-03 16:07:34
+END: 2025-12-03 16:07:34
+DURATION_SEC: 0.051
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -109,10 +109,10 @@ sat
 ===========================================================
 Solver: z3
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-125.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:01
-END: 2025-12-01 21:59:01
-DURATION_SEC: 0.042
+TIMEOUT: 10s
+START: 2025-12-03 16:07:34
+END: 2025-12-03 16:07:34
+DURATION_SEC: 0.053
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

@@ -1,10 +1,10 @@
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-398.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:09:21
-END: 2025-12-01 22:10:21
-DURATION_SEC: 60.022
+TIMEOUT: 10s
+START: 2025-12-03 16:09:10
+END: 2025-12-03 16:09:20
+DURATION_SEC: 10.050
 STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
@@ -12,10 +12,10 @@ EXIT_CODE: 143
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-399.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:10:21
-END: 2025-12-01 22:11:21
-DURATION_SEC: 60.021
+TIMEOUT: 10s
+START: 2025-12-03 16:09:20
+END: 2025-12-03 16:09:30
+DURATION_SEC: 10.047
 STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
@@ -23,10 +23,10 @@ EXIT_CODE: 143
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-403.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:11:21
-END: 2025-12-01 22:12:21
-DURATION_SEC: 60.022
+TIMEOUT: 10s
+START: 2025-12-03 16:09:30
+END: 2025-12-03 16:09:40
+DURATION_SEC: 10.068
 STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
@@ -34,10 +34,10 @@ EXIT_CODE: 143
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-415.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:12:21
-END: 2025-12-01 22:12:21
-DURATION_SEC: 0.291
+TIMEOUT: 10s
+START: 2025-12-03 16:09:40
+END: 2025-12-03 16:09:42
+DURATION_SEC: 2.536
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -46,33 +46,34 @@ unsat
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-418.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:12:21
-END: 2025-12-01 22:12:21
-DURATION_SEC: 0.292
+TIMEOUT: 10s
+START: 2025-12-03 16:09:42
+END: 2025-12-03 16:09:43
+DURATION_SEC: 0.161
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-453.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:12:21
-END: 2025-12-01 22:13:21
-DURATION_SEC: 60.021
-STATUS: TIMEOUT
-EXIT_CODE: 143
+TIMEOUT: 10s
+START: 2025-12-03 16:09:43
+END: 2025-12-03 16:09:43
+DURATION_SEC: 0.336
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-454.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:13:21
-END: 2025-12-01 22:14:21
-DURATION_SEC: 60.021
+TIMEOUT: 10s
+START: 2025-12-03 16:09:43
+END: 2025-12-03 16:09:53
+DURATION_SEC: 10.022
 STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
@@ -80,10 +81,10 @@ EXIT_CODE: 143
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-457.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:14:22
-END: 2025-12-01 22:15:22
-DURATION_SEC: 60.022
+TIMEOUT: 10s
+START: 2025-12-03 16:09:53
+END: 2025-12-03 16:10:03
+DURATION_SEC: 10.017
 STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
@@ -91,10 +92,10 @@ EXIT_CODE: 143
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-458.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:15:22
-END: 2025-12-01 22:16:22
-DURATION_SEC: 60.020
+TIMEOUT: 10s
+START: 2025-12-03 16:10:03
+END: 2025-12-03 16:10:13
+DURATION_SEC: 10.043
 STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
@@ -102,11 +103,12 @@ EXIT_CODE: 143
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-711.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:16:22
-END: 2025-12-01 22:17:22
-DURATION_SEC: 60.021
-STATUS: TIMEOUT
-EXIT_CODE: 143
+TIMEOUT: 10s
+START: 2025-12-03 16:10:13
+END: 2025-12-03 16:10:13
+DURATION_SEC: 0.195
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 

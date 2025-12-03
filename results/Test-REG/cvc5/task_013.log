@@ -1,120 +1,120 @@
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1148.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:04
-END: 2025-12-01 21:59:04
-DURATION_SEC: 0.043
+TIMEOUT: 10s
+START: 2025-12-03 16:07:20
+END: 2025-12-03 16:07:20
+DURATION_SEC: 0.069
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1149.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:04
-END: 2025-12-01 21:59:04
-DURATION_SEC: 0.038
+TIMEOUT: 10s
+START: 2025-12-03 16:07:20
+END: 2025-12-03 16:07:20
+DURATION_SEC: 0.097
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1150.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:04
-END: 2025-12-01 21:59:04
-DURATION_SEC: 0.036
+TIMEOUT: 10s
+START: 2025-12-03 16:07:20
+END: 2025-12-03 16:07:20
+DURATION_SEC: 0.098
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1151.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:04
-END: 2025-12-01 21:59:04
-DURATION_SEC: 0.042
+TIMEOUT: 10s
+START: 2025-12-03 16:07:20
+END: 2025-12-03 16:07:21
+DURATION_SEC: 0.235
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1155.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:05
-END: 2025-12-01 21:59:05
-DURATION_SEC: 0.034
+TIMEOUT: 10s
+START: 2025-12-03 16:07:21
+END: 2025-12-03 16:07:21
+DURATION_SEC: 0.400
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1159.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:05
-END: 2025-12-01 21:59:05
-DURATION_SEC: 0.041
-STATUS: SUCCESS
-EXIT_CODE: 0
+TIMEOUT: 10s
+START: 2025-12-03 16:07:21
+END: 2025-12-03 16:07:31
+DURATION_SEC: 10.046
+STATUS: TIMEOUT
+EXIT_CODE: 143
 -----------------------------------------------------------
-unsat
+cvc5 interrupted by SIGTERM.
 
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1160.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:05
-END: 2025-12-01 21:59:05
-DURATION_SEC: 0.045
-STATUS: SUCCESS
-EXIT_CODE: 0
+TIMEOUT: 10s
+START: 2025-12-03 16:07:31
+END: 2025-12-03 16:07:41
+DURATION_SEC: 10.083
+STATUS: TIMEOUT
+EXIT_CODE: 143
 -----------------------------------------------------------
-unsat
+cvc5 interrupted by SIGTERM.
 
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1161.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:05
-END: 2025-12-01 21:59:05
-DURATION_SEC: 0.038
+TIMEOUT: 10s
+START: 2025-12-03 16:07:42
+END: 2025-12-03 16:07:42
+DURATION_SEC: 0.222
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1162.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:05
-END: 2025-12-01 21:59:05
-DURATION_SEC: 0.032
+TIMEOUT: 10s
+START: 2025-12-03 16:07:42
+END: 2025-12-03 16:07:43
+DURATION_SEC: 1.228
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: cvc5
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-1163.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:05
-END: 2025-12-01 21:59:05
-DURATION_SEC: 0.037
+TIMEOUT: 10s
+START: 2025-12-03 16:07:43
+END: 2025-12-03 16:07:43
+DURATION_SEC: 0.101
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 

@@ -3360,7 +3360,8 @@ class LemmaGenerator:
                 var_tree = self.get_exptree_var(lit, index)
                 if var_tree:
                     var_tree.set_info_manager(self.info_manager)
-                    expr_tree = ExpressionTree.OR([ExpressionTree.LEAF(lit_index), var_tree])
+                    # If the pure literal eventually holds, it must satisfy the split; do not assert the literal itself.
+                    expr_tree = ExpressionTree.OR([ExpressionTree.NOT(ExpressionTree.LEAF(lit_index)), var_tree])
                     lemma_index = self.create_lemma(expr_tree, lemma_type='equation')
                     logging.debug3(f"Lemma({lemma_index}): {expr_tree.get_comment()}")
                     var_tree_list.append(var_tree)

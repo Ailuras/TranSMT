@@ -26,75 +26,91 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4_r4 () String)
 
 (assert (str.in_re x4 (re.++ (re.* (str.to_re "a")) (str.to_re "b") (re.* (str.to_re "b")))))
+; [C1] x4 in ["a"]* + "b" + ["b"]*
 (assert (str.in_re x4 (re.++ (re.* (str.to_re "a")) (str.to_re "b"))))
+; [C2] x4 in ["a"]* + "b"
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C3] x4 in [a-u]*
 (assert (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "b")))))
+; [C4] x4 in "a" + ["b"]*
 (assert (not (str.in_re (str.++ "a" x4 "b") (re.++ (str.to_re "a") (re.* (str.to_re "b"))))))
+; [C5] "a" + x4 + "b" not in "a" + ["b"]*
 (assert (and (<= 0 (str.len x4)) (= (* i13 2) (+ (str.len x4) 2))))
+; [C6] 0 <= len(x4) and i13 * 2 = len(x4) + 2
 
-(assert (or (not (= x4 (str.++ x4_l0 "b" x4_r0))) (str.in_re x4_r0 (re.* (str.to_re "b")))))
-(assert (or (not (str.in_re x4_r3 (re.* (str.to_re "b")))) (str.in_re x4_r3 (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+; [L1] x4 in ["a" | "b"]*
 (assert (>= (- (str.len x4) 1) 0))
-(assert (or (not (str.in_re x4_r0 (re.* (str.to_re "b")))) (not (str.in_re x4_l0 (str.to_re ""))) (not (= x4 (str.++ x4_l0 "b" x4_r0)))))
+; [L2] len(x4) - 1 >= 0
 (assert (>= (+ (str.len x4) 0) 0))
-(assert (or (not (= x4 (str.++ x4_l1 "b" x4_r1))) (str.in_re x4_l1 (str.to_re ""))))
-(assert (not (= x4 (str.++ x4_l2 "a" x4_r2))))
-(assert (or (not (str.in_re x4_r1 (str.to_re ""))) (not (str.in_re x4_l1 (str.to_re ""))) (not (= x4 (str.++ x4_l1 "b" x4_r1)))))
-(assert (or (not (str.in_re x4_r4 (re.* (str.to_re "b")))) (str.in_re x4_r4 (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
-(assert (or (not (= x4 (str.++ x4_l0 "b" x4_r0))) (str.in_re x4_l0 (str.to_re ""))))
+; [L3] len(x4) + 0 >= 0
+(assert (= x4 (str.++ x4_l2 "a" x4_r2)))
+; [L4] x4 = x4_l2 + "a" + x4_r2
+(assert (str.in_re x4_r1 (str.to_re "")))
+; [L5] x4_r1 in ""
+(assert (str.in_re x4_l4 (str.to_re "")))
+; [L6] x4_l4 in ""
+(assert (str.in_re x4_l1 (re.* (str.to_re "a"))))
+; [L7] x4_l1 in ["a"]*
+(assert (str.in_re x4_r2 (str.to_re "b")))
+; [L8] x4_r2 in "b"
+(assert (str.in_re x4_l0 (str.to_re "a")))
+; [L9] x4_l0 in "a"
+(assert (not (str.in_re x4_l0 (str.to_re ""))))
+; [L10] x4_l0 not in ""
+(assert (str.in_re x4_r2 (re.* (str.to_re "b"))))
+; [L11] x4_r2 in ["b"]*
+(assert (str.in_re x4_l0 (re.++ (str.to_re "a") (re.* (str.to_re "a")))))
+; [L12] x4_l0 in "a" + ["a"]*
+(assert (or (not (str.in_re x4_r3 (re.* (str.to_re "b")))) (str.in_re x4_r3 (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
+; [L13] x4_r3 not in ["b"]* or x4_r3 in ["a" | "b"]*
 (assert (str.in_re x4 (re.++ (re.* (str.to_re "a")) (str.to_re "b"))))
-(assert (str.in_re x4 (re.++ (str.to_re "b") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
-(assert (or (not (= x4 (str.++ x4_l0 "b" x4_r0))) (str.in_re x4_l0 (re.++ (str.to_re "a") (re.* (str.to_re "a"))))))
-(assert (or (not (= x4 (str.++ x4_l0 "b" x4_r0))) (str.in_re x4_l0 (str.to_re "a"))))
-(assert (not (= x4 (str.++ x4_l3 "a" x4_r3))))
-(assert (or (not (= x4 (str.++ x4_l1 "b" x4_r1))) (str.in_re x4_l1 (str.to_re "a"))))
-(assert (or (not (= x4 (str.++ x4_l1 "b" x4_r1))) (str.in_re x4_l1 (re.++ (str.to_re "a") (re.* (str.to_re "a"))))))
-(assert (or (not (= x4 (str.++ x4_l0 "b" x4_r0))) (str.in_re x4_l0 (re.* (str.to_re "a")))))
-(assert (str.in_re x4 (re.++ (re.* (str.to_re "a")) (str.to_re "b") (re.* (str.to_re "b")))))
-(assert (or (not (= x4 (str.++ x4_l0 "b" x4_r0))) (str.in_re x4_r0 (str.to_re ""))))
-(assert (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "b")))))
+; [L14] x4 in ["a"]* + "b"
 (assert (str.in_re x4 (re.++ (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
-(assert (or (not (= x4 (str.++ x4_l1 "b" x4_r1))) (str.in_re x4_r1 (str.to_re ""))))
-(assert (not (= x4 (str.++ x4_l4 "b" x4_r4))))
-(assert (or (not (= x4 (str.++ x4_l1 "b" x4_r1))) (str.in_re x4_l1 (re.* (str.to_re "a")))))
+; [L15] x4 in "a" + ["a" | "b"]*
+(assert (= x4 (str.++ x4_l1 "b" x4_r1)))
+; [L16] x4 = x4_l1 + "b" + x4_r1
+(assert (= x4 (str.++ x4_l4 "a" x4_r4)))
+; [L17] x4 = x4_l4 + "a" + x4_r4
+(assert (not (str.in_re (str.++ x4_l2 "a" x4_r2) (re.* (str.to_re "b")))))
+; [L18] x4_l2 + "a" + x4_r2 not in ["b"]*
+(assert (str.in_re x4_l0 (re.* (str.to_re "a"))))
+; [L19] x4_l0 in ["a"]*
+(assert (str.in_re x4_r0 (str.to_re "")))
+; [L20] x4_r0 in ""
+(assert (not (str.in_re (str.++ x4_l4 "a" x4_r4) (re.* (str.to_re "b")))))
+; [L21] x4_l4 + "a" + x4_r4 not in ["b"]*
+(assert (str.in_re x4_r2 (re.++ (str.to_re "b") (re.* (str.to_re "b")))))
+; [L22] x4_r2 in "b" + ["b"]*
+(assert (str.in_re x4_r4 (re.++ (re.* (str.to_re "a")) (str.to_re "b"))))
+; [L23] x4_r4 in ["a"]* + "b"
+(assert (not (= x4 (str.++ x4_l3 "b" x4_r3))))
+; [L24] not x4 = x4_l3 + "b" + x4_r3
+(assert (not (str.in_re x4 (re.++ (str.to_re "b") (re.* (re.union (str.to_re "a") (str.to_re "b")))))))
+; [L25] x4 not in "b" + ["a" | "b"]*
+(assert (str.in_re x4_r4 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+; [L26] x4_r4 in ["a" | "b"]*
+(assert (str.in_re x4_r4 (re.* (str.to_re "b"))))
+; [L27] x4_r4 in ["b"]*
+(assert (str.in_re x4 (re.++ (re.* (str.to_re "a")) (str.to_re "b") (re.* (str.to_re "b")))))
+; [L28] x4 in ["a"]* + "b" + ["b"]*
+(assert (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "b")))))
+; [L29] x4 in "a" + ["b"]*
+(assert (= x4 (str.++ x4_l0 "b" x4_r0)))
+; [L30] x4 = x4_l0 + "b" + x4_r0
+(assert (str.in_re x4_r0 (re.* (str.to_re "b"))))
+; [L31] x4_r0 in ["b"]*
+(assert (str.in_re x4_l2 (str.to_re "")))
+; [L32] x4_l2 in ""
+(assert (str.in_re x4_r4 (re.++ (re.* (str.to_re "a")) (str.to_re "b") (re.* (str.to_re "b")))))
+; [L33] x4_r4 in ["a"]* + "b" + ["b"]*
+(assert (not (str.in_re x4_l1 (str.to_re ""))))
+; [L34] x4_l1 not in ""
+(assert (str.in_re x4_l1 (str.to_re "a")))
+; [L35] x4_l1 in "a"
+(assert (str.in_re x4_l1 (re.++ (str.to_re "a") (re.* (str.to_re "a")))))
+; [L36] x4_l1 in "a" + ["a"]*
 (assert (not (str.in_re x4 (re.* (str.to_re "b")))))
+; [L37] x4 not in ["b"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 in ["a"]* + "b" + ["b"]*
-; x4 in ["a"]* + "b"
-; x4 in [a-u]*
-; x4 in "a" + ["b"]*
-; "a" + x4 + "b" not in "a" + ["b"]*
-; 0 <= len(x4) and i13 * 2 = len(x4) + 2
-; Lemma comments
-; not x4 = x4_l0 + "b" + x4_r0 or x4_r0 in ["b"]*
-; x4_r3 not in ["b"]* or x4_r3 in ["a" | "b"]*
-; x4 in ["a" | "b"]*
-; len(x4) - 1 >= 0
-; x4_r0 not in ["b"]* or x4_l0 not in "" or not x4 = x4_l0 + "b" + x4_r0
-; len(x4) + 0 >= 0
-; not x4 = x4_l1 + "b" + x4_r1 or x4_l1 in ""
-; not x4 = x4_l2 + "a" + x4_r2
-; x4_r1 not in "" or x4_l1 not in "" or not x4 = x4_l1 + "b" + x4_r1
-; x4_r4 not in ["b"]* or x4_r4 in ["a" | "b"]*
-; not x4 = x4_l0 + "b" + x4_r0 or x4_l0 in ""
-; x4 in ["a"]* + "b"
-; x4 in "b" + ["a" | "b"]*
-; not x4 = x4_l0 + "b" + x4_r0 or x4_l0 in "a" + ["a"]*
-; not x4 = x4_l0 + "b" + x4_r0 or x4_l0 in "a"
-; not x4 = x4_l3 + "a" + x4_r3
-; not x4 = x4_l1 + "b" + x4_r1 or x4_l1 in "a"
-; not x4 = x4_l1 + "b" + x4_r1 or x4_l1 in "a" + ["a"]*
-; not x4 = x4_l0 + "b" + x4_r0 or x4_l0 in ["a"]*
-; x4 in ["a"]* + "b" + ["b"]*
-; not x4 = x4_l0 + "b" + x4_r0 or x4_r0 in ""
-; x4 in "a" + ["b"]*
-; x4 in "a" + ["a" | "b"]*
-; not x4 = x4_l1 + "b" + x4_r1 or x4_r1 in ""
-; not x4 = x4_l4 + "b" + x4_r4
-; not x4 = x4_l1 + "b" + x4_r1 or x4_l1 in ["a"]*
-; x4 not in ["b"]*

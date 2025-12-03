@@ -1,106 +1,106 @@
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ab+norn-benchmark-153.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:08
-END: 2025-12-01 21:59:10
-DURATION_SEC: 2.420
+TIMEOUT: 10s
+START: 2025-12-03 16:07:24
+END: 2025-12-03 16:07:32
+DURATION_SEC: 7.430
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ab+norn-benchmark-61.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:10
-END: 2025-12-01 21:59:12
-DURATION_SEC: 1.890
+TIMEOUT: 10s
+START: 2025-12-03 16:07:32
+END: 2025-12-03 16:07:36
+DURATION_SEC: 4.712
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ab+norn-benchmark-62.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:12
-END: 2025-12-01 21:59:14
-DURATION_SEC: 2.104
+TIMEOUT: 10s
+START: 2025-12-03 16:07:37
+END: 2025-12-03 16:07:40
+DURATION_SEC: 3.606
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ab+norn-benchmark-65.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:14
-END: 2025-12-01 21:59:17
-DURATION_SEC: 2.350
+TIMEOUT: 10s
+START: 2025-12-03 16:07:40
+END: 2025-12-03 16:07:45
+DURATION_SEC: 5.004
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ab+norn-benchmark-67.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:17
-END: 2025-12-01 21:59:19
-DURATION_SEC: 2.589
+TIMEOUT: 10s
+START: 2025-12-03 16:07:45
+END: 2025-12-03 16:07:51
+DURATION_SEC: 5.600
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ab+norn-benchmark-68.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:19
-END: 2025-12-01 21:59:22
-DURATION_SEC: 2.436
+TIMEOUT: 10s
+START: 2025-12-03 16:07:51
+END: 2025-12-03 16:07:54
+DURATION_SEC: 3.539
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ab+norn-benchmark-89.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:22
-END: 2025-12-01 21:59:24
-DURATION_SEC: 2.594
+TIMEOUT: 10s
+START: 2025-12-03 16:07:54
+END: 2025-12-03 16:08:00
+DURATION_SEC: 5.560
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ab+norn-benchmark-92.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:24
-END: 2025-12-01 21:59:27
-DURATION_SEC: 2.439
+TIMEOUT: 10s
+START: 2025-12-03 16:08:00
+END: 2025-12-03 16:08:04
+DURATION_SEC: 4.484
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ab+norn-benchmark-98.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:27
-END: 2025-12-01 21:59:28
-DURATION_SEC: 1.510
+TIMEOUT: 10s
+START: 2025-12-03 16:08:05
+END: 2025-12-03 16:08:07
+DURATION_SEC: 2.556
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -109,10 +109,10 @@ unsat
 ===========================================================
 Solver: ostrich
 FILE: test/REG/2015-Norn+ChunkSplit+norn-benchmark-20.smt2
-TIMEOUT: 60s
-START: 2025-12-01 21:59:28
-END: 2025-12-01 21:59:30
-DURATION_SEC: 1.767
+TIMEOUT: 10s
+START: 2025-12-03 16:08:07
+END: 2025-12-03 16:08:10
+DURATION_SEC: 2.217
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

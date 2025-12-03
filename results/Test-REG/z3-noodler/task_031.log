@@ -1,68 +1,70 @@
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+HammingDistance+norn-benchmark-999.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:19:14
-END: 2025-12-01 22:20:14
-DURATION_SEC: 60.024
-STATUS: TIMEOUT
-EXIT_CODE: 143
+TIMEOUT: 10s
+START: 2025-12-03 16:09:43
+END: 2025-12-03 16:09:43
+DURATION_SEC: 0.082
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-100.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:20:14
-END: 2025-12-01 22:20:18
-DURATION_SEC: 3.482
+TIMEOUT: 10s
+START: 2025-12-03 16:09:43
+END: 2025-12-03 16:09:50
+DURATION_SEC: 7.055
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-104.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:20:18
-END: 2025-12-01 22:20:19
-DURATION_SEC: 0.851
+TIMEOUT: 10s
+START: 2025-12-03 16:09:50
+END: 2025-12-03 16:09:51
+DURATION_SEC: 0.877
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-107.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:20:19
-END: 2025-12-01 22:21:19
-DURATION_SEC: 60.021
-STATUS: TIMEOUT
-EXIT_CODE: 143
+TIMEOUT: 10s
+START: 2025-12-03 16:09:51
+END: 2025-12-03 16:09:53
+DURATION_SEC: 2.394
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-110.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:21:19
-END: 2025-12-01 22:21:23
-DURATION_SEC: 4.096
+TIMEOUT: 10s
+START: 2025-12-03 16:09:53
+END: 2025-12-03 16:09:58
+DURATION_SEC: 5.093
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-113.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:21:23
-END: 2025-12-01 22:22:23
-DURATION_SEC: 60.021
+TIMEOUT: 10s
+START: 2025-12-03 16:09:58
+END: 2025-12-03 16:10:08
+DURATION_SEC: 10.024
 STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
@@ -70,10 +72,10 @@ EXIT_CODE: 143
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-115.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:22:23
-END: 2025-12-01 22:22:23
-DURATION_SEC: 0.040
+TIMEOUT: 10s
+START: 2025-12-03 16:10:08
+END: 2025-12-03 16:10:08
+DURATION_SEC: 0.042
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -82,21 +84,22 @@ sat
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-118.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:22:23
-END: 2025-12-01 22:23:23
-DURATION_SEC: 60.021
-STATUS: TIMEOUT
-EXIT_CODE: 143
+TIMEOUT: 10s
+START: 2025-12-03 16:10:09
+END: 2025-12-03 16:10:09
+DURATION_SEC: 0.175
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-120.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:23:23
-END: 2025-12-01 22:23:23
-DURATION_SEC: 0.041
+TIMEOUT: 10s
+START: 2025-12-03 16:10:09
+END: 2025-12-03 16:10:09
+DURATION_SEC: 0.044
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -105,10 +108,10 @@ sat
 ===========================================================
 Solver: z3-noodler
 FILE: test/REG/2015-Norn+StringReplace+norn-benchmark-125.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:23:23
-END: 2025-12-01 22:23:23
-DURATION_SEC: 0.043
+TIMEOUT: 10s
+START: 2025-12-03 16:10:09
+END: 2025-12-03 16:10:09
+DURATION_SEC: 0.055
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

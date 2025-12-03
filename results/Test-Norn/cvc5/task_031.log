@@ -1,10 +1,10 @@
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+HammingDistance+norn-benchmark-999.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:14
-END: 2025-12-01 22:29:14
-DURATION_SEC: 0.040
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-35.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:01
+END: 2025-12-03 15:56:01
+DURATION_SEC: 0.208
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -12,11 +12,11 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-100.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:14
-END: 2025-12-01 22:29:14
-DURATION_SEC: 0.051
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-63.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:02
+END: 2025-12-03 15:56:02
+DURATION_SEC: 0.227
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -24,11 +24,11 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-104.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:14
-END: 2025-12-01 22:29:14
-DURATION_SEC: 0.035
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-65.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:02
+END: 2025-12-03 15:56:02
+DURATION_SEC: 0.256
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -36,11 +36,11 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-107.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:14
-END: 2025-12-01 22:29:14
-DURATION_SEC: 0.077
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-74.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:02
+END: 2025-12-03 15:56:03
+DURATION_SEC: 0.225
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -48,11 +48,11 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-110.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:14
-END: 2025-12-01 22:29:14
-DURATION_SEC: 0.185
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-77.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:03
+END: 2025-12-03 15:56:03
+DURATION_SEC: 0.324
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -60,11 +60,11 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-113.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:14
-END: 2025-12-01 22:29:14
-DURATION_SEC: 0.097
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-80.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:03
+END: 2025-12-03 15:56:04
+DURATION_SEC: 0.277
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -72,11 +72,11 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-115.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:14
-END: 2025-12-01 22:29:15
-DURATION_SEC: 0.047
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-83.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:04
+END: 2025-12-03 15:56:04
+DURATION_SEC: 0.257
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -84,11 +84,11 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-118.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:15
-END: 2025-12-01 22:29:15
-DURATION_SEC: 0.102
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-87.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:04
+END: 2025-12-03 15:56:04
+DURATION_SEC: 0.235
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -96,11 +96,11 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-120.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:15
-END: 2025-12-01 22:29:15
-DURATION_SEC: 0.042
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-91.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:04
+END: 2025-12-03 15:56:05
+DURATION_SEC: 0.446
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -108,11 +108,11 @@ sat
 
 ===========================================================
 Solver: cvc5
-FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-125.smt2
-TIMEOUT: 60s
-START: 2025-12-01 22:29:15
-END: 2025-12-01 22:29:15
-DURATION_SEC: 0.031
+FILE: test/Norn/2015-Norn+StringReplace+norn-benchmark-94.smt2
+TIMEOUT: 10s
+START: 2025-12-03 15:56:05
+END: 2025-12-03 15:56:05
+DURATION_SEC: 0.354
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
