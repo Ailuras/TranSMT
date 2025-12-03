@@ -16,27 +16,23 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x7 () String)
 
 (assert (str.in_re (str.++ x6 "z" x7) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a"))) (str.to_re "b"))))
+; [C1] x6 + "z" + x7 in ["z" | "a"]* + "b"
 (assert (str.in_re (str.++ x6 "z" x7) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a") (re.++ (str.to_re "b") (re.* (str.to_re "b")) (str.to_re "z")) (re.++ (str.to_re "b") (re.* (str.to_re "b")) (str.to_re "a")))) (str.to_re "b") (re.* (str.to_re "b")))))
+; [C2] x6 + "z" + x7 in ["z" | "a" | ["b" + ["b"]* + "z"] | ["b" + ["b"]* + "a"]]* + "b" + ["b"]*
 (assert (str.in_re (str.++ x6 "z" x7) (re.union (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "b") (str.to_re "z")) (re.++ (str.to_re "a") (str.to_re "z")) (re.++ (str.to_re "b") (str.to_re "b")) (re.++ (str.to_re "a") (str.to_re "b")))) (str.to_re "b")) (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "b") (str.to_re "z")) (re.++ (str.to_re "a") (str.to_re "z")) (re.++ (str.to_re "b") (str.to_re "b")) (re.++ (str.to_re "a") (str.to_re "b")))) (str.to_re "a")))))
+; [C3] x6 + "z" + x7 in [[["z" | ["b" + "z"] | ["a" + "z"] | ["b" + "b"] | ["a" + "b"]]* + "b"] | [["z" | ["b" + "z"] | ["a" + "z"] | ["b" + "b"] | ["a" + "b"]]* + "a"]]
 (assert (str.in_re (str.++ "b" x7) (re.* (re.range "a" "u"))))
+; [C4] "b" + x7 in [a-u]*
 (assert (str.in_re x7 (re.* (re.range "a" "u"))))
+; [C5] x7 in [a-u]*
 (assert (str.in_re x6 (re.* (re.range "a" "u"))))
+; [C6] x6 in [a-u]*
 (assert (not (str.in_re (str.++ "b" x6) (re.* (re.range "a" "u")))))
+; [C7] "b" + x6 not in [a-u]*
 (assert (<= 0 (str.len x7)))
+; [C8] 0 <= len(x7)
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x6 + "z" + x7 in ["z" | "a"]* + "b"
-; x6 + "z" + x7 in ["z" | "a" | ["b" + ["b"]* + "z"] | ["b" + ["b"]* + "a"]]* + "b" + ["b"]*
-; x6 + "z" + x7 in [[["z" | ["b" + "z"] | ["a" + "z"] | ["b" + "b"] | ["a" + "b"]]* + "b"] | [["z" | ["b" + "z"] | ["a" + "z"] | ["b" + "b"] | ["a" + "b"]]* + "a"]]
-; "b" + x7 in [a-u]*
-; x7 in [a-u]*
-; x6 in [a-u]*
-; "b" + x6 not in [a-u]*
-; 0 <= len(x7)
-; Lemma comments
-; false

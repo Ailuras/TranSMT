@@ -16,23 +16,19 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun i13 () Int)
 
 (assert (str.in_re x4 (re.* (str.to_re "b"))))
+; [C1] x4 in ["b"]*
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C2] x4 in [a-u]*
 (assert (str.in_re x4 (str.to_re "")))
+; [C3] x4 in ""
 (assert (not (str.in_re (str.++ "a" x4 "b") (str.to_re ""))))
+; [C4] "a" + x4 + "b" not in ""
 (assert (and (<= 0 (str.len x4)) (= (* i13 2) (+ (str.len x4) 2))))
+; [C5] 0 <= len(x4) and i13 * 2 = len(x4) + 2
 
 (assert (str.in_re x4 (str.to_re "")))
+; [L1] x4 in ""
 (assert (= (+ (str.len x4) 0) 0))
+; [L2] len(x4) + 0 = 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 in ["b"]*
-; x4 in [a-u]*
-; x4 in ""
-; "a" + x4 + "b" not in ""
-; 0 <= len(x4) and i13 * 2 = len(x4) + 2
-; Lemma comments
-; x4 in ""
-; len(x4) + 0 = 0

@@ -16,27 +16,23 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x1 () String)
 
 (assert (str.in_re x0 (re.* (str.to_re "b"))))
+; [C1] x0 in ["b"]*
 (assert (str.in_re x0 (re.* (re.range "a" "u"))))
+; [C2] x0 in [a-u]*
 (assert (str.in_re x1 (re.* (str.to_re "a"))))
+; [C3] x1 in ["a"]*
 (assert (str.in_re x1 (re.* (re.range "a" "u"))))
+; [C4] x1 in [a-u]*
 (assert (<= 0 (str.len x0)))
+; [C5] 0 <= len(x0)
 
 (assert (str.in_re x0 (re.* (str.to_re "b"))))
+; [L1] x0 in ["b"]*
 (assert (str.in_re x1 (re.* (str.to_re "a"))))
+; [L2] x1 in ["a"]*
 (assert (>= (+ (str.len x0) 0) 0))
+; [L3] len(x0) + 0 >= 0
 (assert (>= (+ (str.len x1) 0) 0))
+; [L4] len(x1) + 0 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x0 in ["b"]*
-; x0 in [a-u]*
-; x1 in ["a"]*
-; x1 in [a-u]*
-; 0 <= len(x0)
-; Lemma comments
-; x0 in ["b"]*
-; x1 in ["a"]*
-; len(x0) + 0 >= 0
-; len(x1) + 0 >= 0

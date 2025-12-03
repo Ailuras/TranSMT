@@ -15,19 +15,15 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x3 () String)
 
 (assert (str.in_re (str.++ x3 "z" x3) (re.* (str.to_re "z"))))
+; [C1] x3 + "z" + x3 in ["z"]*
 (assert (str.in_re x3 (re.* (re.range "a" "u"))))
+; [C2] x3 in [a-u]*
 (assert (and (<= (str.len x3) 0) (<= 0 (str.len x3))))
+; [C3] len(x3) <= 0 and 0 <= len(x3)
 
 (assert (str.in_re x3 (str.to_re "")))
+; [L1] x3 in ""
 (assert (= (+ (str.len x3) 0) 0))
+; [L2] len(x3) + 0 = 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x3 + "z" + x3 in ["z"]*
-; x3 in [a-u]*
-; len(x3) <= 0 and 0 <= len(x3)
-; Lemma comments
-; x3 in ""
-; len(x3) + 0 = 0

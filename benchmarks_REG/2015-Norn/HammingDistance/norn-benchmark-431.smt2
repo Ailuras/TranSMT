@@ -14,11 +14,7 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 
 
 (assert (not (str.in_re "z" (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a"))) (str.to_re "b")))))
+; [C1] "z" not in ["z" | "a"]* + "b"
 
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "z" not in ["z" | "a"]* + "b"
-; Lemma comments

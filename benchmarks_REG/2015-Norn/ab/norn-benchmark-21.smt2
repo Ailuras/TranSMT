@@ -15,15 +15,11 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x0 () String)
 
 (assert (str.in_re x0 (re.* (re.range "a" "u"))))
+; [C1] x0 in [a-u]*
 
 (assert (str.in_re x0 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c") (str.to_re "d") (str.to_re "e") (str.to_re "f") (str.to_re "g") (str.to_re "h") (str.to_re "i") (str.to_re "j") (str.to_re "k") (str.to_re "l") (str.to_re "m") (str.to_re "n") (str.to_re "o") (str.to_re "p") (str.to_re "q") (str.to_re "r") (str.to_re "s") (str.to_re "t") (str.to_re "u")))))
+; [L1] x0 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
 (assert (>= (+ (str.len x0) 0) 0))
+; [L2] len(x0) + 0 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x0 in [a-u]*
-; Lemma comments
-; x0 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
-; len(x0) + 0 >= 0

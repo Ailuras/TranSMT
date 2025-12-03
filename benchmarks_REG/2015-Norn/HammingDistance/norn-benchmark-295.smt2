@@ -16,25 +16,21 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x5 () String)
 
 (assert (str.in_re (str.++ x4 "z" x5) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "b") (re.++ (str.to_re "a") (str.to_re "z")) (re.++ (str.to_re "a") (str.to_re "b")) (re.++ (str.to_re "a") (str.to_re "a")))) (str.to_re "a"))))
+; [C1] x4 + "z" + x5 in ["z" | "b" | ["a" + "z"] | ["a" + "b"] | ["a" + "a"]]* + "a"
 (assert (str.in_re x5 (re.* (re.range "a" "u"))))
+; [C2] x5 in [a-u]*
 (assert (str.in_re x5 (re.* (str.to_re "b"))))
+; [C3] x5 in ["b"]*
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C4] x4 in [a-u]*
 (assert (str.in_re x4 (re.* (str.to_re "a"))))
+; [C5] x4 in ["a"]*
 (assert (not (str.in_re "" re.none)))
+; [C6] "" not in re.none
 (assert (<= 0 (str.len x5)))
+; [C7] 0 <= len(x5)
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 + "z" + x5 in ["z" | "b" | ["a" + "z"] | ["a" + "b"] | ["a" + "a"]]* + "a"
-; x5 in [a-u]*
-; x5 in ["b"]*
-; x4 in [a-u]*
-; x4 in ["a"]*
-; "" not in re.none
-; 0 <= len(x5)
-; Lemma comments
-; false

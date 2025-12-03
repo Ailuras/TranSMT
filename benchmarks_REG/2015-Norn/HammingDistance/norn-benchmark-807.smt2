@@ -16,45 +16,41 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x10 () String)
 
 (assert (str.in_re (str.++ x9 "z" x10) (re.union (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "b") (str.to_re "z")) (re.++ (str.to_re "a") (str.to_re "z")))) (str.to_re "b")) (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "b") (str.to_re "z")) (re.++ (str.to_re "a") (str.to_re "z")))) (str.to_re "a")))))
+; [C1] x9 + "z" + x10 in [[["z" | ["b" + "z"] | ["a" + "z"]]* + "b"] | [["z" | ["b" + "z"] | ["a" + "z"]]* + "a"]]
 (assert (str.in_re x10 (re.* (re.range "a" "u"))))
+; [C2] x10 in [a-u]*
 (assert (str.in_re x9 (re.* (re.range "a" "u"))))
+; [C3] x9 in [a-u]*
 (assert (str.in_re (str.++ "a" x10) (re.* (re.range "a" "u"))))
+; [C4] "a" + x10 in [a-u]*
 (assert (str.in_re (str.++ "b" x9) (re.* (re.range "a" "u"))))
+; [C5] "b" + x9 in [a-u]*
 (assert (not (str.in_re (str.++ "b" x9 "z" "a" x10) re.none)))
+; [C6] "b" + x9 + "z" + "a" + x10 not in re.none
 
 (assert (or (not (str.in_re x9 (str.to_re "b"))) (= (- (str.len x9) 1) 0)))
+; [L1] x9 not in "b" or len(x9) - 1 = 0
 (assert (>= (+ (str.len x10) 0) 0))
+; [L2] len(x10) + 0 >= 0
 (assert (or (not (str.in_re x10 (str.to_re "a"))) (= (- (str.len x10) 1) 0)))
+; [L3] x10 not in "a" or len(x10) - 1 = 0
 (assert (or (not (str.in_re x10 (str.to_re "b"))) (= (- (str.len x10) 1) 0)))
+; [L4] x10 not in "b" or len(x10) - 1 = 0
 (assert (str.in_re x9 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+; [L5] x9 in ["a" | "b"]*
 (assert (or (not (str.in_re x9 (str.to_re ""))) (= (+ (str.len x9) 0) 0)))
+; [L6] x9 not in "" or len(x9) + 0 = 0
 (assert (or (str.in_re x9 (str.to_re "")) (str.in_re x9 (str.to_re "b")) (str.in_re x9 (str.to_re "a"))))
+; [L7] x9 in "" or x9 in "b" or x9 in "a"
 (assert (or (not (str.in_re x9 (str.to_re "a"))) (= (- (str.len x9) 1) 0)))
+; [L8] x9 not in "a" or len(x9) - 1 = 0
 (assert (or (str.in_re x10 (str.to_re "b")) (str.in_re x10 (str.to_re "a"))))
+; [L9] x10 in "b" or x10 in "a"
 (assert (or (not (= (- (str.len x9) 1) 0)) (str.in_re x9 (str.to_re "b")) (str.in_re x9 (str.to_re "a"))))
+; [L10] not len(x9) - 1 = 0 or x9 in "b" or x9 in "a"
 (assert (str.in_re x10 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+; [L11] x10 in ["a" | "b"]*
 (assert (>= (+ (str.len x9) 0) 0))
+; [L12] len(x9) + 0 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x9 + "z" + x10 in [[["z" | ["b" + "z"] | ["a" + "z"]]* + "b"] | [["z" | ["b" + "z"] | ["a" + "z"]]* + "a"]]
-; x10 in [a-u]*
-; x9 in [a-u]*
-; "a" + x10 in [a-u]*
-; "b" + x9 in [a-u]*
-; "b" + x9 + "z" + "a" + x10 not in re.none
-; Lemma comments
-; x9 not in "b" or len(x9) - 1 = 0
-; len(x10) + 0 >= 0
-; x10 not in "a" or len(x10) - 1 = 0
-; x10 not in "b" or len(x10) - 1 = 0
-; x9 in ["a" | "b"]*
-; x9 not in "" or len(x9) + 0 = 0
-; x9 in "" or x9 in "b" or x9 in "a"
-; x9 not in "a" or len(x9) - 1 = 0
-; x10 in "b" or x10 in "a"
-; not len(x9) - 1 = 0 or x9 in "b" or x9 in "a"
-; x10 in ["a" | "b"]*
-; len(x9) + 0 >= 0

@@ -17,17 +17,13 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x2 () String)
 
 (assert (str.in_re "b" (re.* (str.to_re "b"))))
+; [C1] "b" in ["b"]*
 (assert (str.in_re "b" (re.* (str.to_re "a"))))
+; [C2] "b" in ["a"]*
 (assert (and (and (and (<= (+ (str.len x0) (- 1)) 0) (<= 0 (+ (str.len x0) (- 1)))) (and (<= (str.len x2) 0) (<= 0 (str.len x2)))) (and (<= (+ (str.len x1) (- 1)) 0) (<= 0 (+ (str.len x1) (- 1))))))
+; [C3] len(x0) + 1 <= 0 and 0 <= len(x0) + 1 and len(x2) <= 0 and 0 <= len(x2) and len(x1) + 1 <= 0 and 0 <= len(x1) + 1
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "b" in ["b"]*
-; "b" in ["a"]*
-; len(x0) + 1 <= 0 and 0 <= len(x0) + 1 and len(x2) <= 0 and 0 <= len(x2) and len(x1) + 1 <= 0 and 0 <= len(x1) + 1
-; Lemma comments
-; false

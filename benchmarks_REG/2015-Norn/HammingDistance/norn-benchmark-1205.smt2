@@ -16,29 +16,25 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x8 () String)
 
 (assert (str.in_re (str.++ x7 "z" x8) re.none))
+; [C1] x7 + "z" + x8 in re.none
 (assert (str.in_re x8 (re.* (re.range "a" "u"))))
+; [C2] x8 in [a-u]*
 (assert (str.in_re (str.++ x8 "b") (re.* (re.range "a" "u"))))
+; [C3] x8 + "b" in [a-u]*
 (assert (str.in_re x7 (re.* (re.range "a" "u"))))
+; [C4] x7 in [a-u]*
 (assert (not (str.in_re (str.++ x7 "z" x8 "b") re.none)))
+; [C5] x7 + "z" + x8 + "b" not in re.none
 
 (assert (= (+ (str.len x7) 0) 0))
+; [L1] len(x7) + 0 = 0
 (assert (str.in_re x8 (str.to_re "")))
+; [L2] x8 in ""
 (assert (str.in_re (str.++ x7 "z" x8) re.none))
+; [L3] x7 + "z" + x8 in re.none
 (assert (= (+ (str.len x8) 0) 0))
+; [L4] len(x8) + 0 = 0
 (assert (str.in_re x7 (str.to_re "")))
+; [L5] x7 in ""
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x7 + "z" + x8 in re.none
-; x8 in [a-u]*
-; x8 + "b" in [a-u]*
-; x7 in [a-u]*
-; x7 + "z" + x8 + "b" not in re.none
-; Lemma comments
-; len(x7) + 0 = 0
-; x8 in ""
-; x7 + "z" + x8 in re.none
-; len(x8) + 0 = 0
-; x7 in ""

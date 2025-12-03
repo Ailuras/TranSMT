@@ -15,17 +15,13 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x0 () String)
 
 (assert (str.in_re x0 (re.++ (re.* (re.union (str.to_re "a") (str.to_re "b"))) (str.to_re "b") (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
+; [C1] x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
 (assert (str.in_re x0 (re.* (str.to_re "b"))))
+; [C2] x0 in ["b"]*
 (assert (str.in_re x0 (re.* (re.range "a" "u"))))
+; [C3] x0 in [a-u]*
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
-; x0 in ["b"]*
-; x0 in [a-u]*
-; Lemma comments
-; false

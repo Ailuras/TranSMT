@@ -20,21 +20,17 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun i13 () Int)
 
 (assert (str.in_re x4 (re.* (str.to_re "b"))))
+; [C1] x4 in ["b"]*
 (assert (str.in_re x4 (str.to_re "")))
+; [C2] x4 in ""
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C3] x4 in [a-u]*
 (assert (and (and (and (and (and (and (<= (+ (+ (str.len x3) (* (- 1) (str.len x4))) (- 1)) 0) (<= 0 (+ (+ (str.len x3) (* (- 1) (str.len x4))) (- 1)))) (and (<= (+ (str.len x0) (- 1)) 0) (<= 0 (+ (str.len x0) (- 1))))) (and (<= (+ (str.len x1) (- 1)) 0) (<= 0 (+ (str.len x1) (- 1))))) (and (<= (+ (+ (str.len x2) (* (- 1) (str.len x4))) (- 2)) 0) (<= 0 (+ (+ (str.len x2) (* (- 1) (str.len x4))) (- 2))))) (<= 0 (+ (str.len x3) (- 2)))) (= (* i13 2) (+ (str.len x3) 2))))
+; [C4] len(x3) + 1 * len(x4) + 1 <= 0 and 0 <= len(x3) + 1 * len(x4) + 1 and len(x0) + 1 <= 0 and 0 <= len(x0) + 1 and len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x2) + 1 * len(x4) + 2 <= 0 and 0 <= len(x2) + 1 * len(x4) + 2 and 0 <= len(x3) + 2 and i13 * 2 = len(x3) + 2
 
 (assert (str.in_re x4 (str.to_re "")))
+; [L1] x4 in ""
 (assert (= (+ (str.len x4) 0) 0))
+; [L2] len(x4) + 0 = 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 in ["b"]*
-; x4 in ""
-; x4 in [a-u]*
-; len(x3) + 1 * len(x4) + 1 <= 0 and 0 <= len(x3) + 1 * len(x4) + 1 and len(x0) + 1 <= 0 and 0 <= len(x0) + 1 and len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x2) + 1 * len(x4) + 2 <= 0 and 0 <= len(x2) + 1 * len(x4) + 2 and 0 <= len(x3) + 2 and i13 * 2 = len(x3) + 2
-; Lemma comments
-; x4 in ""
-; len(x4) + 0 = 0

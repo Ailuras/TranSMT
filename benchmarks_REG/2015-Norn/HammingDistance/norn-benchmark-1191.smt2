@@ -21,17 +21,13 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x8 () String)
 
 (assert (str.in_re (str.++ "a" "b" "a" "b") (re.* (str.to_re "b"))))
+; [C1] "a" + "b" + "a" + "b" in ["b"]*
 (assert (str.in_re (str.++ "b" "a") (re.* (str.to_re "a"))))
+; [C2] "b" + "a" in ["a"]*
 (assert (and (and (and (and (and (and (and (<= (+ (str.len x0) (- 1)) 0) (<= 0 (+ (str.len x0) (- 1)))) (and (<= (+ (str.len x1) (- 1)) 0) (<= 0 (+ (str.len x1) (- 1))))) (and (<= (str.len x8) 0) (<= 0 (str.len x8)))) (and (<= (+ (str.len x2) (- 1)) 0) (<= 0 (+ (str.len x2) (- 1))))) (and (<= (+ (str.len x6) (- 2)) 0) (<= 0 (+ (str.len x6) (- 2))))) (and (<= (+ (str.len x5) (- 3)) 0) (<= 0 (+ (str.len x5) (- 3))))) (and (<= (+ (str.len x7) (- 4)) 0) (<= 0 (+ (str.len x7) (- 4))))))
+; [C3] len(x0) + 1 <= 0 and 0 <= len(x0) + 1 and len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x8) <= 0 and 0 <= len(x8) and len(x2) + 1 <= 0 and 0 <= len(x2) + 1 and len(x6) + 2 <= 0 and 0 <= len(x6) + 2 and len(x5) + 3 <= 0 and 0 <= len(x5) + 3 and len(x7) + 4 <= 0 and 0 <= len(x7) + 4
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "a" + "b" + "a" + "b" in ["b"]*
-; "b" + "a" in ["a"]*
-; len(x0) + 1 <= 0 and 0 <= len(x0) + 1 and len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x8) <= 0 and 0 <= len(x8) and len(x2) + 1 <= 0 and 0 <= len(x2) + 1 and len(x6) + 2 <= 0 and 0 <= len(x6) + 2 and len(x5) + 3 <= 0 and 0 <= len(x5) + 3 and len(x7) + 4 <= 0 and 0 <= len(x7) + 4
-; Lemma comments
-; false

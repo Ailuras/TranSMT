@@ -16,25 +16,21 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x8 () String)
 
 (assert (str.in_re (str.++ x7 "z" "b" x8) (re.union (re.++ (re.* (re.union (re.++ (str.to_re "z") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")))) (str.to_re "z") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))) (re.++ (re.* (re.union (re.++ (str.to_re "z") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")))) (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))) (re.++ (re.* (re.union (re.++ (str.to_re "z") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")))) (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))))))
+; [C1] x7 + "z" + "b" + x8 in [[[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "z" + ["b" | "a" | "c"]*] | [[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "a" + ["b" | "a" | "c"]*] | [[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "c" + ["b" | "a" | "c"]*]]
 (assert (str.in_re (str.++ x7 "z" "b" x8) (re.union (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "c"))) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "c"))) (str.to_re "b") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))))))
+; [C2] x7 + "z" + "b" + x8 in [["z" | "a" | "c"]* | [["z" | "a" | "c"]* + "b" + ["b" | "a" | "c"]*]]
 (assert (str.in_re (str.++ x7 "z" "b" x8) (re.union (re.* (str.to_re "z")) (re.++ (re.* (str.to_re "z")) (str.to_re "b") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))) (re.++ (re.* (str.to_re "z")) (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))) (re.++ (re.* (str.to_re "z")) (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))))))
+; [C3] x7 + "z" + "b" + x8 in [["z"]* | [["z"]* + "b" + ["b" | "a" | "c"]*] | [["z"]* + "a" + ["b" | "a" | "c"]*] | [["z"]* + "c" + ["b" | "a" | "c"]*]]
 (assert (str.in_re x8 (re.* (re.range "a" "u"))))
+; [C4] x8 in [a-u]*
 (assert (str.in_re (str.++ "b" x8) (re.* (re.range "a" "u"))))
+; [C5] "b" + x8 in [a-u]*
 (assert (str.in_re x7 (re.* (re.range "a" "u"))))
+; [C6] x7 in [a-u]*
 (assert (not (str.in_re (str.++ x7 "a") (re.* (re.range "a" "u")))))
+; [C7] x7 + "a" not in [a-u]*
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x7 + "z" + "b" + x8 in [[[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "z" + ["b" | "a" | "c"]*] | [[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "a" + ["b" | "a" | "c"]*] | [[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "c" + ["b" | "a" | "c"]*]]
-; x7 + "z" + "b" + x8 in [["z" | "a" | "c"]* | [["z" | "a" | "c"]* + "b" + ["b" | "a" | "c"]*]]
-; x7 + "z" + "b" + x8 in [["z"]* | [["z"]* + "b" + ["b" | "a" | "c"]*] | [["z"]* + "a" + ["b" | "a" | "c"]*] | [["z"]* + "c" + ["b" | "a" | "c"]*]]
-; x8 in [a-u]*
-; "b" + x8 in [a-u]*
-; x7 in [a-u]*
-; x7 + "a" not in [a-u]*
-; Lemma comments
-; false

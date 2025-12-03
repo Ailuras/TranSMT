@@ -16,21 +16,17 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x8 () String)
 
 (assert (str.in_re (str.++ x7 "z" "b" x8) (re.union (re.++ (re.* (re.union (re.++ (str.to_re "z") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")))) (str.to_re "z") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))) (re.++ (re.* (re.union (re.++ (str.to_re "z") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")))) (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))) (re.++ (re.* (re.union (re.++ (str.to_re "z") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")) (re.++ (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))) (str.to_re "z")))) (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))))))
+; [C1] x7 + "z" + "b" + x8 in [[[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "z" + ["b" | "a" | "c"]*] | [[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "a" + ["b" | "a" | "c"]*] | [[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "c" + ["b" | "a" | "c"]*]]
 (assert (str.in_re x8 (re.* (re.range "a" "u"))))
+; [C2] x8 in [a-u]*
 (assert (str.in_re (str.++ "b" x8) (re.* (re.range "a" "u"))))
+; [C3] "b" + x8 in [a-u]*
 (assert (str.in_re x7 (re.* (re.range "a" "u"))))
+; [C4] x7 in [a-u]*
 (assert (not (str.in_re (str.++ x7 "a") (re.* (re.range "a" "u")))))
+; [C5] x7 + "a" not in [a-u]*
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x7 + "z" + "b" + x8 in [[[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "z" + ["b" | "a" | "c"]*] | [[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "a" + ["b" | "a" | "c"]*] | [[["z" + ["b" | "a" | "c"]* + "z"] | ["a" + ["b" | "a" | "c"]* + "z"] | ["c" + ["b" | "a" | "c"]* + "z"]]* + "c" + ["b" | "a" | "c"]*]]
-; x8 in [a-u]*
-; "b" + x8 in [a-u]*
-; x7 in [a-u]*
-; x7 + "a" not in [a-u]*
-; Lemma comments
-; false

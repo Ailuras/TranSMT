@@ -19,35 +19,31 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x10 () String)
 
 (assert (str.in_re (str.++ x8 x9 x10 "z" x8) (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [C1] x8 + x9 + x10 + "z" + x8 in ["z" | "a" | "b" | "c"]*
 (assert (str.in_re (str.++ x8 x9) (re.* (re.range "a" "u"))))
+; [C2] x8 + x9 in [a-u]*
 (assert (str.in_re x8 (re.* (re.range "a" "u"))))
+; [C3] x8 in [a-u]*
 (assert (str.in_re (str.++ x8 x9 x10) (re.* (re.range "a" "u"))))
+; [C4] x8 + x9 + x10 in [a-u]*
 (assert (not (str.in_re (str.++ x8 x9 "c" x10) (re.* (re.range "a" "u")))))
+; [C5] x8 + x9 + "c" + x10 not in [a-u]*
 (assert (and (and (and (and (and (<= (+ (str.len x9) (- 8)) 0) (<= 0 (+ (str.len x9) (- 8)))) (and (<= (+ (+ (+ (str.len x10) (str.len x8)) (* (- 1) (str.len x4))) 8) 0) (<= 0 (+ (+ (+ (str.len x10) (str.len x8)) (* (- 1) (str.len x4))) 8)))) (and (<= (+ (+ (str.len x6) (* (- 1) (str.len x8))) (- 8)) 0) (<= 0 (+ (+ (str.len x6) (* (- 1) (str.len x8))) (- 8))))) (<= 0 (+ (+ (* (- 1) (str.len x8)) (str.len x4)) (- 8)))) (<= 0 (str.len x8))))
+; [C6] len(x9) + 8 <= 0 and 0 <= len(x9) + 8 and len(x10) + len(x8) + 1 * len(x4) + 8 <= 0 and 0 <= len(x10) + len(x8) + 1 * len(x4) + 8 and len(x6) + 1 * len(x8) + 8 <= 0 and 0 <= len(x6) + 1 * len(x8) + 8 and 0 <= 1 * len(x8) + len(x4) + 8 and 0 <= len(x8)
 
 (assert (str.in_re (str.++ x8 x9 x10) (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L1] x8 + x9 + x10 in ["a" | "b" | "c"]*
 (assert (>= (+ (+ (str.len x8) (str.len x9)) 0) 0))
+; [L2] len(x8) + len(x9) + 0 >= 0
 (assert (not (str.in_re (str.++ x8 x9 "c" x10) (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c"))))))
+; [L3] x8 + x9 + "c" + x10 not in ["a" | "b" | "c"]*
 (assert (str.in_re (str.++ x8 x9) (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L4] x8 + x9 in ["a" | "b" | "c"]*
 (assert (>= (+ (str.len x8) 0) 0))
+; [L5] len(x8) + 0 >= 0
 (assert (str.in_re x8 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L6] x8 in ["a" | "b" | "c"]*
 (assert (>= (+ (+ (str.len x8) (str.len x9) (str.len x10)) 0) 0))
+; [L7] len(x8) + len(x9) + len(x10) + 0 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x8 + x9 + x10 + "z" + x8 in ["z" | "a" | "b" | "c"]*
-; x8 + x9 in [a-u]*
-; x8 in [a-u]*
-; x8 + x9 + x10 in [a-u]*
-; x8 + x9 + "c" + x10 not in [a-u]*
-; len(x9) + 8 <= 0 and 0 <= len(x9) + 8 and len(x10) + len(x8) + 1 * len(x4) + 8 <= 0 and 0 <= len(x10) + len(x8) + 1 * len(x4) + 8 and len(x6) + 1 * len(x8) + 8 <= 0 and 0 <= len(x6) + 1 * len(x8) + 8 and 0 <= 1 * len(x8) + len(x4) + 8 and 0 <= len(x8)
-; Lemma comments
-; x8 + x9 + x10 in ["a" | "b" | "c"]*
-; len(x8) + len(x9) + 0 >= 0
-; x8 + x9 + "c" + x10 not in ["a" | "b" | "c"]*
-; x8 + x9 in ["a" | "b" | "c"]*
-; len(x8) + 0 >= 0
-; x8 in ["a" | "b" | "c"]*
-; len(x8) + len(x9) + len(x10) + 0 >= 0

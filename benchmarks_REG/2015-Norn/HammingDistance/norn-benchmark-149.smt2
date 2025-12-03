@@ -16,47 +16,43 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x5 () String)
 
 (assert (str.in_re (str.++ x4 "z" x5) (re.* (re.union (re.++ (str.to_re "z") (re.* (re.union (str.to_re "z") (str.to_re "a"))) (str.to_re "b")) (re.++ (str.to_re "a") (re.* (re.union (str.to_re "z") (str.to_re "a"))) (str.to_re "b"))))))
+; [C1] x4 + "z" + x5 in [["z" + ["z" | "a"]* + "b"] | ["a" + ["z" | "a"]* + "b"]]*
 (assert (str.in_re x5 (re.* (re.range "a" "u"))))
+; [C2] x5 in [a-u]*
 (assert (str.in_re x5 (re.* (str.to_re "b"))))
+; [C3] x5 in ["b"]*
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C4] x4 in [a-u]*
 (assert (str.in_re x4 (re.* (str.to_re "a"))))
+; [C5] x4 in ["a"]*
 (assert (not (str.in_re "" re.none)))
+; [C6] "" not in re.none
 (assert (<= 0 (str.len x5)))
+; [C7] 0 <= len(x5)
 
 (assert (str.in_re x5 (re.* (str.to_re "b"))))
+; [L1] x5 in ["b"]*
 (assert (>= (+ (str.len x5) 0) 0))
+; [L2] len(x5) + 0 >= 0
 (assert (not (str.in_re "" re.none)))
+; [L3] "" not in re.none
 (assert (or (not (str.in_re x4 (str.to_re ""))) (= (+ (str.len x4) 0) 0)))
+; [L4] x4 not in "" or len(x4) + 0 = 0
 (assert (or (not (str.in_re x4 (str.to_re "a"))) (= (- (str.len x4) 1) 0)))
+; [L5] x4 not in "a" or len(x4) - 1 = 0
 (assert (or (not (= (+ (str.len x4) 0) 0)) (str.in_re x4 (str.to_re ""))))
+; [L6] not len(x4) + 0 = 0 or x4 in ""
 (assert (str.in_re x5 (str.to_re "b")))
+; [L7] x5 in "b"
 (assert (= (- (str.len x5) 1) 0))
+; [L8] len(x5) - 1 = 0
 (assert (or (str.in_re x4 (str.to_re "")) (str.in_re x4 (str.to_re "a"))))
+; [L9] x4 in "" or x4 in "a"
 (assert (str.in_re x4 (re.* (str.to_re "a"))))
+; [L10] x4 in ["a"]*
 (assert (>= (+ (str.len x4) 0) 0))
+; [L11] len(x4) + 0 >= 0
 (assert (or (not (= (- (str.len x4) 1) 0)) (str.in_re x4 (str.to_re "a"))))
+; [L12] not len(x4) - 1 = 0 or x4 in "a"
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 + "z" + x5 in [["z" + ["z" | "a"]* + "b"] | ["a" + ["z" | "a"]* + "b"]]*
-; x5 in [a-u]*
-; x5 in ["b"]*
-; x4 in [a-u]*
-; x4 in ["a"]*
-; "" not in re.none
-; 0 <= len(x5)
-; Lemma comments
-; x5 in ["b"]*
-; len(x5) + 0 >= 0
-; "" not in re.none
-; x4 not in "" or len(x4) + 0 = 0
-; x4 not in "a" or len(x4) - 1 = 0
-; not len(x4) + 0 = 0 or x4 in ""
-; x5 in "b"
-; len(x5) - 1 = 0
-; x4 in "" or x4 in "a"
-; x4 in ["a"]*
-; len(x4) + 0 >= 0
-; not len(x4) - 1 = 0 or x4 in "a"

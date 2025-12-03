@@ -15,21 +15,17 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x7 () String)
 
 (assert (str.in_re (str.++ x7 "z" x7) (re.* (str.to_re "z"))))
+; [C1] x7 + "z" + x7 in ["z"]*
 (assert (str.in_re x7 (re.* (re.range "a" "u"))))
+; [C2] x7 in [a-u]*
 (assert (not (str.in_re (str.++ x7 "z" x7 "b") (re.* (re.++ (str.to_re "b") (re.* (str.to_re "z")) (str.to_re "b"))))))
+; [C3] x7 + "z" + x7 + "b" not in ["b" + ["z"]* + "b"]*
 (assert (and (<= (str.len x7) 0) (<= 0 (str.len x7))))
+; [C4] len(x7) <= 0 and 0 <= len(x7)
 
 (assert (str.in_re x7 (str.to_re "")))
+; [L1] x7 in ""
 (assert (= (+ (str.len x7) 0) 0))
+; [L2] len(x7) + 0 = 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x7 + "z" + x7 in ["z"]*
-; x7 in [a-u]*
-; x7 + "z" + x7 + "b" not in ["b" + ["z"]* + "b"]*
-; len(x7) <= 0 and 0 <= len(x7)
-; Lemma comments
-; x7 in ""
-; len(x7) + 0 = 0

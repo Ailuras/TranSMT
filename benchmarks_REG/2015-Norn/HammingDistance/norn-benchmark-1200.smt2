@@ -16,25 +16,21 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x5 () String)
 
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C1] x4 in [a-u]*
 (assert (str.in_re x5 (re.* (re.range "a" "u"))))
+; [C2] x5 in [a-u]*
 (assert (str.in_re (str.++ "b" x4) (re.* (re.range "a" "u"))))
+; [C3] "b" + x4 in [a-u]*
 (assert (str.in_re (str.++ "a" x5) (re.* (re.range "a" "u"))))
+; [C4] "a" + x5 in [a-u]*
 
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c") (str.to_re "d") (str.to_re "e") (str.to_re "f") (str.to_re "g") (str.to_re "h") (str.to_re "i") (str.to_re "j") (str.to_re "k") (str.to_re "l") (str.to_re "m") (str.to_re "n") (str.to_re "o") (str.to_re "p") (str.to_re "q") (str.to_re "r") (str.to_re "s") (str.to_re "t") (str.to_re "u")))))
+; [L1] x4 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
 (assert (str.in_re x5 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c") (str.to_re "d") (str.to_re "e") (str.to_re "f") (str.to_re "g") (str.to_re "h") (str.to_re "i") (str.to_re "j") (str.to_re "k") (str.to_re "l") (str.to_re "m") (str.to_re "n") (str.to_re "o") (str.to_re "p") (str.to_re "q") (str.to_re "r") (str.to_re "s") (str.to_re "t") (str.to_re "u")))))
+; [L2] x5 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
 (assert (>= (+ (str.len x4) 0) 0))
+; [L3] len(x4) + 0 >= 0
 (assert (>= (+ (str.len x5) 0) 0))
+; [L4] len(x5) + 0 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 in [a-u]*
-; x5 in [a-u]*
-; "b" + x4 in [a-u]*
-; "a" + x5 in [a-u]*
-; Lemma comments
-; x4 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
-; x5 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
-; len(x4) + 0 >= 0
-; len(x5) + 0 >= 0

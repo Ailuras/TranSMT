@@ -20,17 +20,13 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x6 () String)
 
 (assert (str.in_re (str.++ "b" "b" "a") (re.* (str.to_re "b"))))
+; [C1] "b" + "b" + "a" in ["b"]*
 (assert (str.in_re "a" (re.* (str.to_re "a"))))
+; [C2] "a" in ["a"]*
 (assert (and (and (and (and (and (and (<= (+ (str.len x0) (- 1)) 0) (<= 0 (+ (str.len x0) (- 1)))) (and (<= (+ (str.len x1) (- 1)) 0) (<= 0 (+ (str.len x1) (- 1))))) (and (<= (str.len x6) 0) (<= 0 (str.len x6)))) (and (<= (+ (str.len x2) (- 1)) 0) (<= 0 (+ (str.len x2) (- 1))))) (and (<= (+ (str.len x4) (- 2)) 0) (<= 0 (+ (str.len x4) (- 2))))) (and (<= (+ (str.len x5) (- 3)) 0) (<= 0 (+ (str.len x5) (- 3))))))
+; [C3] len(x0) + 1 <= 0 and 0 <= len(x0) + 1 and len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x6) <= 0 and 0 <= len(x6) and len(x2) + 1 <= 0 and 0 <= len(x2) + 1 and len(x4) + 2 <= 0 and 0 <= len(x4) + 2 and len(x5) + 3 <= 0 and 0 <= len(x5) + 3
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "b" + "b" + "a" in ["b"]*
-; "a" in ["a"]*
-; len(x0) + 1 <= 0 and 0 <= len(x0) + 1 and len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x6) <= 0 and 0 <= len(x6) and len(x2) + 1 <= 0 and 0 <= len(x2) + 1 and len(x4) + 2 <= 0 and 0 <= len(x4) + 2 and len(x5) + 3 <= 0 and 0 <= len(x5) + 3
-; Lemma comments
-; false

@@ -22,51 +22,47 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x6_r0 () String)
 
 (assert (str.in_re (str.++ x5 "z" x6) (re.++ (re.* (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a"))) (str.to_re "z"))) (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a"))))))
+; [C1] x5 + "z" + x6 in ["a" + ["b" | "a"]* + "z"]* + "a" + ["b" | "a"]*
 (assert (str.in_re (str.++ x5 "z" x6) (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "a") (re.* (str.to_re "a")) (str.to_re "z")))) (str.to_re "a") (re.* (str.to_re "a")))))
+; [C2] x5 + "z" + x6 in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
 (assert (str.in_re x6 (re.* (re.range "a" "u"))))
+; [C3] x6 in [a-u]*
 (assert (str.in_re x5 (re.* (re.range "a" "u"))))
+; [C4] x5 in [a-u]*
 (assert (and (and (and (<= (+ (str.len x1) (- 1)) 0) (<= 0 (+ (str.len x1) (- 1)))) (and (<= (+ (+ (str.len x3) (* (- 1) (str.len x6))) (- 1)) 0) (<= 0 (+ (+ (str.len x3) (* (- 1) (str.len x6))) (- 1))))) (<= 0 (str.len x6))))
+; [C5] len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x3) + 1 * len(x6) + 1 <= 0 and 0 <= len(x3) + 1 * len(x6) + 1 and 0 <= len(x6)
 
 (assert (str.in_re x6 (re.++ (str.to_re "a") (re.* (str.to_re "a")))))
-(assert (or (not (= x6 (str.++ x6_l0 "a" x6_r0))) (str.in_re x6_r0 (re.* (str.to_re "a")))))
+; [L1] x6 in "a" + ["a"]*
 (assert (str.in_re x5 (re.* (str.to_re "a"))))
+; [L2] x5 in ["a"]*
+(assert (= x5 (str.++ x5_l0 "a" x5_r0)))
+; [L3] x5 = x5_l0 + "a" + x5_r0
 (assert (str.in_re x5 (re.++ (str.to_re "a") (re.* (str.to_re "a")))))
-(assert (or (not (= x5 (str.++ x5_l0 "a" x5_r0))) (str.in_re x5_r0 (re.* (str.to_re "a")))))
-(assert (or (not (= x6 (str.++ x6_l0 "a" x6_r0))) (str.in_re x6_l0 (str.to_re ""))))
+; [L4] x5 in "a" + ["a"]*
+(assert (= x6 (str.++ x6_l0 "a" x6_r0)))
+; [L5] x6 = x6_l0 + "a" + x6_r0
 (assert (str.in_re x6 (re.* (str.to_re "a"))))
-(assert (or (not (= x5 (str.++ x5_l0 "a" x5_r0))) (str.in_re x5_l0 (str.to_re ""))))
+; [L6] x6 in ["a"]*
 (assert (>= (- (str.len x6) 1) 0))
-(assert (or (not (= x5 (str.++ x5_l0 "a" x5_r0))) (not (str.in_re x5 (str.to_re ""))) (str.in_re (str.++ x5_l0 "a" x5_r0) (str.to_re ""))))
-(assert (or (not (str.in_re (str.++ x5_l0 "a" x5_r0) (str.to_re ""))) (not (= x5 (str.++ x5_l0 "a" x5_r0))) (str.in_re x5 (str.to_re ""))))
-(assert (>= (+ (str.len x5) 0) 0))
+; [L7] len(x6) - 1 >= 0
+(assert (str.in_re x5_r0 (re.* (str.to_re "a"))))
+; [L8] x5_r0 in ["a"]*
 (assert (or (not (= (+ (str.len x5) 0) 0)) (str.in_re x5 (str.to_re ""))))
+; [L9] not len(x5) + 0 = 0 or x5 in ""
+(assert (>= (+ (str.len x5) 0) 0))
+; [L10] len(x5) + 0 >= 0
+(assert (str.in_re x6_r0 (re.* (str.to_re "a"))))
+; [L11] x6_r0 in ["a"]*
 (assert (>= (- (str.len x5) 1) 0))
+; [L12] len(x5) - 1 >= 0
 (assert (or (not (str.in_re x5 (str.to_re ""))) (= (+ (str.len x5) 0) 0)))
+; [L13] x5 not in "" or len(x5) + 0 = 0
 (assert (>= (+ (str.len x6) 0) 0))
+; [L14] len(x6) + 0 >= 0
+(assert (str.in_re x6_l0 (str.to_re "")))
+; [L15] x6_l0 in ""
+(assert (str.in_re x5_l0 (str.to_re "")))
+; [L16] x5_l0 in ""
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x5 + "z" + x6 in ["a" + ["b" | "a"]* + "z"]* + "a" + ["b" | "a"]*
-; x5 + "z" + x6 in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
-; x6 in [a-u]*
-; x5 in [a-u]*
-; len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x3) + 1 * len(x6) + 1 <= 0 and 0 <= len(x3) + 1 * len(x6) + 1 and 0 <= len(x6)
-; Lemma comments
-; x6 in "a" + ["a"]*
-; not x6 = x6_l0 + "a" + x6_r0 or x6_r0 in ["a"]*
-; x5 in ["a"]*
-; x5 in "a" + ["a"]*
-; not x5 = x5_l0 + "a" + x5_r0 or x5_r0 in ["a"]*
-; not x6 = x6_l0 + "a" + x6_r0 or x6_l0 in ""
-; x6 in ["a"]*
-; not x5 = x5_l0 + "a" + x5_r0 or x5_l0 in ""
-; len(x6) - 1 >= 0
-; not x5 = x5_l0 + "a" + x5_r0 or x5 not in "" or x5_l0 + "a" + x5_r0 in ""
-; x5_l0 + "a" + x5_r0 not in "" or not x5 = x5_l0 + "a" + x5_r0 or x5 in ""
-; len(x5) + 0 >= 0
-; not len(x5) + 0 = 0 or x5 in ""
-; len(x5) - 1 >= 0
-; x5 not in "" or len(x5) + 0 = 0
-; len(x6) + 0 >= 0

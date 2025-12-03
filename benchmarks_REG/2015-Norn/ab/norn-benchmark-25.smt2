@@ -14,11 +14,7 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 
 
 (assert (str.in_re "" (re.* (re.range "a" "u"))))
+; [C1] "" in [a-u]*
 
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "" in [a-u]*
-; Lemma comments

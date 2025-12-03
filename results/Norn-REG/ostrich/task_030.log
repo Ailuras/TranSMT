@@ -2,56 +2,55 @@
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1175.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:45
-END: 2025-11-26 20:57:48
-DURATION_SEC: 3.384
+START: 2025-12-03 18:48:45
+END: 2025-12-03 18:49:42
+DURATION_SEC: 57.439
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1176.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:48
-END: 2025-11-26 20:57:52
-DURATION_SEC: 4.043
-STATUS: SUCCESS
-EXIT_CODE: 0
------------------------------------------------------------
-unsat
-
-===========================================================
-Solver: ostrich
-FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1177.smt2
-TIMEOUT: 60s
-START: 2025-11-26 20:57:52
-END: 2025-11-26 20:58:53
-DURATION_SEC: 60.155
+START: 2025-12-03 18:49:42
+END: 2025-12-03 18:50:42
+DURATION_SEC: 60.153
 STATUS: TIMEOUT
 EXIT_CODE: 1
 -----------------------------------------------------------
 
 ===========================================================
 Solver: ostrich
-FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1178.smt2
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1177.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:58:53
-END: 2025-11-26 20:58:56
-DURATION_SEC: 3.460
+START: 2025-12-03 18:50:42
+END: 2025-12-03 18:50:54
+DURATION_SEC: 11.632
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
+
+===========================================================
+Solver: ostrich
+FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1178.smt2
+TIMEOUT: 60s
+START: 2025-12-03 18:50:54
+END: 2025-12-03 18:51:54
+DURATION_SEC: 60.134
+STATUS: TIMEOUT
+EXIT_CODE: 1
+-----------------------------------------------------------
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1179.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:58:56
-END: 2025-11-26 20:58:58
-DURATION_SEC: 2.040
+START: 2025-12-03 18:51:54
+END: 2025-12-03 18:51:56
+DURATION_SEC: 1.726
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -61,9 +60,9 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-117.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:58:58
-END: 2025-11-26 20:59:00
-DURATION_SEC: 1.631
+START: 2025-12-03 18:51:56
+END: 2025-12-03 18:51:58
+DURATION_SEC: 1.738
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -73,9 +72,9 @@ sat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1180.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:59:00
-END: 2025-11-26 20:59:01
-DURATION_SEC: 1.292
+START: 2025-12-03 18:51:58
+END: 2025-12-03 18:51:59
+DURATION_SEC: 1.284
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -85,35 +84,32 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1181.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:59:01
-END: 2025-11-26 20:59:04
-DURATION_SEC: 3.179
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:51:59
+END: 2025-12-03 18:52:59
+DURATION_SEC: 60.151
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1182.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:59:04
-END: 2025-11-26 20:59:08
-DURATION_SEC: 3.191
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:52:59
+END: 2025-12-03 18:53:59
+DURATION_SEC: 60.305
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1183.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:59:08
-END: 2025-11-26 20:59:11
-DURATION_SEC: 3.464
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:53:59
+END: 2025-12-03 18:55:00
+DURATION_SEC: 60.098
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 

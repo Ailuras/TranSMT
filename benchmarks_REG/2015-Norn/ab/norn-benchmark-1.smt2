@@ -14,13 +14,9 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 
 
 (assert (str.in_re "" (re.++ (re.* (re.union (str.to_re "a") (str.to_re "b"))) (str.to_re "b") (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
+; [C1] "" in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "" in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
-; Lemma comments
-; false

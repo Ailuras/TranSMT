@@ -14,13 +14,9 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 
 
 (assert (not (str.in_re "" (str.to_re ""))))
+; [C1] "" not in ""
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "" not in ""
-; Lemma comments
-; false

@@ -16,19 +16,15 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun i13 () Int)
 
 (assert (str.in_re x0 (re.++ (re.* (re.union (str.to_re "a") (str.to_re "b"))) (str.to_re "b") (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
+; [C1] x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
 (assert (and (<= 0 (str.len x0)) (= (* i13 2) (+ (str.len x0) 2))))
+; [C2] 0 <= len(x0) and i13 * 2 = len(x0) + 2
 
 (assert (>= (- (str.len x0) 2) 0))
-(assert (or (str.in_re x0 (re.++ (re.++ (str.to_re "a") (str.to_re "a")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x0 (re.++ (re.++ (str.to_re "a") (str.to_re "b")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x0 (re.++ (re.++ (str.to_re "b") (str.to_re "a")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x0 (re.++ (re.++ (str.to_re "b") (str.to_re "b")) (re.* (re.union (str.to_re "a") (str.to_re "b")))))))
+; [L1] len(x0) - 2 >= 0
+(assert (or (str.in_re x0 (re.++ (re.++ (str.to_re "b") (str.to_re "b")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x0 (re.++ (re.++ (str.to_re "b") (str.to_re "a")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x0 (re.++ (re.++ (str.to_re "a") (str.to_re "b")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x0 (re.++ (re.++ (str.to_re "a") (str.to_re "a")) (re.* (re.union (str.to_re "a") (str.to_re "b")))))))
+; [L2] x0 in "b" + "b" + ["a" | "b"]* or x0 in "b" + "a" + ["a" | "b"]* or x0 in "a" + "b" + ["a" | "b"]* or x0 in "a" + "a" + ["a" | "b"]*
 (assert (str.in_re x0 (re.++ (re.* (re.union (str.to_re "a") (str.to_re "b"))) (str.to_re "b") (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
+; [L3] x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
-; 0 <= len(x0) and i13 * 2 = len(x0) + 2
-; Lemma comments
-; len(x0) - 2 >= 0
-; x0 in "a" + "a" + ["a" | "b"]* or x0 in "a" + "b" + ["a" | "b"]* or x0 in "b" + "a" + ["a" | "b"]* or x0 in "b" + "b" + ["a" | "b"]*
-; x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*

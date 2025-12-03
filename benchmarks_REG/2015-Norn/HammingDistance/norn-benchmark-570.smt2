@@ -16,23 +16,19 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x9 () String)
 
 (assert (str.in_re (str.++ x8 "z" x9) (re.++ (re.* (str.to_re "z")) (str.to_re "a"))))
+; [C1] x8 + "z" + x9 in ["z"]* + "a"
 (assert (str.in_re x9 (re.* (re.range "a" "u"))))
+; [C2] x9 in [a-u]*
 (assert (str.in_re x8 (re.* (re.range "a" "u"))))
+; [C3] x8 in [a-u]*
 (assert (str.in_re (str.++ "a" x9) (re.* (re.range "a" "u"))))
+; [C4] "a" + x9 in [a-u]*
 (assert (str.in_re (str.++ "a" x8) (re.* (re.range "a" "u"))))
+; [C5] "a" + x8 in [a-u]*
 (assert (not (str.in_re (str.++ "a" x8 "z" "a" x9) (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "a") (re.* (str.to_re "a")) (str.to_re "z")))) (str.to_re "a") (re.* (str.to_re "a"))))))
+; [C6] "a" + x8 + "z" + "a" + x9 not in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x8 + "z" + x9 in ["z"]* + "a"
-; x9 in [a-u]*
-; x8 in [a-u]*
-; "a" + x9 in [a-u]*
-; "a" + x8 in [a-u]*
-; "a" + x8 + "z" + "a" + x9 not in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
-; Lemma comments
-; false

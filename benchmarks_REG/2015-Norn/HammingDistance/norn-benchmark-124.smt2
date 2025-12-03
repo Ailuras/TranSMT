@@ -15,15 +15,11 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x2 () String)
 
 (assert (not (str.in_re (str.++ "a" x2) (re.* (re.range "a" "u")))))
+; [C1] "a" + x2 not in [a-u]*
 (assert (<= 0 (str.len x2)))
+; [C2] 0 <= len(x2)
 
-(assert false)
+(assert (not (str.in_re x2 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c") (str.to_re "d") (str.to_re "e") (str.to_re "f") (str.to_re "g") (str.to_re "h") (str.to_re "i") (str.to_re "j") (str.to_re "k") (str.to_re "l") (str.to_re "m") (str.to_re "n") (str.to_re "o") (str.to_re "p") (str.to_re "q") (str.to_re "r") (str.to_re "s") (str.to_re "t") (str.to_re "u"))))))
+; [L1] x2 not in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "a" + x2 not in [a-u]*
-; 0 <= len(x2)
-; Lemma comments
-; false

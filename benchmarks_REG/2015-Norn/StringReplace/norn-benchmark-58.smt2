@@ -15,29 +15,25 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4 () String)
 
 (assert (str.in_re (str.++ x4 "z") (re.* (re.union (re.++ (str.to_re "z") (str.to_re "z")) (re.++ (str.to_re "a") (str.to_re "z")) (re.++ (str.to_re "c") (str.to_re "z"))))))
+; [C1] x4 + "z" in [["z" + "z"] | ["a" + "z"] | ["c" + "z"]]*
 (assert (str.in_re "" (re.* (re.range "a" "u"))))
+; [C2] "" in [a-u]*
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C3] x4 in [a-u]*
 (assert (not (str.in_re x4 re.none)))
+; [C4] x4 not in re.none
 
 (assert (>= (+ (str.len x4) 0) 0))
+; [L1] len(x4) + 0 >= 0
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "c")))))
+; [L2] x4 in ["a" | "c"]*
 (assert (or (not (str.in_re x4 (str.to_re "c"))) (= (- (str.len x4) 1) 0)))
+; [L3] x4 not in "c" or len(x4) - 1 = 0
 (assert (or (str.in_re x4 (str.to_re "a")) (str.in_re x4 (str.to_re "c"))))
+; [L4] x4 in "a" or x4 in "c"
 (assert (or (not (str.in_re x4 (str.to_re "a"))) (= (- (str.len x4) 1) 0)))
+; [L5] x4 not in "a" or len(x4) - 1 = 0
 (assert (not (str.in_re x4 re.none)))
+; [L6] x4 not in re.none
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 + "z" in [["z" + "z"] | ["a" + "z"] | ["c" + "z"]]*
-; "" in [a-u]*
-; x4 in [a-u]*
-; x4 not in re.none
-; Lemma comments
-; len(x4) + 0 >= 0
-; x4 in ["a" | "c"]*
-; x4 not in "c" or len(x4) - 1 = 0
-; x4 in "a" or x4 in "c"
-; x4 not in "a" or len(x4) - 1 = 0
-; x4 not in re.none

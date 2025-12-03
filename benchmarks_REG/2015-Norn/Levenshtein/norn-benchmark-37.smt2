@@ -20,19 +20,15 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x6 () String)
 
 (assert (str.in_re (str.++ x3 x4) (re.union (re.++ (str.to_re "a") (str.to_re "b")) (re.++ (str.to_re "b") (str.to_re "a")))))
+; [C1] x3 + x4 in [["a" + "b"] | ["b" + "a"]]
 (assert (and (and (and (and (and (and (<= (+ (str.len x4) (- 1)) 0) (<= 0 (+ (str.len x4) (- 1)))) (and (<= (+ (str.len x3) (- 1)) 0) (<= 0 (+ (str.len x3) (- 1))))) (and (<= (str.len x5) 0) (<= 0 (str.len x5)))) (and (<= (+ (+ (str.len x6) (* (- 1) (str.len x2))) 1) 0) (<= 0 (+ (+ (str.len x6) (* (- 1) (str.len x2))) 1)))) (and (<= (+ (str.len x1) (- 1)) 0) (<= 0 (+ (str.len x1) (- 1))))) (<= 0 (+ (str.len x2) (- 2)))))
+; [C2] len(x4) + 1 <= 0 and 0 <= len(x4) + 1 and len(x3) + 1 <= 0 and 0 <= len(x3) + 1 and len(x5) <= 0 and 0 <= len(x5) and len(x6) + 1 * len(x2) + 1 <= 0 and 0 <= len(x6) + 1 * len(x2) + 1 and len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and 0 <= len(x2) + 2
 
 (assert (or (not (str.in_re (str.++ x3 x4) (re.++ (str.to_re "b") (str.to_re "a")))) (= (- (+ (str.len x3) (str.len x4)) 2) 0)))
+; [L1] x3 + x4 not in "b" + "a" or len(x3) + len(x4) - 2 = 0
 (assert (or (not (str.in_re (str.++ x3 x4) (re.++ (str.to_re "a") (str.to_re "b")))) (= (- (+ (str.len x3) (str.len x4)) 2) 0)))
+; [L2] x3 + x4 not in "a" + "b" or len(x3) + len(x4) - 2 = 0
 (assert (or (str.in_re (str.++ x3 x4) (re.++ (str.to_re "a") (str.to_re "b"))) (str.in_re (str.++ x3 x4) (re.++ (str.to_re "b") (str.to_re "a")))))
+; [L3] x3 + x4 in "a" + "b" or x3 + x4 in "b" + "a"
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x3 + x4 in [["a" + "b"] | ["b" + "a"]]
-; len(x4) + 1 <= 0 and 0 <= len(x4) + 1 and len(x3) + 1 <= 0 and 0 <= len(x3) + 1 and len(x5) <= 0 and 0 <= len(x5) and len(x6) + 1 * len(x2) + 1 <= 0 and 0 <= len(x6) + 1 * len(x2) + 1 and len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and 0 <= len(x2) + 2
-; Lemma comments
-; x3 + x4 not in "b" + "a" or len(x3) + len(x4) - 2 = 0
-; x3 + x4 not in "a" + "b" or len(x3) + len(x4) - 2 = 0
-; x3 + x4 in "a" + "b" or x3 + x4 in "b" + "a"

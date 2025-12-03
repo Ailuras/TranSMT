@@ -15,23 +15,19 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4 () String)
 
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C1] x4 in [a-u]*
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [C2] x4 in ["a" | "b" | "c"]*
 (assert (str.in_re "" (re.* (re.range "a" "u"))))
+; [C3] "" in [a-u]*
 (assert (not (str.in_re (str.++ "z" x4) (re.* (str.to_re "z")))))
+; [C4] "z" + x4 not in ["z"]*
 
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L1] x4 in ["a" | "b" | "c"]*
 (assert (>= (+ (str.len x4) 0) 0))
+; [L2] len(x4) + 0 >= 0
 (assert (not (str.in_re x4 (str.to_re ""))))
+; [L3] x4 not in ""
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 in [a-u]*
-; x4 in ["a" | "b" | "c"]*
-; "" in [a-u]*
-; "z" + x4 not in ["z"]*
-; Lemma comments
-; x4 in ["a" | "b" | "c"]*
-; len(x4) + 0 >= 0
-; x4 not in ""

@@ -3364,7 +3364,7 @@ class LemmaGenerator:
                     expr_tree = ExpressionTree.OR([ExpressionTree.NOT(ExpressionTree.LEAF(lit_index)), var_tree])
                     lemma_index = self.create_lemma(expr_tree, lemma_type='equation')
                     logging.debug3(f"Lemma({lemma_index}): {expr_tree.get_comment()}")
-                    var_tree_list.append(var_tree)
+                    var_tree_list.append((lit_index, var_tree))
                     index += 1
                 if lit.unit == 'true':
                     chars_found = self.regex_processor.get_chars(lit.expr[2])
@@ -3375,7 +3375,9 @@ class LemmaGenerator:
                             self.info_manager.literals[lit_index] = self.rewrite_lit(lit)
         for lit_index in pure_false_lits + pure_true_lits + pure_none_lits:
             lit = self.info_manager.literals[lit_index]
-            for var_tree in var_tree_list:
+            for origin_lit_index, var_tree in var_tree_list:
+                if lit_index != origin_lit_index:
+                    continue
                 var_lit_index = var_tree.get_unit_lit()
                 var_lit = self.info_manager.literals[var_lit_index]
                 logging.debug2(f"Creating equal expression for lit {Parser.to_str(lit.expr)} and var_lit {Parser.to_str(var_lit.expr)}")
@@ -3383,7 +3385,8 @@ class LemmaGenerator:
                 if expr:
                     logging.debug0(f"Got equal expression: {Parser.to_str(expr)}")
                     expr_tree = self.get_exptree_split(expr)
-                    if expr_tree:
+                    # Skip lemmas that involve the explicit `false` literal to avoid over-constraining.
+                    if expr_tree and 0 not in expr_tree.get_all_leaf_indices():
                         expr_tree_lemma_left = ExpressionTree.OR([ExpressionTree.NOT(ExpressionTree.LEAF(lit.index)), ExpressionTree.NOT(var_tree), expr_tree])
                         expr_tree_lemma_right = ExpressionTree.OR([ExpressionTree.NOT(expr_tree), ExpressionTree.NOT(var_tree), ExpressionTree.LEAF(lit.index)])
                         lemma_index_left = self.create_lemma(expr_tree_lemma_left, lemma_type='split')

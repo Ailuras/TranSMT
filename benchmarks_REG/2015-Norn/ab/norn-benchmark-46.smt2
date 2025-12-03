@@ -15,19 +15,15 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4 () String)
 
 (assert (str.in_re x4 (re.* (str.to_re "b"))))
+; [C1] x4 in ["b"]*
 (assert (str.in_re x4 (str.to_re "")))
+; [C2] x4 in ""
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C3] x4 in [a-u]*
 (assert (not (str.in_re (str.++ "a" x4 "b") (re.* (re.range "a" "u")))))
+; [C4] "a" + x4 + "b" not in [a-u]*
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 in ["b"]*
-; x4 in ""
-; x4 in [a-u]*
-; "a" + x4 + "b" not in [a-u]*
-; Lemma comments
-; false

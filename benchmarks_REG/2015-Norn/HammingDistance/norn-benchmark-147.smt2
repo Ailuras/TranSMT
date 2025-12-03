@@ -18,69 +18,57 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4_r0 () String)
 
 (assert (str.in_re (str.++ x4 "z" x5) (re.union (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "b") (re.* (re.union (str.to_re "z") (str.to_re "b"))) (str.to_re "a")) (re.++ (str.to_re "a") (re.* (re.union (str.to_re "z") (str.to_re "b"))) (str.to_re "a")))) (str.to_re "b") (re.* (re.union (str.to_re "z") (str.to_re "b")))) (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "b") (re.* (re.union (str.to_re "z") (str.to_re "b"))) (str.to_re "a")) (re.++ (str.to_re "a") (re.* (re.union (str.to_re "z") (str.to_re "b"))) (str.to_re "a")))) (str.to_re "a") (re.* (re.union (str.to_re "z") (str.to_re "b")))))))
+; [C1] x4 + "z" + x5 in [[["z" | ["b" + ["z" | "b"]* + "a"] | ["a" + ["z" | "b"]* + "a"]]* + "b" + ["z" | "b"]*] | [["z" | ["b" + ["z" | "b"]* + "a"] | ["a" + ["z" | "b"]* + "a"]]* + "a" + ["z" | "b"]*]]
 (assert (str.in_re x5 (re.* (re.range "a" "u"))))
+; [C2] x5 in [a-u]*
 (assert (str.in_re x5 (re.* (str.to_re "b"))))
+; [C3] x5 in ["b"]*
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C4] x4 in [a-u]*
 (assert (str.in_re x4 (re.* (str.to_re "a"))))
+; [C5] x4 in ["a"]*
 (assert (not (str.in_re "" re.none)))
+; [C6] "" not in re.none
 (assert (<= 0 (str.len x5)))
+; [C7] 0 <= len(x5)
 
 (assert (or (not (str.in_re x4 (re.++ (str.to_re "a") (re.* (re.++ (str.to_re "a") (str.to_re "a")))))) (= (mod (- (str.len x4) 1) 2) 0)))
+; [L1] x4 not in "a" + ["a" + "a"]* or (len(x4) - 1) mod 2 = 0
 (assert (or (not (= (mod (- (str.len x4) 1) 2) 0)) (not (>= (- (str.len x4) 1) 0)) (str.in_re x4 (re.++ (str.to_re "a") (re.* (re.++ (str.to_re "a") (str.to_re "a")))))))
+; [L2] not (len(x4) - 1) mod 2 = 0 or not len(x4) - 1 >= 0 or x4 in "a" + ["a" + "a"]*
+(assert (or (not (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "a"))))) (= x4 (str.++ x4_l0 "a" x4_r0))))
+; [L3] x4 not in "a" + ["a"]* or x4 = x4_l0 + "a" + x4_r0
 (assert (or (str.in_re x4 (re.* (re.++ (str.to_re "a") (str.to_re "a")))) (str.in_re x4 (re.++ (str.to_re "a") (re.* (re.++ (str.to_re "a") (str.to_re "a")))))))
-(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (not (str.in_re x4 (re.++ (str.to_re "a") (re.* (re.++ (str.to_re "a") (str.to_re "a")))))) (str.in_re x4_r0 (re.* (re.++ (str.to_re "a") (str.to_re "a"))))))
-(assert (or (not (str.in_re x4_r0 (re.* (re.++ (str.to_re "a") (str.to_re "a"))))) (str.in_re x4_r0 (re.* (str.to_re "a")))))
+; [L4] x4 in ["a" + "a"]* or x4 in "a" + ["a" + "a"]*
+(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (not (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "a"))))) (str.in_re x4_r0 (re.* (str.to_re "a")))))
+; [L5] not x4 = x4_l0 + "a" + x4_r0 or x4 not in "a" + ["a"]* or x4_r0 in ["a"]*
 (assert (or (not (>= (- (str.len x5) 1) 0)) (str.in_re x5 (re.++ (str.to_re "b") (re.* (str.to_re "b"))))))
+; [L6] not len(x5) - 1 >= 0 or x5 in "b" + ["b"]*
 (assert (not (str.in_re "" re.none)))
-(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (str.in_re x4_l0 (str.to_re ""))))
+; [L7] "" not in re.none
 (assert (str.in_re x4 (re.* (str.to_re "a"))))
-(assert (or (not (str.in_re x4_r0 (re.* (re.++ (str.to_re "a") (str.to_re "a"))))) (not (str.in_re x4_l0 (str.to_re ""))) (not (= x4 (str.++ x4_l0 "a" x4_r0))) (str.in_re x4 (re.++ (str.to_re "a") (re.* (re.++ (str.to_re "a") (str.to_re "a")))))))
+; [L8] x4 in ["a"]*
 (assert (or (str.in_re x5 (re.++ (str.to_re "b") (re.* (str.to_re "b")))) (str.in_re x4 (re.++ (str.to_re "a") (re.* (re.++ (str.to_re "a") (str.to_re "a")))))))
+; [L9] x5 in "b" + ["b"]* or x4 in "a" + ["a" + "a"]*
 (assert (or (not (str.in_re x4 (re.* (re.++ (str.to_re "a") (str.to_re "a"))))) (= (mod (+ (str.len x4) 0) 2) 0)))
+; [L10] x4 not in ["a" + "a"]* or (len(x4) + 0) mod 2 = 0
+(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (not (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "a"))))) (str.in_re x4_l0 (str.to_re ""))))
+; [L11] not x4 = x4_l0 + "a" + x4_r0 or x4 not in "a" + ["a"]* or x4_l0 in ""
 (assert (or (not (str.in_re x4_r0 (re.* (str.to_re "a")))) (not (str.in_re x4_l0 (str.to_re ""))) (not (= x4 (str.++ x4_l0 "a" x4_r0))) (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "a"))))))
+; [L12] x4_r0 not in ["a"]* or x4_l0 not in "" or not x4 = x4_l0 + "a" + x4_r0 or x4 in "a" + ["a"]*
 (assert (or (not (>= (- (str.len x4) 1) 0)) (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "a"))))))
+; [L13] not len(x4) - 1 >= 0 or x4 in "a" + ["a"]*
 (assert (or (not (str.in_re x4 (re.++ (str.to_re "a") (re.* (re.++ (str.to_re "a") (str.to_re "a")))))) (>= (- (str.len x4) 1) 0)))
+; [L14] x4 not in "a" + ["a" + "a"]* or len(x4) - 1 >= 0
 (assert (str.in_re x5 (re.* (str.to_re "b"))))
+; [L15] x5 in ["b"]*
 (assert (or (not (str.in_re x5 (re.++ (str.to_re "b") (re.* (str.to_re "b"))))) (>= (- (str.len x5) 1) 0)))
-(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (not (str.in_re x4 (re.* (re.++ (str.to_re "a") (str.to_re "a")))))))
+; [L16] x5 not in "b" + ["b"]* or len(x5) - 1 >= 0
 (assert (>= (+ (str.len x4) 0) 0))
+; [L17] len(x4) + 0 >= 0
 (assert (>= (+ (str.len x5) 0) 0))
-(assert (or (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "a")))) (= x4 (str.++ x4_l0 "a" x4_r0))))
-(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (str.in_re x4_r0 (re.* (str.to_re "a")))))
+; [L18] len(x5) + 0 >= 0
 (assert (or (not (= (mod (+ (str.len x4) 0) 2) 0)) (str.in_re x4 (re.* (re.++ (str.to_re "a") (str.to_re "a"))))))
+; [L19] not (len(x4) + 0) mod 2 = 0 or x4 in ["a" + "a"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 + "z" + x5 in [[["z" | ["b" + ["z" | "b"]* + "a"] | ["a" + ["z" | "b"]* + "a"]]* + "b" + ["z" | "b"]*] | [["z" | ["b" + ["z" | "b"]* + "a"] | ["a" + ["z" | "b"]* + "a"]]* + "a" + ["z" | "b"]*]]
-; x5 in [a-u]*
-; x5 in ["b"]*
-; x4 in [a-u]*
-; x4 in ["a"]*
-; "" not in re.none
-; 0 <= len(x5)
-; Lemma comments
-; x4 not in "a" + ["a" + "a"]* or (len(x4) - 1) mod 2 = 0
-; not (len(x4) - 1) mod 2 = 0 or not len(x4) - 1 >= 0 or x4 in "a" + ["a" + "a"]*
-; x4 in ["a" + "a"]* or x4 in "a" + ["a" + "a"]*
-; not x4 = x4_l0 + "a" + x4_r0 or x4 not in "a" + ["a" + "a"]* or x4_r0 in ["a" + "a"]*
-; x4_r0 not in ["a" + "a"]* or x4_r0 in ["a"]*
-; not len(x5) - 1 >= 0 or x5 in "b" + ["b"]*
-; "" not in re.none
-; not x4 = x4_l0 + "a" + x4_r0 or x4_l0 in ""
-; x4 in ["a"]*
-; x4_r0 not in ["a" + "a"]* or x4_l0 not in "" or not x4 = x4_l0 + "a" + x4_r0 or x4 in "a" + ["a" + "a"]*
-; x5 in "b" + ["b"]* or x4 in "a" + ["a" + "a"]*
-; x4 not in ["a" + "a"]* or (len(x4) + 0) mod 2 = 0
-; x4_r0 not in ["a"]* or x4_l0 not in "" or not x4 = x4_l0 + "a" + x4_r0 or x4 in "a" + ["a"]*
-; not len(x4) - 1 >= 0 or x4 in "a" + ["a"]*
-; x4 not in "a" + ["a" + "a"]* or len(x4) - 1 >= 0
-; x5 in ["b"]*
-; x5 not in "b" + ["b"]* or len(x5) - 1 >= 0
-; not x4 = x4_l0 + "a" + x4_r0 or x4 not in ["a" + "a"]*
-; len(x4) + 0 >= 0
-; len(x5) + 0 >= 0
-; x4 in "a" + ["a"]* or x4 = x4_l0 + "a" + x4_r0
-; not x4 = x4_l0 + "a" + x4_r0 or x4_r0 in ["a"]*
-; not (len(x4) + 0) mod 2 = 0 or x4 in ["a" + "a"]*

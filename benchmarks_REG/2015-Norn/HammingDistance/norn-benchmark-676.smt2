@@ -16,41 +16,37 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x10 () String)
 
 (assert (str.in_re (str.++ x9 "z" x10) (re.++ (re.* (re.++ (str.to_re "b") (str.to_re "z"))) (str.to_re "b"))))
+; [C1] x9 + "z" + x10 in ["b" + "z"]* + "b"
 (assert (str.in_re x10 (re.* (re.range "a" "u"))))
+; [C2] x10 in [a-u]*
 (assert (str.in_re x9 (re.* (re.range "a" "u"))))
+; [C3] x9 in [a-u]*
 (assert (str.in_re (str.++ "a" x10) (re.* (re.range "a" "u"))))
+; [C4] "a" + x10 in [a-u]*
 (assert (str.in_re (str.++ "b" x9) (re.* (re.range "a" "u"))))
+; [C5] "b" + x9 in [a-u]*
 (assert (not (str.in_re (str.++ "b" x9 "z" "a" x10) (re.++ (re.* (re.++ (str.to_re "b") (re.* (re.union (str.to_re "z") (str.to_re "b"))) (str.to_re "a"))) (str.to_re "b") (re.* (re.union (str.to_re "z") (str.to_re "b")))))))
+; [C6] "b" + x9 + "z" + "a" + x10 not in ["b" + ["z" | "b"]* + "a"]* + "b" + ["z" | "b"]*
 
 (assert (not (>= (- (str.len x10) 1) 0)))
+; [L1] not len(x10) - 1 >= 0
 (assert (>= (+ (str.len x10) 0) 0))
+; [L2] len(x10) + 0 >= 0
 (assert (str.in_re x9 (re.* (str.to_re "b"))))
+; [L3] x9 in ["b"]*
 (assert (str.in_re x9 (str.to_re "b")))
+; [L4] x9 in "b"
 (assert (= (- (str.len x10) 1) 0))
+; [L5] len(x10) - 1 = 0
 (assert (not (str.in_re x10 (re.++ (str.to_re "b") (re.* (str.to_re "b"))))))
+; [L6] x10 not in "b" + ["b"]*
 (assert (str.in_re x10 (re.* (str.to_re "b"))))
+; [L7] x10 in ["b"]*
 (assert (>= (+ (str.len x9) 0) 0))
+; [L8] len(x9) + 0 >= 0
 (assert (= (- (str.len x9) 1) 0))
+; [L9] len(x9) - 1 = 0
 (assert (str.in_re x10 (str.to_re "b")))
+; [L10] x10 in "b"
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x9 + "z" + x10 in ["b" + "z"]* + "b"
-; x10 in [a-u]*
-; x9 in [a-u]*
-; "a" + x10 in [a-u]*
-; "b" + x9 in [a-u]*
-; "b" + x9 + "z" + "a" + x10 not in ["b" + ["z" | "b"]* + "a"]* + "b" + ["z" | "b"]*
-; Lemma comments
-; not len(x10) - 1 >= 0
-; len(x10) + 0 >= 0
-; x9 in ["b"]*
-; x9 in "b"
-; len(x10) - 1 = 0
-; x10 not in "b" + ["b"]*
-; x10 in ["b"]*
-; len(x9) + 0 >= 0
-; len(x9) - 1 = 0
-; x10 in "b"

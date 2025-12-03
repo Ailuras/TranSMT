@@ -14,15 +14,11 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 
 
 (assert (str.in_re "" (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [C1] "" in ["a" | "b" | "c"]*
 (assert (not (str.in_re "" (re.* (re.union (str.to_re "a") (str.to_re "c"))))))
+; [C2] "" not in ["a" | "c"]*
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "" in ["a" | "b" | "c"]*
-; "" not in ["a" | "c"]*
-; Lemma comments
-; false

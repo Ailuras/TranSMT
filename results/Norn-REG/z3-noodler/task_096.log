@@ -2,9 +2,9 @@
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-123.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:17
-END: 2025-11-26 21:31:19
-DURATION_SEC: 2.380
+START: 2025-12-03 18:58:38
+END: 2025-12-03 18:59:04
+DURATION_SEC: 26.447
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -14,9 +14,9 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-124.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:19
-END: 2025-11-26 21:31:19
-DURATION_SEC: 0.035
+START: 2025-12-03 18:59:04
+END: 2025-12-03 18:59:04
+DURATION_SEC: 0.036
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -26,21 +26,21 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-125.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:19
-END: 2025-11-26 21:31:19
-DURATION_SEC: 0.033
+START: 2025-12-03 18:59:04
+END: 2025-12-03 18:59:04
+DURATION_SEC: 0.043
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-126.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:19
-END: 2025-11-26 21:31:19
-DURATION_SEC: 0.035
+START: 2025-12-03 18:59:04
+END: 2025-12-03 18:59:04
+DURATION_SEC: 0.036
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -50,9 +50,9 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-127.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:19
-END: 2025-11-26 21:31:19
-DURATION_SEC: 0.033
+START: 2025-12-03 18:59:04
+END: 2025-12-03 18:59:04
+DURATION_SEC: 0.034
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -62,9 +62,9 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-128.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:19
-END: 2025-11-26 21:31:19
-DURATION_SEC: 0.032
+START: 2025-12-03 18:59:04
+END: 2025-12-03 18:59:04
+DURATION_SEC: 0.035
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -74,9 +74,9 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-129.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:19
-END: 2025-11-26 21:31:19
-DURATION_SEC: 0.032
+START: 2025-12-03 18:59:04
+END: 2025-12-03 18:59:28
+DURATION_SEC: 23.733
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -86,21 +86,21 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-132.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:19
-END: 2025-11-26 21:31:19
-DURATION_SEC: 0.049
+START: 2025-12-03 18:59:28
+END: 2025-12-03 18:59:28
+DURATION_SEC: 0.046
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-133.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:19
-END: 2025-11-26 21:31:19
-DURATION_SEC: 0.035
+START: 2025-12-03 18:59:28
+END: 2025-12-03 18:59:57
+DURATION_SEC: 28.618
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -110,9 +110,9 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-134.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:19
-END: 2025-11-26 21:31:19
-DURATION_SEC: 0.034
+START: 2025-12-03 18:59:57
+END: 2025-12-03 18:59:57
+DURATION_SEC: 0.038
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

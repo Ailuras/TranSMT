@@ -16,23 +16,19 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x10 () String)
 
 (assert (str.in_re (str.++ x9 "z" "b" x10) (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "c")))))
+; [C1] x9 + "z" + "b" + x10 in ["z" | "a" | "c"]*
 (assert (str.in_re (str.++ "b" x10) (re.* (re.range "a" "u"))))
+; [C2] "b" + x10 in [a-u]*
 (assert (str.in_re x9 (re.* (re.range "a" "u"))))
+; [C3] x9 in [a-u]*
 (assert (str.in_re x10 (re.* (re.range "a" "u"))))
+; [C4] x10 in [a-u]*
 (assert (str.in_re (str.++ x9 "a") (re.* (re.range "a" "u"))))
+; [C5] x9 + "a" in [a-u]*
 (assert (not (str.in_re (str.++ x9 "a" "z" x10) re.none)))
+; [C6] x9 + "a" + "z" + x10 not in re.none
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x9 + "z" + "b" + x10 in ["z" | "a" | "c"]*
-; "b" + x10 in [a-u]*
-; x9 in [a-u]*
-; x10 in [a-u]*
-; x9 + "a" in [a-u]*
-; x9 + "a" + "z" + x10 not in re.none
-; Lemma comments
-; false

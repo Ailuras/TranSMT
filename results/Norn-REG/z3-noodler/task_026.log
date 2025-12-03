@@ -2,9 +2,9 @@
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1132.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:27:09
-END: 2025-11-26 21:27:09
-DURATION_SEC: 0.038
+START: 2025-12-03 18:49:11
+END: 2025-12-03 18:49:11
+DURATION_SEC: 0.040
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -14,53 +14,57 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1133.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:27:09
-END: 2025-11-26 21:28:09
-DURATION_SEC: 60.023
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:49:11
+END: 2025-12-03 18:49:34
+DURATION_SEC: 23.265
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1134.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:28:09
-END: 2025-11-26 21:29:09
-DURATION_SEC: 60.022
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:49:34
+END: 2025-12-03 18:49:58
+DURATION_SEC: 23.692
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1135.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:29:09
-END: 2025-11-26 21:30:09
-DURATION_SEC: 60.022
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:49:58
+END: 2025-12-03 18:50:27
+DURATION_SEC: 28.692
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1136.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:30:09
-END: 2025-11-26 21:31:09
-DURATION_SEC: 60.021
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:50:27
+END: 2025-12-03 18:50:29
+DURATION_SEC: 2.375
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1137.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:09
-END: 2025-11-26 21:32:09
-DURATION_SEC: 60.023
+START: 2025-12-03 18:50:29
+END: 2025-12-03 18:51:29
+DURATION_SEC: 60.022
 STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
@@ -69,20 +73,21 @@ EXIT_CODE: 143
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1138.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:32:09
-END: 2025-11-26 21:33:10
-DURATION_SEC: 60.022
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:51:29
+END: 2025-12-03 18:51:33
+DURATION_SEC: 3.473
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1139.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:33:10
-END: 2025-11-26 21:34:10
-DURATION_SEC: 60.022
+START: 2025-12-03 18:51:33
+END: 2025-12-03 18:52:33
+DURATION_SEC: 60.021
 STATUS: TIMEOUT
 EXIT_CODE: 143
 -----------------------------------------------------------
@@ -91,9 +96,9 @@ EXIT_CODE: 143
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-113.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:34:10
-END: 2025-11-26 21:34:10
-DURATION_SEC: 0.030
+START: 2025-12-03 18:52:33
+END: 2025-12-03 18:52:33
+DURATION_SEC: 0.037
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -103,10 +108,11 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1140.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:34:10
-END: 2025-11-26 21:35:10
-DURATION_SEC: 60.018
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:52:33
+END: 2025-12-03 18:52:34
+DURATION_SEC: 1.562
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 

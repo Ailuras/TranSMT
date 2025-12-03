@@ -16,11 +16,7 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun i13 () Int)
 
 (assert (and (<= 0 (str.len x0)) (= (* i13 2) (+ (str.len x0) 2))))
+; [C1] 0 <= len(x0) and i13 * 2 = len(x0) + 2
 
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; 0 <= len(x0) and i13 * 2 = len(x0) + 2
-; Lemma comments

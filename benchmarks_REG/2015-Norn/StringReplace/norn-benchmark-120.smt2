@@ -15,19 +15,23 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x1 () String)
 
 (assert (str.in_re x1 (re.* (re.range "a" "u"))))
+; [C1] x1 in [a-u]*
 (assert (str.in_re x1 (re.* (re.union (str.to_re "a") (str.to_re "c") (re.++ (str.to_re "b") (str.to_re "b"))))))
+; [C2] x1 in ["a" | "c" | ["b" + "b"]]*
 (assert (not (str.in_re "" re.none)))
+; [C3] "" not in re.none
 (assert (not (str.in_re x1 (re.* (re.union (str.to_re "a") (str.to_re "c"))))))
+; [C4] x1 not in ["a" | "c"]*
 
-(assert false)
+(assert (str.in_re x1 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L1] x1 in ["a" | "b" | "c"]*
+(assert (not (str.in_re "" re.none)))
+; [L2] "" not in re.none
+(assert (str.in_re x1 (re.* (re.union (str.to_re "a") (str.to_re "c") (re.++ (str.to_re "b") (str.to_re "b"))))))
+; [L3] x1 in ["a" | "c" | ["b" + "b"]]*
+(assert (not (str.in_re x1 (re.* (re.union (str.to_re "a") (str.to_re "c"))))))
+; [L4] x1 not in ["a" | "c"]*
+(assert (>= (+ (str.len x1) 0) 0))
+; [L5] len(x1) + 0 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x1 in [a-u]*
-; x1 in ["a" | "c" | ["b" + "b"]]*
-; "" not in re.none
-; x1 not in ["a" | "c"]*
-; Lemma comments
-; false

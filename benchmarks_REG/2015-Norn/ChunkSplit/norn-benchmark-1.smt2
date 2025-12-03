@@ -19,11 +19,7 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4 () String)
 
 (assert (and (and (and (and (and (<= (+ (str.len x2) (- 8)) 0) (<= 0 (+ (str.len x2) (- 8)))) (and (<= (+ (+ (+ (str.len x3) (str.len x4)) (* (- 1) (str.len x0))) 8) 0) (<= 0 (+ (+ (+ (str.len x3) (str.len x4)) (* (- 1) (str.len x0))) 8)))) (and (<= (+ (+ (str.len x1) (* (- 1) (str.len x4))) (- 8)) 0) (<= 0 (+ (+ (str.len x1) (* (- 1) (str.len x4))) (- 8))))) (<= 0 (+ (+ (* (- 1) (str.len x4)) (str.len x0)) (- 8)))) (<= 0 (str.len x4))))
+; [C1] len(x2) + 8 <= 0 and 0 <= len(x2) + 8 and len(x3) + len(x4) + 1 * len(x0) + 8 <= 0 and 0 <= len(x3) + len(x4) + 1 * len(x0) + 8 and len(x1) + 1 * len(x4) + 8 <= 0 and 0 <= len(x1) + 1 * len(x4) + 8 and 0 <= 1 * len(x4) + len(x0) + 8 and 0 <= len(x4)
 
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; len(x2) + 8 <= 0 and 0 <= len(x2) + 8 and len(x3) + len(x4) + 1 * len(x0) + 8 <= 0 and 0 <= len(x3) + len(x4) + 1 * len(x0) + 8 and len(x1) + 1 * len(x4) + 8 <= 0 and 0 <= len(x1) + 1 * len(x4) + 8 and 0 <= 1 * len(x4) + len(x0) + 8 and 0 <= len(x4)
-; Lemma comments

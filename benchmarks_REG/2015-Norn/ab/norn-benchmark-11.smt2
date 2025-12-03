@@ -14,13 +14,9 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 
 
 (assert (not (str.in_re "" (re.* (re.range "a" "u")))))
+; [C1] "" not in [a-u]*
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "" not in [a-u]*
-; Lemma comments
-; false

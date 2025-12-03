@@ -15,17 +15,13 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x0 () String)
 
 (assert (str.in_re x0 (re.++ (re.* (re.union (str.to_re "a") (str.to_re "b"))) (str.to_re "b") (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
+; [C1] x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
 
 (assert (or (str.in_re x0 (re.++ (re.++ (str.to_re "b") (str.to_re "b")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x0 (re.++ (re.++ (str.to_re "b") (str.to_re "a")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x0 (re.++ (re.++ (str.to_re "a") (str.to_re "b")) (re.* (re.union (str.to_re "a") (str.to_re "b"))))) (str.in_re x0 (re.++ (re.++ (str.to_re "a") (str.to_re "a")) (re.* (re.union (str.to_re "a") (str.to_re "b")))))))
+; [L1] x0 in "b" + "b" + ["a" | "b"]* or x0 in "b" + "a" + ["a" | "b"]* or x0 in "a" + "b" + ["a" | "b"]* or x0 in "a" + "a" + ["a" | "b"]*
 (assert (str.in_re x0 (re.++ (re.* (re.union (str.to_re "a") (str.to_re "b"))) (str.to_re "b") (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b"))))))
+; [L2] x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
 (assert (>= (- (str.len x0) 2) 0))
+; [L3] len(x0) - 2 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
-; Lemma comments
-; x0 in "b" + "b" + ["a" | "b"]* or x0 in "b" + "a" + ["a" | "b"]* or x0 in "a" + "b" + ["a" | "b"]* or x0 in "a" + "a" + ["a" | "b"]*
-; x0 in ["a" | "b"]* + "b" + "a" + ["a" | "b"]*
-; len(x0) - 2 >= 0

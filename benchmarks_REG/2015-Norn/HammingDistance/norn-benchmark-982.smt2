@@ -16,29 +16,25 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4 () String)
 
 (assert (str.in_re (str.++ x3 "z" x4) (re.* (re.union (re.++ (str.to_re "b") (re.* (str.to_re "a")) (str.to_re "z")) (re.++ (str.to_re "b") (re.* (str.to_re "a")) (str.to_re "b")) (re.++ (str.to_re "a") (re.* (str.to_re "a")) (str.to_re "z")) (re.++ (str.to_re "a") (re.* (str.to_re "a")) (str.to_re "b"))))))
+; [C1] x3 + "z" + x4 in [["b" + ["a"]* + "z"] | ["b" + ["a"]* + "b"] | ["a" + ["a"]* + "z"] | ["a" + ["a"]* + "b"]]*
 (assert (str.in_re (str.++ x3 "z" x4) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a") (re.++ (str.to_re "b") (re.* (str.to_re "b")) (str.to_re "z")) (re.++ (str.to_re "b") (re.* (str.to_re "b")) (str.to_re "a")))) (str.to_re "b") (re.* (str.to_re "b")))))
+; [C2] x3 + "z" + x4 in ["z" | "a" | ["b" + ["b"]* + "z"] | ["b" + ["b"]* + "a"]]* + "b" + ["b"]*
 (assert (str.in_re (str.++ x3 "z" x4) (re.++ (re.* (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a"))) (str.to_re "z"))) (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a"))))))
+; [C3] x3 + "z" + x4 in ["a" + ["b" | "a"]* + "z"]* + "a" + ["b" | "a"]*
 (assert (str.in_re (str.++ x3 "z" x4) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a"))) (str.to_re "b"))))
+; [C4] x3 + "z" + x4 in ["z" | "a"]* + "b"
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C5] x4 in [a-u]*
 (assert (str.in_re x4 (re.* (str.to_re "b"))))
+; [C6] x4 in ["b"]*
 (assert (str.in_re x3 (re.* (re.range "a" "u"))))
+; [C7] x3 in [a-u]*
 (assert (str.in_re x3 (re.* (str.to_re "a"))))
+; [C8] x3 in ["a"]*
 (assert (<= 0 (str.len x4)))
+; [C9] 0 <= len(x4)
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x3 + "z" + x4 in [["b" + ["a"]* + "z"] | ["b" + ["a"]* + "b"] | ["a" + ["a"]* + "z"] | ["a" + ["a"]* + "b"]]*
-; x3 + "z" + x4 in ["z" | "a" | ["b" + ["b"]* + "z"] | ["b" + ["b"]* + "a"]]* + "b" + ["b"]*
-; x3 + "z" + x4 in ["a" + ["b" | "a"]* + "z"]* + "a" + ["b" | "a"]*
-; x3 + "z" + x4 in ["z" | "a"]* + "b"
-; x4 in [a-u]*
-; x4 in ["b"]*
-; x3 in [a-u]*
-; x3 in ["a"]*
-; 0 <= len(x4)
-; Lemma comments
-; false

@@ -18,37 +18,35 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4_r0 () String)
 
 (assert (str.in_re (str.++ x3 "z" x4) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a") (re.++ (str.to_re "b") (re.* (str.to_re "b")) (str.to_re "z")) (re.++ (str.to_re "b") (re.* (str.to_re "b")) (str.to_re "a")))) (str.to_re "b") (re.* (str.to_re "b")))))
+; [C1] x3 + "z" + x4 in ["z" | "a" | ["b" + ["b"]* + "z"] | ["b" + ["b"]* + "a"]]* + "b" + ["b"]*
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C2] x4 in [a-u]*
 (assert (str.in_re x4 (re.* (str.to_re "b"))))
+; [C3] x4 in ["b"]*
 (assert (str.in_re x3 (re.* (re.range "a" "u"))))
+; [C4] x3 in [a-u]*
 (assert (str.in_re x3 (re.* (str.to_re "a"))))
+; [C5] x3 in ["a"]*
 (assert (<= 0 (str.len x4)))
+; [C6] 0 <= len(x4)
 
 (assert (>= (- (str.len x4) 1) 0))
-(assert (>= (+ (str.len x4) 0) 0))
+; [L1] len(x4) - 1 >= 0
+(assert (str.in_re x4_l0 (str.to_re "")))
+; [L2] x4_l0 in ""
 (assert (>= (+ (str.len x3) 0) 0))
+; [L3] len(x3) + 0 >= 0
 (assert (str.in_re x3 (re.* (str.to_re "a"))))
-(assert (or (not (= x4 (str.++ x4_l0 "b" x4_r0))) (str.in_re x4_r0 (re.* (str.to_re "b")))))
+; [L4] x3 in ["a"]*
+(assert (= x4 (str.++ x4_l0 "b" x4_r0)))
+; [L5] x4 = x4_l0 + "b" + x4_r0
 (assert (str.in_re x4 (re.* (str.to_re "b"))))
-(assert (or (not (= x4 (str.++ x4_l0 "b" x4_r0))) (str.in_re x4_l0 (str.to_re ""))))
+; [L6] x4 in ["b"]*
+(assert (str.in_re x4_r0 (re.* (str.to_re "b"))))
+; [L7] x4_r0 in ["b"]*
+(assert (>= (+ (str.len x4) 0) 0))
+; [L8] len(x4) + 0 >= 0
 (assert (str.in_re x4 (re.++ (str.to_re "b") (re.* (str.to_re "b")))))
+; [L9] x4 in "b" + ["b"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x3 + "z" + x4 in ["z" | "a" | ["b" + ["b"]* + "z"] | ["b" + ["b"]* + "a"]]* + "b" + ["b"]*
-; x4 in [a-u]*
-; x4 in ["b"]*
-; x3 in [a-u]*
-; x3 in ["a"]*
-; 0 <= len(x4)
-; Lemma comments
-; len(x4) - 1 >= 0
-; len(x4) + 0 >= 0
-; len(x3) + 0 >= 0
-; x3 in ["a"]*
-; not x4 = x4_l0 + "b" + x4_r0 or x4_r0 in ["b"]*
-; x4 in ["b"]*
-; not x4 = x4_l0 + "b" + x4_r0 or x4_l0 in ""
-; x4 in "b" + ["b"]*

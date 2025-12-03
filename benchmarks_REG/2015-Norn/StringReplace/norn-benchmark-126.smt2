@@ -15,27 +15,23 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4 () String)
 
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [C1] x4 in ["a" | "b" | "c"]*
 (assert (not (str.in_re (str.++ "z" x4) (re.union (re.* (str.to_re "z")) (re.++ (re.* (str.to_re "z")) (str.to_re "b") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))) (re.++ (re.* (str.to_re "z")) (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))) (re.++ (re.* (str.to_re "z")) (str.to_re "c") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c"))))))))
+; [C2] "z" + x4 not in [["z"]* | [["z"]* + "b" + ["b" | "a" | "c"]*] | [["z"]* + "a" + ["b" | "a" | "c"]*] | [["z"]* + "c" + ["b" | "a" | "c"]*]]
 
 (assert (not (str.in_re x4 (re.++ (str.to_re "c") (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))))
+; [L1] x4 not in "c" + ["a" | "b" | "c"]*
 (assert (not (>= (- (str.len x4) 1) 0)))
+; [L2] not len(x4) - 1 >= 0
 (assert (not (str.in_re x4 (str.to_re ""))))
+; [L3] x4 not in ""
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L4] x4 in ["a" | "b" | "c"]*
 (assert (not (str.in_re x4 (re.++ (str.to_re "b") (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))))
+; [L5] x4 not in "b" + ["a" | "b" | "c"]*
 (assert (>= (+ (str.len x4) 0) 0))
+; [L6] len(x4) + 0 >= 0
 (assert (not (str.in_re x4 (re.++ (str.to_re "a") (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))))
+; [L7] x4 not in "a" + ["a" | "b" | "c"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 in ["a" | "b" | "c"]*
-; "z" + x4 not in [["z"]* | [["z"]* + "b" + ["b" | "a" | "c"]*] | [["z"]* + "a" + ["b" | "a" | "c"]*] | [["z"]* + "c" + ["b" | "a" | "c"]*]]
-; Lemma comments
-; x4 not in "c" + ["a" | "b" | "c"]*
-; not len(x4) - 1 >= 0
-; x4 not in ""
-; x4 in ["a" | "b" | "c"]*
-; x4 not in "b" + ["a" | "b" | "c"]*
-; len(x4) + 0 >= 0
-; x4 not in "a" + ["a" | "b" | "c"]*

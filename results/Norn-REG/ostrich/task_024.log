@@ -2,117 +2,116 @@
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1111.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:28
-DURATION_SEC: 4.645
+START: 2025-12-03 18:44:50
+END: 2025-12-03 18:45:20
+DURATION_SEC: 30.702
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1112.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:28
-END: 2025-11-26 20:57:32
-DURATION_SEC: 3.623
+START: 2025-12-03 18:45:20
+END: 2025-12-03 18:45:30
+DURATION_SEC: 10.061
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1113.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:32
-END: 2025-11-26 20:57:36
-DURATION_SEC: 3.902
+START: 2025-12-03 18:45:31
+END: 2025-12-03 18:45:44
+DURATION_SEC: 13.639
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1114.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:36
-END: 2025-11-26 20:57:39
-DURATION_SEC: 3.183
+START: 2025-12-03 18:45:44
+END: 2025-12-03 18:45:54
+DURATION_SEC: 9.842
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1115.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:39
-END: 2025-11-26 20:57:42
-DURATION_SEC: 3.359
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:45:54
+END: 2025-12-03 18:46:54
+DURATION_SEC: 60.201
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1116.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:42
-END: 2025-11-26 20:57:45
-DURATION_SEC: 3.090
+START: 2025-12-03 18:46:55
+END: 2025-12-03 18:47:04
+DURATION_SEC: 9.489
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1117.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:45
-END: 2025-11-26 20:57:49
-DURATION_SEC: 4.009
+START: 2025-12-03 18:47:04
+END: 2025-12-03 18:47:23
+DURATION_SEC: 18.895
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1118.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:49
-END: 2025-11-26 20:57:53
-DURATION_SEC: 3.598
+START: 2025-12-03 18:47:23
+END: 2025-12-03 18:48:15
+DURATION_SEC: 51.646
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1119.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:53
-END: 2025-11-26 20:57:56
-DURATION_SEC: 2.828
+START: 2025-12-03 18:48:15
+END: 2025-12-03 18:48:20
+DURATION_SEC: 4.803
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-111.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:56
-END: 2025-11-26 20:57:57
-DURATION_SEC: 1.380
+START: 2025-12-03 18:48:20
+END: 2025-12-03 18:48:21
+DURATION_SEC: 1.359
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

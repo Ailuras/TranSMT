@@ -2,9 +2,9 @@
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-135.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:14
-END: 2025-11-26 20:56:15
-DURATION_SEC: 0.038
+START: 2025-12-03 18:46:23
+END: 2025-12-03 18:46:23
+DURATION_SEC: 0.034
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -14,9 +14,9 @@ unsat
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-136.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:15
-END: 2025-11-26 20:56:15
-DURATION_SEC: 0.039
+START: 2025-12-03 18:46:23
+END: 2025-12-03 18:46:23
+DURATION_SEC: 0.038
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -26,23 +26,23 @@ sat
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-137.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:15
-END: 2025-11-26 20:56:15
-DURATION_SEC: 0.077
+START: 2025-12-03 18:46:23
+END: 2025-12-03 18:46:23
+DURATION_SEC: 0.049
 STATUS: ERROR
 EXIT_CODE: 1
 -----------------------------------------------------------
-(error "line 28 column 67: unknown constant a")
-(error "line 45 column 66: unknown constant a")
+(error "line 35 column 68: unknown constant a")
+(error "line 69 column 61: unknown constant a")
 sat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-138.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:15
-END: 2025-11-26 20:56:15
-DURATION_SEC: 0.041
+START: 2025-12-03 18:46:23
+END: 2025-12-03 18:46:23
+DURATION_SEC: 0.038
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -52,21 +52,20 @@ sat
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-139.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:15
-END: 2025-11-26 20:56:15
-DURATION_SEC: 0.041
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:46:23
+END: 2025-12-03 18:47:24
+DURATION_SEC: 60.080
+STATUS: TIMEOUT
+EXIT_CODE: 143
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-13.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:15
-END: 2025-11-26 20:56:15
-DURATION_SEC: 0.032
+START: 2025-12-03 18:47:24
+END: 2025-12-03 18:47:24
+DURATION_SEC: 0.059
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -76,8 +75,8 @@ unsat
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-140.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:15
-END: 2025-11-26 20:56:15
+START: 2025-12-03 18:47:24
+END: 2025-12-03 18:47:24
 DURATION_SEC: 0.035
 STATUS: SUCCESS
 EXIT_CODE: 0
@@ -88,9 +87,9 @@ unsat
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-141.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:15
-END: 2025-11-26 20:56:15
-DURATION_SEC: 0.036
+START: 2025-12-03 18:47:24
+END: 2025-12-03 18:47:24
+DURATION_SEC: 0.043
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -100,9 +99,9 @@ unsat
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-142.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:15
-END: 2025-11-26 20:56:15
-DURATION_SEC: 0.051
+START: 2025-12-03 18:47:24
+END: 2025-12-03 18:47:24
+DURATION_SEC: 0.048
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -112,9 +111,9 @@ sat
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-143.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:15
-END: 2025-11-26 20:56:15
-DURATION_SEC: 0.128
+START: 2025-12-03 18:47:24
+END: 2025-12-03 18:47:24
+DURATION_SEC: 0.091
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

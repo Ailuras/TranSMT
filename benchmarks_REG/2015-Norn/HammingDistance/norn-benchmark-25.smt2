@@ -15,15 +15,11 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x5 () String)
 
 (assert (not (str.in_re (str.++ "a" x5 "z" "a" x5) (re.* (re.union (re.++ (str.to_re "z") (re.* (str.to_re "z")) (str.to_re "a")) (re.++ (str.to_re "a") (re.* (str.to_re "z")) (str.to_re "a")))))))
+; [C1] "a" + x5 + "z" + "a" + x5 not in [["z" + ["z"]* + "a"] | ["a" + ["z"]* + "a"]]*
 (assert (and (<= (str.len x5) 0) (<= 0 (str.len x5))))
+; [C2] len(x5) <= 0 and 0 <= len(x5)
 
 (assert (not (str.in_re (str.++ x5 "z" "a" x5) (re.++ (re.* (str.to_re "z")) (str.to_re "a") (re.* (re.union (re.++ (str.to_re "a") (re.* (str.to_re "z")) (str.to_re "a")) (re.++ (str.to_re "z") (re.* (str.to_re "z")) (str.to_re "a"))))))))
+; [L1] x5 + "z" + "a" + x5 not in ["z"]* + "a" + [["a" + ["z"]* + "a"] | ["z" + ["z"]* + "a"]]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "a" + x5 + "z" + "a" + x5 not in [["z" + ["z"]* + "a"] | ["a" + ["z"]* + "a"]]*
-; len(x5) <= 0 and 0 <= len(x5)
-; Lemma comments
-; x5 + "z" + "a" + x5 not in ["z"]* + "a" + [["a" + ["z"]* + "a"] | ["z" + ["z"]* + "a"]]*

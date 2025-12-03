@@ -19,25 +19,21 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x7 () String)
 
 (assert (str.in_re (str.++ x5 x6 x7 "z" x5) (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [C1] x5 + x6 + x7 + "z" + x5 in ["z" | "a" | "b" | "c"]*
 (assert (str.in_re x5 (re.* (re.range "a" "u"))))
+; [C2] x5 in [a-u]*
 (assert (str.in_re (str.++ x5 x6 x7) (re.* (re.range "a" "u"))))
+; [C3] x5 + x6 + x7 in [a-u]*
 (assert (and (and (and (and (and (<= (+ (str.len x6) (- 8)) 0) (<= 0 (+ (str.len x6) (- 8)))) (and (<= (+ (+ (+ (str.len x7) (str.len x5)) (* (- 1) (str.len x2))) 8) 0) (<= 0 (+ (+ (+ (str.len x7) (str.len x5)) (* (- 1) (str.len x2))) 8)))) (and (<= (+ (+ (str.len x3) (* (- 1) (str.len x5))) (- 8)) 0) (<= 0 (+ (+ (str.len x3) (* (- 1) (str.len x5))) (- 8))))) (<= 0 (+ (+ (* (- 1) (str.len x5)) (str.len x2)) (- 8)))) (<= 0 (str.len x5))))
+; [C4] len(x6) + 8 <= 0 and 0 <= len(x6) + 8 and len(x7) + len(x5) + 1 * len(x2) + 8 <= 0 and 0 <= len(x7) + len(x5) + 1 * len(x2) + 8 and len(x3) + 1 * len(x5) + 8 <= 0 and 0 <= len(x3) + 1 * len(x5) + 8 and 0 <= 1 * len(x5) + len(x2) + 8 and 0 <= len(x5)
 
 (assert (str.in_re (str.++ x5 x6 x7) (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L1] x5 + x6 + x7 in ["a" | "b" | "c"]*
 (assert (str.in_re x5 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L2] x5 in ["a" | "b" | "c"]*
 (assert (>= (+ (+ (str.len x5) (str.len x6) (str.len x7)) 0) 0))
+; [L3] len(x5) + len(x6) + len(x7) + 0 >= 0
 (assert (>= (+ (str.len x5) 0) 0))
+; [L4] len(x5) + 0 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x5 + x6 + x7 + "z" + x5 in ["z" | "a" | "b" | "c"]*
-; x5 in [a-u]*
-; x5 + x6 + x7 in [a-u]*
-; len(x6) + 8 <= 0 and 0 <= len(x6) + 8 and len(x7) + len(x5) + 1 * len(x2) + 8 <= 0 and 0 <= len(x7) + len(x5) + 1 * len(x2) + 8 and len(x3) + 1 * len(x5) + 8 <= 0 and 0 <= len(x3) + 1 * len(x5) + 8 and 0 <= 1 * len(x5) + len(x2) + 8 and 0 <= len(x5)
-; Lemma comments
-; x5 + x6 + x7 in ["a" | "b" | "c"]*
-; x5 in ["a" | "b" | "c"]*
-; len(x5) + len(x6) + len(x7) + 0 >= 0
-; len(x5) + 0 >= 0

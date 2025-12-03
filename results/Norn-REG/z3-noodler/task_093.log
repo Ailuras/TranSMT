@@ -2,8 +2,8 @@
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-24.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:12
-END: 2025-11-26 21:31:12
+START: 2025-12-03 18:58:33
+END: 2025-12-03 18:58:33
 DURATION_SEC: 0.035
 STATUS: SUCCESS
 EXIT_CODE: 0
@@ -14,8 +14,8 @@ sat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-2.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:12
-END: 2025-11-26 21:31:12
+START: 2025-12-03 18:58:33
+END: 2025-12-03 18:58:33
 DURATION_SEC: 0.041
 STATUS: SUCCESS
 EXIT_CODE: 0
@@ -26,9 +26,9 @@ sat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-31.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:12
-END: 2025-11-26 21:31:12
-DURATION_SEC: 0.052
+START: 2025-12-03 18:58:33
+END: 2025-12-03 18:58:33
+DURATION_SEC: 0.043
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -38,9 +38,9 @@ sat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-32.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:12
-END: 2025-11-26 21:31:13
-DURATION_SEC: 0.082
+START: 2025-12-03 18:58:33
+END: 2025-12-03 18:58:33
+DURATION_SEC: 0.061
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -50,9 +50,9 @@ sat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-37.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:13
-END: 2025-11-26 21:31:13
-DURATION_SEC: 0.078
+START: 2025-12-03 18:58:33
+END: 2025-12-03 18:58:33
+DURATION_SEC: 0.061
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -62,9 +62,9 @@ sat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-3.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:13
-END: 2025-11-26 21:31:13
-DURATION_SEC: 0.035
+START: 2025-12-03 18:58:33
+END: 2025-12-03 18:58:33
+DURATION_SEC: 0.044
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -74,9 +74,9 @@ sat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-45.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:13
-END: 2025-11-26 21:31:13
-DURATION_SEC: 0.039
+START: 2025-12-03 18:58:33
+END: 2025-12-03 18:58:33
+DURATION_SEC: 0.040
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -86,9 +86,9 @@ sat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-4.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:13
-END: 2025-11-26 21:31:13
-DURATION_SEC: 0.052
+START: 2025-12-03 18:58:33
+END: 2025-12-03 18:58:33
+DURATION_SEC: 0.044
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -98,9 +98,9 @@ sat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-52.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:13
-END: 2025-11-26 21:31:13
-DURATION_SEC: 0.040
+START: 2025-12-03 18:58:34
+END: 2025-12-03 18:58:34
+DURATION_SEC: 0.044
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -110,8 +110,8 @@ sat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/Levenshtein/norn-benchmark-5.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:13
-END: 2025-11-26 21:31:13
+START: 2025-12-03 18:58:34
+END: 2025-12-03 18:58:34
 DURATION_SEC: 0.035
 STATUS: SUCCESS
 EXIT_CODE: 0

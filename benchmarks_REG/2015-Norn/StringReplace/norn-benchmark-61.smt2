@@ -16,35 +16,31 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x10 () String)
 
 (assert (str.in_re (str.++ x9 "z" "b" x10) (re.* (re.union (str.to_re "z") (str.to_re "b") (str.to_re "a") (str.to_re "c")))))
+; [C1] x9 + "z" + "b" + x10 in ["z" | "b" | "a" | "c"]*
 (assert (str.in_re (str.++ "b" x10) (re.* (re.range "a" "u"))))
+; [C2] "b" + x10 in [a-u]*
 (assert (str.in_re x9 (re.* (re.range "a" "u"))))
+; [C3] x9 in [a-u]*
 (assert (str.in_re x10 (re.* (re.range "a" "u"))))
+; [C4] x10 in [a-u]*
 (assert (str.in_re (str.++ x9 "a") (re.* (re.range "a" "u"))))
+; [C5] x9 + "a" in [a-u]*
 (assert (not (str.in_re (str.++ x9 "a" "z" x10) (re.* (re.union (re.++ (str.to_re "z") (str.to_re "z")) (re.++ (str.to_re "a") (str.to_re "z")) (re.++ (str.to_re "c") (str.to_re "z")))))))
+; [C6] x9 + "a" + "z" + x10 not in [["z" + "z"] | ["a" + "z"] | ["c" + "z"]]*
 
 (assert (>= (+ (str.len x9) 0) 0))
+; [L1] len(x9) + 0 >= 0
 (assert (or (not (str.in_re x10 (str.to_re ""))) (= (+ (str.len x10) 0) 0)))
+; [L2] x10 not in "" or len(x10) + 0 = 0
 (assert (str.in_re x9 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L3] x9 in ["a" | "b" | "c"]*
 (assert (or (not (str.in_re x10 (str.to_re ""))) (not (str.in_re x9 (str.to_re "")))))
+; [L4] x10 not in "" or x9 not in ""
 (assert (>= (+ (str.len x10) 0) 0))
+; [L5] len(x10) + 0 >= 0
 (assert (str.in_re x10 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L6] x10 in ["a" | "b" | "c"]*
 (assert (or (not (str.in_re x9 (str.to_re ""))) (= (+ (str.len x9) 0) 0)))
+; [L7] x9 not in "" or len(x9) + 0 = 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x9 + "z" + "b" + x10 in ["z" | "b" | "a" | "c"]*
-; "b" + x10 in [a-u]*
-; x9 in [a-u]*
-; x10 in [a-u]*
-; x9 + "a" in [a-u]*
-; x9 + "a" + "z" + x10 not in [["z" + "z"] | ["a" + "z"] | ["c" + "z"]]*
-; Lemma comments
-; len(x9) + 0 >= 0
-; x10 not in "" or len(x10) + 0 = 0
-; x9 in ["a" | "b" | "c"]*
-; x10 not in "" or x9 not in ""
-; len(x10) + 0 >= 0
-; x10 in ["a" | "b" | "c"]*
-; x9 not in "" or len(x9) + 0 = 0

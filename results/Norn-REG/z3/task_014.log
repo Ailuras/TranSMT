@@ -2,117 +2,116 @@
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1010.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:05
-END: 2025-11-26 20:56:05
-DURATION_SEC: 0.083
+START: 2025-12-03 18:43:12
+END: 2025-12-03 18:43:12
+DURATION_SEC: 0.160
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1011.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:05
-END: 2025-11-26 20:56:05
-DURATION_SEC: 0.068
+START: 2025-12-03 18:43:12
+END: 2025-12-03 18:43:12
+DURATION_SEC: 0.078
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1012.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:05
-END: 2025-11-26 20:56:05
-DURATION_SEC: 0.066
+START: 2025-12-03 18:43:12
+END: 2025-12-03 18:43:12
+DURATION_SEC: 0.106
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1013.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:05
-END: 2025-11-26 20:56:05
-DURATION_SEC: 0.063
+START: 2025-12-03 18:43:13
+END: 2025-12-03 18:43:13
+DURATION_SEC: 0.099
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1014.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:06
-END: 2025-11-26 20:56:06
-DURATION_SEC: 0.079
+START: 2025-12-03 18:43:13
+END: 2025-12-03 18:43:13
+DURATION_SEC: 0.258
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1015.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:06
-END: 2025-11-26 20:56:06
-DURATION_SEC: 0.055
+START: 2025-12-03 18:43:13
+END: 2025-12-03 18:43:13
+DURATION_SEC: 0.107
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1016.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:06
-END: 2025-11-26 20:56:06
-DURATION_SEC: 0.072
+START: 2025-12-03 18:43:13
+END: 2025-12-03 18:43:13
+DURATION_SEC: 0.345
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1017.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:06
-END: 2025-11-26 20:56:06
-DURATION_SEC: 0.049
+START: 2025-12-03 18:43:13
+END: 2025-12-03 18:43:14
+DURATION_SEC: 0.180
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1018.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:06
-END: 2025-11-26 20:56:06
-DURATION_SEC: 0.063
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:43:14
+END: 2025-12-03 18:44:14
+DURATION_SEC: 60.056
+STATUS: TIMEOUT
+EXIT_CODE: 143
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: z3
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1019.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:06
-END: 2025-11-26 20:56:06
-DURATION_SEC: 0.033
+START: 2025-12-03 18:44:14
+END: 2025-12-03 18:44:14
+DURATION_SEC: 0.115
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

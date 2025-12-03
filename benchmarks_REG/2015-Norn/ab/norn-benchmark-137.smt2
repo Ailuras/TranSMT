@@ -16,23 +16,19 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun i13 () Int)
 
 (assert (str.in_re x4 (re.++ (re.* (str.to_re "a")) (str.to_re "b") (re.* (str.to_re "b")))))
+; [C1] x4 in ["a"]* + "b" + ["b"]*
 (assert (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "b")))))
+; [C2] x4 in "a" + ["b"]*
 (assert (str.in_re x4 (re.++ (re.* (str.to_re "a")) (str.to_re "b"))))
+; [C3] x4 in ["a"]* + "b"
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C4] x4 in [a-u]*
 (assert (not (str.in_re (str.++ "a" x4 "b") (re.* (re.range "a" "u")))))
+; [C5] "a" + x4 + "b" not in [a-u]*
 (assert (and (<= 0 (str.len x4)) (= (* i13 2) (+ (str.len x4) 2))))
+; [C6] 0 <= len(x4) and i13 * 2 = len(x4) + 2
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 in ["a"]* + "b" + ["b"]*
-; x4 in "a" + ["b"]*
-; x4 in ["a"]* + "b"
-; x4 in [a-u]*
-; "a" + x4 + "b" not in [a-u]*
-; 0 <= len(x4) and i13 * 2 = len(x4) + 2
-; Lemma comments
-; false

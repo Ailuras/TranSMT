@@ -17,41 +17,37 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x6 () String)
 
 (assert (str.in_re (str.++ x4 "z" x5 x6) (re.union (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "c"))) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "c"))) (str.to_re "b") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))))))
+; [C1] x4 + "z" + x5 + x6 in [["z" | "a" | "c"]* | [["z" | "a" | "c"]* + "b" + ["b" | "a" | "c"]*]]
 (assert (str.in_re (str.++ x5 x6) (re.* (re.range "a" "u"))))
+; [C2] x5 + x6 in [a-u]*
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C3] x4 in [a-u]*
 (assert (not (str.in_re x5 (str.to_re "b"))))
+; [C4] x5 not in "b"
 (assert (not (str.in_re x6 (re.* (re.range "a" "u")))))
+; [C5] x6 not in [a-u]*
 (assert (and (<= (+ (str.len x5) (- 1)) 0) (<= 0 (+ (str.len x5) (- 1)))))
+; [C6] len(x5) + 1 <= 0 and 0 <= len(x5) + 1
 
 (assert (str.in_re (str.++ x5 x6) (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
-(assert (or (not (= (- (str.len x5) 1) 0)) (str.in_re x5 (str.to_re "a")) (str.in_re x5 (str.to_re "c"))))
+; [L1] x5 + x6 in ["a" | "b" | "c"]*
+(assert (or (not (= (- (str.len x5) 1) 0)) (str.in_re x5 (str.to_re "c")) (str.in_re x5 (str.to_re "a"))))
+; [L2] not len(x5) - 1 = 0 or x5 in "c" or x5 in "a"
 (assert (or (str.in_re (str.++ x5 x6) (re.* (re.union (str.to_re "a") (str.to_re "c")))) (str.in_re (str.++ x5 x6) (re.++ (re.* (re.union (str.to_re "a") (str.to_re "c"))) (str.to_re "b") (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))))
+; [L3] x5 + x6 in ["a" | "c"]* or x5 + x6 in ["a" | "c"]* + "b" + ["a" | "b" | "c"]*
 (assert (not (str.in_re x5 (str.to_re "b"))))
+; [L4] x5 not in "b"
 (assert (not (str.in_re x6 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c"))))))
+; [L5] x6 not in ["a" | "b" | "c"]*
 (assert (>= (+ (+ (str.len x5) (str.len x6)) 0) 0))
+; [L6] len(x5) + len(x6) + 0 >= 0
 (assert (>= (+ (str.len x4) 0) 0))
+; [L7] len(x4) + 0 >= 0
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "c")))))
+; [L8] x4 in ["a" | "c"]*
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "c")))))
+; [L9] x4 in ["a" | "c"]*
 (assert (or (not (str.in_re (str.++ x5 x6) (re.++ (re.* (re.union (str.to_re "a") (str.to_re "c"))) (str.to_re "b") (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))) (>= (- (+ (str.len x5) (str.len x6)) 1) 0)))
+; [L10] x5 + x6 not in ["a" | "c"]* + "b" + ["a" | "b" | "c"]* or len(x5) + len(x6) - 1 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 + "z" + x5 + x6 in [["z" | "a" | "c"]* | [["z" | "a" | "c"]* + "b" + ["b" | "a" | "c"]*]]
-; x5 + x6 in [a-u]*
-; x4 in [a-u]*
-; x5 not in "b"
-; x6 not in [a-u]*
-; len(x5) + 1 <= 0 and 0 <= len(x5) + 1
-; Lemma comments
-; x5 + x6 in ["a" | "b" | "c"]*
-; not len(x5) - 1 = 0 or x5 in "a" or x5 in "c"
-; x5 + x6 in ["a" | "c"]* or x5 + x6 in ["a" | "c"]* + "b" + ["a" | "b" | "c"]*
-; x5 not in "b"
-; x6 not in ["a" | "b" | "c"]*
-; len(x5) + len(x6) + 0 >= 0
-; len(x4) + 0 >= 0
-; x4 in ["a" | "c"]*
-; x4 in ["a" | "c"]*
-; x5 + x6 not in ["a" | "c"]* + "b" + ["a" | "b" | "c"]* or len(x5) + len(x6) - 1 >= 0

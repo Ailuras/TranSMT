@@ -16,23 +16,19 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x3 () String)
 
 (assert (str.in_re x2 (re.* (re.range "a" "u"))))
+; [C1] x2 in [a-u]*
 (assert (str.in_re (str.++ x2 "a") (re.* (re.range "a" "u"))))
+; [C2] x2 + "a" in [a-u]*
 (assert (str.in_re x3 (re.* (re.range "a" "u"))))
+; [C3] x3 in [a-u]*
 
 (assert (str.in_re x3 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c") (str.to_re "d") (str.to_re "e") (str.to_re "f") (str.to_re "g") (str.to_re "h") (str.to_re "i") (str.to_re "j") (str.to_re "k") (str.to_re "l") (str.to_re "m") (str.to_re "n") (str.to_re "o") (str.to_re "p") (str.to_re "q") (str.to_re "r") (str.to_re "s") (str.to_re "t") (str.to_re "u")))))
+; [L1] x3 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
 (assert (>= (+ (str.len x2) 0) 0))
+; [L2] len(x2) + 0 >= 0
 (assert (>= (+ (str.len x3) 0) 0))
+; [L3] len(x3) + 0 >= 0
 (assert (str.in_re x2 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c") (str.to_re "d") (str.to_re "e") (str.to_re "f") (str.to_re "g") (str.to_re "h") (str.to_re "i") (str.to_re "j") (str.to_re "k") (str.to_re "l") (str.to_re "m") (str.to_re "n") (str.to_re "o") (str.to_re "p") (str.to_re "q") (str.to_re "r") (str.to_re "s") (str.to_re "t") (str.to_re "u")))))
+; [L4] x2 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x2 in [a-u]*
-; x2 + "a" in [a-u]*
-; x3 in [a-u]*
-; Lemma comments
-; x3 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*
-; len(x2) + 0 >= 0
-; len(x3) + 0 >= 0
-; x2 in ["a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u"]*

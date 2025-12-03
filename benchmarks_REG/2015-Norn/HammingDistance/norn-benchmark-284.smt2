@@ -18,61 +18,51 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x4_r0 () String)
 
 (assert (str.in_re (str.++ x4 "z" x5) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "b") (re.++ (str.to_re "a") (re.* (re.union (str.to_re "z") (str.to_re "a"))) (str.to_re "b")))) (str.to_re "a") (re.* (re.union (str.to_re "z") (str.to_re "a"))))))
+; [C1] x4 + "z" + x5 in ["z" | "b" | ["a" + ["z" | "a"]* + "b"]]* + "a" + ["z" | "a"]*
 (assert (str.in_re x5 (re.* (re.range "a" "u"))))
+; [C2] x5 in [a-u]*
 (assert (str.in_re x5 (re.* (str.to_re "b"))))
+; [C3] x5 in ["b"]*
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C4] x4 in [a-u]*
 (assert (str.in_re x4 (re.* (str.to_re "a"))))
+; [C5] x4 in ["a"]*
 (assert (not (str.in_re "" re.none)))
+; [C6] "" not in re.none
 (assert (<= 0 (str.len x5)))
+; [C7] 0 <= len(x5)
 
-(assert (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "a")))))
-(assert (str.in_re x4 (re.* (str.to_re "a"))))
-(assert (>= (+ (str.len x5) 0) 0))
-(assert (or (not (= (- (str.len x4) 1) 0)) (str.in_re x4 (str.to_re "a"))))
-(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (str.in_re x4_l0 (str.to_re ""))))
-(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (not (str.in_re x4 (str.to_re "a"))) (str.in_re x4_r0 (str.to_re ""))))
-(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (not (str.in_re x4 (str.to_re ""))) (str.in_re (str.++ x4_l0 "a" x4_r0) (str.to_re ""))))
-(assert (or (not (str.in_re x4_r0 (str.to_re ""))) (not (str.in_re x4_l0 (str.to_re ""))) (not (= x4 (str.++ x4_l0 "a" x4_r0))) (str.in_re x4 (str.to_re "a"))))
 (assert (str.in_re x5 (str.to_re "")))
-(assert (= (+ (str.len x5) 0) 0))
-(assert (or (not (str.in_re (str.++ x4_l0 "a" x4_r0) (str.to_re ""))) (not (= x4 (str.++ x4_l0 "a" x4_r0))) (str.in_re x4 (str.to_re ""))))
-(assert (not (str.in_re "" re.none)))
-(assert (or (not (str.in_re x4 (str.to_re ""))) (= (+ (str.len x4) 0) 0)))
-(assert (str.in_re x5 (str.to_re "")))
+; [L1] x5 in ""
 (assert (>= (- (str.len x4) 1) 0))
+; [L2] len(x4) - 1 >= 0
 (assert (or (not (str.in_re x4 (str.to_re "a"))) (= (- (str.len x4) 1) 0)))
+; [L3] x4 not in "a" or len(x4) - 1 = 0
+(assert (or (not (= (- (str.len x4) 1) 0)) (str.in_re x4 (str.to_re "a"))))
+; [L4] not len(x4) - 1 = 0 or x4 in "a"
 (assert (>= (+ (str.len x4) 0) 0))
-(assert (or (not (= x4 (str.++ x4_l0 "a" x4_r0))) (str.in_re x4_r0 (re.* (str.to_re "a")))))
+; [L5] len(x4) + 0 >= 0
+(assert (str.in_re x4 (re.++ (str.to_re "a") (re.* (str.to_re "a")))))
+; [L6] x4 in "a" + ["a"]*
+(assert (str.in_re x4_r0 (re.* (str.to_re "a"))))
+; [L7] x4_r0 in ["a"]*
+(assert (not (str.in_re "" re.none)))
+; [L8] "" not in re.none
+(assert (str.in_re x4 (re.* (str.to_re "a"))))
+; [L9] x4 in ["a"]*
+(assert (or (not (str.in_re x4 (str.to_re ""))) (= (+ (str.len x4) 0) 0)))
+; [L10] x4 not in "" or len(x4) + 0 = 0
+(assert (= (+ (str.len x5) 0) 0))
+; [L11] len(x5) + 0 = 0
+(assert (str.in_re x4_l0 (str.to_re "")))
+; [L12] x4_l0 in ""
+(assert (>= (+ (str.len x5) 0) 0))
+; [L13] len(x5) + 0 >= 0
+(assert (str.in_re x5 (str.to_re "")))
+; [L14] x5 in ""
 (assert (or (not (= (+ (str.len x4) 0) 0)) (str.in_re x4 (str.to_re ""))))
+; [L15] not len(x4) + 0 = 0 or x4 in ""
+(assert (= x4 (str.++ x4_l0 "a" x4_r0)))
+; [L16] x4 = x4_l0 + "a" + x4_r0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 + "z" + x5 in ["z" | "b" | ["a" + ["z" | "a"]* + "b"]]* + "a" + ["z" | "a"]*
-; x5 in [a-u]*
-; x5 in ["b"]*
-; x4 in [a-u]*
-; x4 in ["a"]*
-; "" not in re.none
-; 0 <= len(x5)
-; Lemma comments
-; x4 in "a" + ["a"]*
-; x4 in ["a"]*
-; len(x5) + 0 >= 0
-; not len(x4) - 1 = 0 or x4 in "a"
-; not x4 = x4_l0 + "a" + x4_r0 or x4_l0 in ""
-; not x4 = x4_l0 + "a" + x4_r0 or x4 not in "a" or x4_r0 in ""
-; not x4 = x4_l0 + "a" + x4_r0 or x4 not in "" or x4_l0 + "a" + x4_r0 in ""
-; x4_r0 not in "" or x4_l0 not in "" or not x4 = x4_l0 + "a" + x4_r0 or x4 in "a"
-; x5 in ""
-; len(x5) + 0 = 0
-; x4_l0 + "a" + x4_r0 not in "" or not x4 = x4_l0 + "a" + x4_r0 or x4 in ""
-; "" not in re.none
-; x4 not in "" or len(x4) + 0 = 0
-; x5 in ""
-; len(x4) - 1 >= 0
-; x4 not in "a" or len(x4) - 1 = 0
-; len(x4) + 0 >= 0
-; not x4 = x4_l0 + "a" + x4_r0 or x4_r0 in ["a"]*
-; not len(x4) + 0 = 0 or x4 in ""

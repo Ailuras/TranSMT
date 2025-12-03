@@ -16,21 +16,17 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x8 () String)
 
 (assert (str.in_re (str.++ x7 "z" x8) (re.++ (re.* (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a"))) (str.to_re "z"))) (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a"))))))
+; [C1] x7 + "z" + x8 in ["a" + ["b" | "a"]* + "z"]* + "a" + ["b" | "a"]*
 (assert (str.in_re (str.++ x7 "z" x8) (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "a") (re.* (str.to_re "a")) (str.to_re "z")))) (str.to_re "a") (re.* (str.to_re "a")))))
+; [C2] x7 + "z" + x8 in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
 (assert (str.in_re x8 (re.* (re.range "a" "u"))))
+; [C3] x8 in [a-u]*
 (assert (str.in_re x7 (re.* (re.range "a" "u"))))
+; [C4] x7 in [a-u]*
 (assert (not (str.in_re (str.++ x7 "z" x8 "a") (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "a") (re.* (str.to_re "a")) (str.to_re "z")))) (str.to_re "a") (re.* (str.to_re "a"))))))
+; [C5] x7 + "z" + x8 + "a" not in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
 
 (assert false)
+; [L1] false
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x7 + "z" + x8 in ["a" + ["b" | "a"]* + "z"]* + "a" + ["b" | "a"]*
-; x7 + "z" + x8 in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
-; x8 in [a-u]*
-; x7 in [a-u]*
-; x7 + "z" + x8 + "a" not in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
-; Lemma comments
-; false

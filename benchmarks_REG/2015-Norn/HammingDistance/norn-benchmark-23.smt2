@@ -15,13 +15,9 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x5 () String)
 
 (assert (not (str.in_re (str.++ "a" x5 "z" "a" x5) (re.* (str.to_re "z")))))
+; [C1] "a" + x5 + "z" + "a" + x5 not in ["z"]*
 (assert (and (<= (str.len x5) 0) (<= 0 (str.len x5))))
+; [C2] len(x5) <= 0 and 0 <= len(x5)
 
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; "a" + x5 + "z" + "a" + x5 not in ["z"]*
-; len(x5) <= 0 and 0 <= len(x5)
-; Lemma comments

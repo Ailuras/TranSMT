@@ -2,9 +2,9 @@
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-930.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:29:36
-END: 2025-11-26 21:29:36
-DURATION_SEC: 0.032
+START: 2025-12-03 18:57:52
+END: 2025-12-03 18:57:52
+DURATION_SEC: 0.038
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -14,96 +14,104 @@ unsat
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-933.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:29:36
-END: 2025-11-26 21:30:36
-DURATION_SEC: 60.017
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:57:52
+END: 2025-12-03 18:57:57
+DURATION_SEC: 4.977
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-934.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:30:36
-END: 2025-11-26 21:31:36
-DURATION_SEC: 60.017
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:57:58
+END: 2025-12-03 18:57:58
+DURATION_SEC: 0.520
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-935.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:31:36
-END: 2025-11-26 21:32:36
-DURATION_SEC: 60.020
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:57:58
+END: 2025-12-03 18:57:59
+DURATION_SEC: 0.549
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-936.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:32:36
-END: 2025-11-26 21:33:36
-DURATION_SEC: 60.019
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:57:59
+END: 2025-12-03 18:58:04
+DURATION_SEC: 4.871
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-937.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:33:36
-END: 2025-11-26 21:34:37
-DURATION_SEC: 60.034
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:58:04
+END: 2025-12-03 18:58:12
+DURATION_SEC: 7.759
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-938.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:34:37
-END: 2025-11-26 21:35:37
-DURATION_SEC: 60.030
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:58:12
+END: 2025-12-03 18:58:21
+DURATION_SEC: 9.025
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-939.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:35:37
-END: 2025-11-26 21:36:37
-DURATION_SEC: 60.018
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:58:21
+END: 2025-12-03 18:58:21
+DURATION_SEC: 0.573
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+sat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-940.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:36:37
-END: 2025-11-26 21:37:37
-DURATION_SEC: 60.033
-STATUS: TIMEOUT
-EXIT_CODE: 143
+START: 2025-12-03 18:58:21
+END: 2025-12-03 18:58:49
+DURATION_SEC: 28.004
+STATUS: SUCCESS
+EXIT_CODE: 0
 -----------------------------------------------------------
+unsat
 
 ===========================================================
 Solver: z3-noodler
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-942.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:37:37
-END: 2025-11-26 21:37:37
+START: 2025-12-03 18:58:49
+END: 2025-12-03 18:58:49
 DURATION_SEC: 0.037
 STATUS: SUCCESS
 EXIT_CODE: 0

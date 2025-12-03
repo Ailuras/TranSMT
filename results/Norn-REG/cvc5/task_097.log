@@ -2,9 +2,9 @@
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-135.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:23
-DURATION_SEC: 0.132
+START: 2025-12-03 18:48:23
+END: 2025-12-03 18:48:23
+DURATION_SEC: 0.029
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -14,9 +14,9 @@ unsat
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-136.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:23
-DURATION_SEC: 0.108
+START: 2025-12-03 18:48:23
+END: 2025-12-03 18:48:23
+DURATION_SEC: 0.028
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -26,21 +26,21 @@ sat
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-137.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:23
-DURATION_SEC: 0.072
+START: 2025-12-03 18:48:23
+END: 2025-12-03 18:48:23
+DURATION_SEC: 0.046
 STATUS: ERROR
 EXIT_CODE: 1
 -----------------------------------------------------------
-(error "Parse Error: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-137.smt2:28.68: Symbol 'a' not declared as a variable")
+(error "Parse Error: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-137.smt2:35.68: Symbol 'a' not declared as a variable")
 
 ===========================================================
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-138.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:23
-DURATION_SEC: 0.067
+START: 2025-12-03 18:48:23
+END: 2025-12-03 18:48:23
+DURATION_SEC: 0.063
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -50,21 +50,21 @@ sat
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-139.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:23
-DURATION_SEC: 0.044
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:48:23
+END: 2025-12-03 18:49:24
+DURATION_SEC: 60.146
+STATUS: TIMEOUT
+EXIT_CODE: 143
 -----------------------------------------------------------
-unsat
+cvc5 interrupted by SIGTERM.
 
 ===========================================================
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-13.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:23
-DURATION_SEC: 0.068
+START: 2025-12-03 18:49:24
+END: 2025-12-03 18:49:24
+DURATION_SEC: 0.023
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -74,9 +74,9 @@ unsat
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-140.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:23
-DURATION_SEC: 0.034
+START: 2025-12-03 18:49:24
+END: 2025-12-03 18:49:24
+DURATION_SEC: 0.024
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -86,9 +86,9 @@ unsat
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-141.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:23
-DURATION_SEC: 0.034
+START: 2025-12-03 18:49:24
+END: 2025-12-03 18:49:24
+DURATION_SEC: 0.024
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -98,9 +98,9 @@ unsat
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-142.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:23
-DURATION_SEC: 0.039
+START: 2025-12-03 18:49:24
+END: 2025-12-03 18:49:24
+DURATION_SEC: 0.027
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -110,9 +110,9 @@ sat
 Solver: cvc5
 FILE: benchmarks_REG/2015-Norn/StringReplace/norn-benchmark-143.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:23
-END: 2025-11-26 20:57:24
-DURATION_SEC: 0.147
+START: 2025-12-03 18:49:24
+END: 2025-12-03 18:49:25
+DURATION_SEC: 0.061
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

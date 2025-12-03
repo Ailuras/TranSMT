@@ -16,37 +16,33 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x10 () String)
 
 (assert (str.in_re (str.++ x9 "z" x10) (re.++ (re.* (re.++ (str.to_re "a") (str.to_re "z"))) (str.to_re "a"))))
+; [C1] x9 + "z" + x10 in ["a" + "z"]* + "a"
 (assert (str.in_re x10 (re.* (re.range "a" "u"))))
+; [C2] x10 in [a-u]*
 (assert (str.in_re x9 (re.* (re.range "a" "u"))))
+; [C3] x9 in [a-u]*
 (assert (str.in_re (str.++ "b" x10) (re.* (re.range "a" "u"))))
+; [C4] "b" + x10 in [a-u]*
 (assert (str.in_re (str.++ "a" x9) (re.* (re.range "a" "u"))))
+; [C5] "a" + x9 in [a-u]*
 (assert (not (str.in_re (str.++ "a" x9 "z" "b" x10) re.none)))
+; [C6] "a" + x9 + "z" + "b" + x10 not in re.none
 
 (assert (= (- (str.len x9) 1) 0))
+; [L1] len(x9) - 1 = 0
 (assert (>= (+ (str.len x9) 0) 0))
+; [L2] len(x9) + 0 >= 0
 (assert (str.in_re x9 (re.* (str.to_re "a"))))
+; [L3] x9 in ["a"]*
 (assert (str.in_re x9 (str.to_re "a")))
+; [L4] x9 in "a"
 (assert (>= (+ (str.len x10) 0) 0))
+; [L5] len(x10) + 0 >= 0
 (assert (str.in_re x10 (re.* (str.to_re "a"))))
+; [L6] x10 in ["a"]*
 (assert (= (- (str.len x10) 1) 0))
+; [L7] len(x10) - 1 = 0
 (assert (str.in_re x10 (str.to_re "a")))
+; [L8] x10 in "a"
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x9 + "z" + x10 in ["a" + "z"]* + "a"
-; x10 in [a-u]*
-; x9 in [a-u]*
-; "b" + x10 in [a-u]*
-; "a" + x9 in [a-u]*
-; "a" + x9 + "z" + "b" + x10 not in re.none
-; Lemma comments
-; len(x9) - 1 = 0
-; len(x9) + 0 >= 0
-; x9 in ["a"]*
-; x9 in "a"
-; len(x10) + 0 >= 0
-; x10 in ["a"]*
-; len(x10) - 1 = 0
-; x10 in "a"

@@ -2,57 +2,53 @@
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1070.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:51
-END: 2025-11-26 20:56:55
-DURATION_SEC: 3.487
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:44:29
+END: 2025-12-03 18:45:29
+DURATION_SEC: 60.187
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1071.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:55
-END: 2025-11-26 20:56:58
-DURATION_SEC: 3.796
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:45:29
+END: 2025-12-03 18:46:29
+DURATION_SEC: 60.119
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1072.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:58
-END: 2025-11-26 20:57:02
-DURATION_SEC: 3.507
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:46:29
+END: 2025-12-03 18:47:29
+DURATION_SEC: 60.141
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1073.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:02
-END: 2025-11-26 20:57:06
-DURATION_SEC: 3.839
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:47:29
+END: 2025-12-03 18:48:30
+DURATION_SEC: 60.139
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1074.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:06
-END: 2025-11-26 20:57:08
-DURATION_SEC: 1.731
+START: 2025-12-03 18:48:30
+END: 2025-12-03 18:48:31
+DURATION_SEC: 1.448
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -62,9 +58,9 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1077.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:08
-END: 2025-11-26 20:57:09
-DURATION_SEC: 1.794
+START: 2025-12-03 18:48:31
+END: 2025-12-03 18:48:32
+DURATION_SEC: 1.332
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -74,33 +70,33 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1078.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:10
-END: 2025-11-26 20:57:13
-DURATION_SEC: 3.773
+START: 2025-12-03 18:48:32
+END: 2025-12-03 18:48:38
+DURATION_SEC: 5.711
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1079.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:13
-END: 2025-11-26 20:57:17
-DURATION_SEC: 3.812
+START: 2025-12-03 18:48:38
+END: 2025-12-03 18:48:44
+DURATION_SEC: 6.100
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-107.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:17
-END: 2025-11-26 20:57:19
-DURATION_SEC: 1.977
+START: 2025-12-03 18:48:44
+END: 2025-12-03 18:48:46
+DURATION_SEC: 1.543
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -110,11 +106,11 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1080.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:19
-END: 2025-11-26 20:57:23
-DURATION_SEC: 4.169
+START: 2025-12-03 18:48:46
+END: 2025-12-03 18:48:53
+DURATION_SEC: 7.588
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 

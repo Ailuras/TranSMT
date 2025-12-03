@@ -15,11 +15,7 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x0 () String)
 
 (assert (<= 0 (str.len x0)))
+; [C1] 0 <= len(x0)
 
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; 0 <= len(x0)
-; Lemma comments

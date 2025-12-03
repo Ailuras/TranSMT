@@ -2,105 +2,102 @@
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1010.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:48
-END: 2025-11-26 20:56:54
-DURATION_SEC: 6.029
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:44:09
+END: 2025-12-03 18:45:09
+DURATION_SEC: 60.186
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1011.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:56:54
-END: 2025-11-26 20:57:00
-DURATION_SEC: 5.745
+START: 2025-12-03 18:45:09
+END: 2025-12-03 18:45:20
+DURATION_SEC: 10.870
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1012.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:00
-END: 2025-11-26 20:57:06
-DURATION_SEC: 5.849
+START: 2025-12-03 18:45:20
+END: 2025-12-03 18:46:02
+DURATION_SEC: 42.031
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1013.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:06
-END: 2025-11-26 20:57:13
-DURATION_SEC: 6.606
+START: 2025-12-03 18:46:02
+END: 2025-12-03 18:46:46
+DURATION_SEC: 44.282
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1014.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:13
-END: 2025-11-26 20:57:18
-DURATION_SEC: 5.763
+START: 2025-12-03 18:46:46
+END: 2025-12-03 18:47:33
+DURATION_SEC: 47.146
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1015.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:18
-END: 2025-11-26 20:57:24
-DURATION_SEC: 5.776
+START: 2025-12-03 18:47:33
+END: 2025-12-03 18:47:45
+DURATION_SEC: 12.252
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1016.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:24
-END: 2025-11-26 20:57:32
-DURATION_SEC: 7.810
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:47:45
+END: 2025-12-03 18:48:46
+DURATION_SEC: 60.218
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1017.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:32
-END: 2025-11-26 20:57:37
-DURATION_SEC: 4.764
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:48:46
+END: 2025-12-03 18:49:46
+DURATION_SEC: 60.158
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1018.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:37
-END: 2025-11-26 20:57:41
-DURATION_SEC: 4.292
+START: 2025-12-03 18:49:46
+END: 2025-12-03 18:49:48
+DURATION_SEC: 2.525
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -110,9 +107,9 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1019.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:41
-END: 2025-11-26 20:57:43
-DURATION_SEC: 1.482
+START: 2025-12-03 18:49:48
+END: 2025-12-03 18:49:50
+DURATION_SEC: 1.175
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------

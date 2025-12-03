@@ -2,9 +2,9 @@
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-749.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:03
-END: 2025-11-26 21:02:05
-DURATION_SEC: 1.473
+START: 2025-12-03 18:54:49
+END: 2025-12-03 18:54:50
+DURATION_SEC: 1.284
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -14,9 +14,9 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-752.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:05
-END: 2025-11-26 21:02:12
-DURATION_SEC: 7.430
+START: 2025-12-03 18:54:50
+END: 2025-12-03 18:54:52
+DURATION_SEC: 1.969
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -26,9 +26,9 @@ sat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-753.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:12
-END: 2025-11-26 21:02:19
-DURATION_SEC: 6.687
+START: 2025-12-03 18:54:52
+END: 2025-12-03 18:54:54
+DURATION_SEC: 1.942
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -38,9 +38,9 @@ sat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-75.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:19
-END: 2025-11-26 21:02:20
-DURATION_SEC: 1.241
+START: 2025-12-03 18:54:54
+END: 2025-12-03 18:54:55
+DURATION_SEC: 1.345
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -50,9 +50,9 @@ sat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-76.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:20
-END: 2025-11-26 21:02:22
-DURATION_SEC: 1.599
+START: 2025-12-03 18:54:55
+END: 2025-12-03 18:54:56
+DURATION_SEC: 1.217
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -62,9 +62,9 @@ sat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-77.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:22
-END: 2025-11-26 21:02:23
-DURATION_SEC: 1.188
+START: 2025-12-03 18:54:57
+END: 2025-12-03 18:54:58
+DURATION_SEC: 1.285
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -74,9 +74,9 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-794.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:23
-END: 2025-11-26 21:02:24
-DURATION_SEC: 1.254
+START: 2025-12-03 18:54:58
+END: 2025-12-03 18:54:59
+DURATION_SEC: 1.289
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -86,9 +86,9 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-807.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:24
-END: 2025-11-26 21:02:28
-DURATION_SEC: 3.606
+START: 2025-12-03 18:54:59
+END: 2025-12-03 18:55:03
+DURATION_SEC: 3.008
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -98,23 +98,22 @@ sat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-811.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:28
-END: 2025-11-26 21:02:30
-DURATION_SEC: 1.981
+START: 2025-12-03 18:55:03
+END: 2025-12-03 18:55:06
+DURATION_SEC: 3.549
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-814.smt2
 TIMEOUT: 60s
-START: 2025-11-26 21:02:30
-END: 2025-11-26 21:02:33
-DURATION_SEC: 2.979
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:55:06
+END: 2025-12-03 18:56:06
+DURATION_SEC: 60.132
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 

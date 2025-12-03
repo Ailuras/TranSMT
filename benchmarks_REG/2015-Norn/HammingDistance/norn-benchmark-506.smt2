@@ -20,51 +20,47 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x9_r0 () String)
 
 (assert (str.in_re (str.++ x8 "z" x9) (re.++ (re.* (re.++ (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a"))) (str.to_re "z"))) (str.to_re "a") (re.* (re.union (str.to_re "b") (str.to_re "a"))))))
+; [C1] x8 + "z" + x9 in ["a" + ["b" | "a"]* + "z"]* + "a" + ["b" | "a"]*
 (assert (str.in_re (str.++ x8 "z" x9) (re.++ (re.* (re.union (str.to_re "z") (re.++ (str.to_re "a") (re.* (str.to_re "a")) (str.to_re "z")))) (str.to_re "a") (re.* (str.to_re "a")))))
+; [C2] x8 + "z" + x9 in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
 (assert (str.in_re x9 (re.* (re.range "a" "u"))))
+; [C3] x9 in [a-u]*
 (assert (str.in_re x8 (re.* (re.range "a" "u"))))
+; [C4] x8 in [a-u]*
 (assert (not (str.in_re (str.++ "a" x8 "z" "a" x9) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a") (re.++ (str.to_re "b") (re.* (str.to_re "b")) (str.to_re "z")) (re.++ (str.to_re "b") (re.* (str.to_re "b")) (str.to_re "a")))) (str.to_re "b") (re.* (str.to_re "b"))))))
+; [C5] "a" + x8 + "z" + "a" + x9 not in ["z" | "a" | ["b" + ["b"]* + "z"] | ["b" + ["b"]* + "a"]]* + "b" + ["b"]*
 
 (assert (or (not (str.in_re x8 (str.to_re ""))) (= (+ (str.len x8) 0) 0)))
+; [L1] x8 not in "" or len(x8) + 0 = 0
 (assert (>= (- (str.len x8) 1) 0))
+; [L2] len(x8) - 1 >= 0
+(assert (str.in_re x8_l0 (str.to_re "")))
+; [L3] x8_l0 in ""
 (assert (>= (+ (str.len x9) 0) 0))
+; [L4] len(x9) + 0 >= 0
+(assert (str.in_re x9_l0 (str.to_re "")))
+; [L5] x9_l0 in ""
 (assert (str.in_re x8 (re.* (str.to_re "a"))))
-(assert (or (not (= x8 (str.++ x8_l0 "a" x8_r0))) (str.in_re x8_r0 (re.* (str.to_re "a")))))
-(assert (or (not (= x9 (str.++ x9_l0 "a" x9_r0))) (str.in_re x9_r0 (re.* (str.to_re "a")))))
+; [L6] x8 in ["a"]*
 (assert (str.in_re x9 (re.++ (str.to_re "a") (re.* (str.to_re "a")))))
-(assert (or (not (= x8 (str.++ x8_l0 "a" x8_r0))) (not (str.in_re x8 (str.to_re ""))) (str.in_re (str.++ x8_l0 "a" x8_r0) (str.to_re ""))))
-(assert (or (not (= x9 (str.++ x9_l0 "a" x9_r0))) (str.in_re x9_l0 (str.to_re ""))))
+; [L7] x9 in "a" + ["a"]*
+(assert (= x8 (str.++ x8_l0 "a" x8_r0)))
+; [L8] x8 = x8_l0 + "a" + x8_r0
 (assert (or (not (= (+ (str.len x8) 0) 0)) (str.in_re x8 (str.to_re ""))))
+; [L9] not len(x8) + 0 = 0 or x8 in ""
 (assert (str.in_re x8 (re.++ (str.to_re "a") (re.* (str.to_re "a")))))
-(assert (or (not (= x8 (str.++ x8_l0 "a" x8_r0))) (str.in_re x8_l0 (str.to_re ""))))
+; [L10] x8 in "a" + ["a"]*
+(assert (= x9 (str.++ x9_l0 "a" x9_r0)))
+; [L11] x9 = x9_l0 + "a" + x9_r0
 (assert (str.in_re x9 (re.* (str.to_re "a"))))
-(assert (>= (- (str.len x9) 1) 0))
-(assert (or (not (str.in_re (str.++ x8_l0 "a" x8_r0) (str.to_re ""))) (not (= x8 (str.++ x8_l0 "a" x8_r0))) (str.in_re x8 (str.to_re ""))))
+; [L12] x9 in ["a"]*
 (assert (>= (+ (str.len x8) 0) 0))
+; [L13] len(x8) + 0 >= 0
+(assert (>= (- (str.len x9) 1) 0))
+; [L14] len(x9) - 1 >= 0
+(assert (str.in_re x8_r0 (re.* (str.to_re "a"))))
+; [L15] x8_r0 in ["a"]*
+(assert (str.in_re x9_r0 (re.* (str.to_re "a"))))
+; [L16] x9_r0 in ["a"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x8 + "z" + x9 in ["a" + ["b" | "a"]* + "z"]* + "a" + ["b" | "a"]*
-; x8 + "z" + x9 in ["z" | ["a" + ["a"]* + "z"]]* + "a" + ["a"]*
-; x9 in [a-u]*
-; x8 in [a-u]*
-; "a" + x8 + "z" + "a" + x9 not in ["z" | "a" | ["b" + ["b"]* + "z"] | ["b" + ["b"]* + "a"]]* + "b" + ["b"]*
-; Lemma comments
-; x8 not in "" or len(x8) + 0 = 0
-; len(x8) - 1 >= 0
-; len(x9) + 0 >= 0
-; x8 in ["a"]*
-; not x8 = x8_l0 + "a" + x8_r0 or x8_r0 in ["a"]*
-; not x9 = x9_l0 + "a" + x9_r0 or x9_r0 in ["a"]*
-; x9 in "a" + ["a"]*
-; not x8 = x8_l0 + "a" + x8_r0 or x8 not in "" or x8_l0 + "a" + x8_r0 in ""
-; not x9 = x9_l0 + "a" + x9_r0 or x9_l0 in ""
-; not len(x8) + 0 = 0 or x8 in ""
-; x8 in "a" + ["a"]*
-; not x8 = x8_l0 + "a" + x8_r0 or x8_l0 in ""
-; x9 in ["a"]*
-; len(x9) - 1 >= 0
-; x8_l0 + "a" + x8_r0 not in "" or not x8 = x8_l0 + "a" + x8_r0 or x8 in ""
-; len(x8) + 0 >= 0

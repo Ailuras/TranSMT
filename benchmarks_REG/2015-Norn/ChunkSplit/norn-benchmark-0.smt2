@@ -15,15 +15,11 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x1 () String)
 
 (assert (str.in_re x1 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+; [C1] x1 in ["a" | "b"]*
 
 (assert (str.in_re x1 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+; [L1] x1 in ["a" | "b"]*
 (assert (>= (+ (str.len x1) 0) 0))
+; [L2] len(x1) + 0 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x1 in ["a" | "b"]*
-; Lemma comments
-; x1 in ["a" | "b"]*
-; len(x1) + 0 >= 0

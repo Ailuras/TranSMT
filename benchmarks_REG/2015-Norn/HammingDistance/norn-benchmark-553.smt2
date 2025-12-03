@@ -16,31 +16,27 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x9 () String)
 
 (assert (str.in_re (str.++ x8 "z" x9) re.none))
+; [C1] x8 + "z" + x9 in re.none
 (assert (str.in_re x9 (re.* (re.range "a" "u"))))
+; [C2] x9 in [a-u]*
 (assert (str.in_re x8 (re.* (re.range "a" "u"))))
+; [C3] x8 in [a-u]*
 (assert (str.in_re (str.++ "b" x9) (re.* (re.range "a" "u"))))
+; [C4] "b" + x9 in [a-u]*
 (assert (str.in_re (str.++ "b" x8) (re.* (re.range "a" "u"))))
+; [C5] "b" + x8 in [a-u]*
 (assert (not (str.in_re (str.++ "b" x8 "z" "b" x9) re.none)))
+; [C6] "b" + x8 + "z" + "b" + x9 not in re.none
 
 (assert (= (+ (str.len x8) 0) 0))
+; [L1] len(x8) + 0 = 0
 (assert (= (+ (str.len x9) 0) 0))
+; [L2] len(x9) + 0 = 0
 (assert (str.in_re (str.++ x8 "z" x9) re.none))
+; [L3] x8 + "z" + x9 in re.none
 (assert (str.in_re x8 (str.to_re "")))
+; [L4] x8 in ""
 (assert (str.in_re x9 (str.to_re "")))
+; [L5] x9 in ""
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x8 + "z" + x9 in re.none
-; x9 in [a-u]*
-; x8 in [a-u]*
-; "b" + x9 in [a-u]*
-; "b" + x8 in [a-u]*
-; "b" + x8 + "z" + "b" + x9 not in re.none
-; Lemma comments
-; len(x8) + 0 = 0
-; len(x9) + 0 = 0
-; x8 + "z" + x9 in re.none
-; x8 in ""
-; x9 in ""

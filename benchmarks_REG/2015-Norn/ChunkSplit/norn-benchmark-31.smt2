@@ -17,25 +17,21 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x5 () String)
 
 (assert (str.in_re (str.++ x4 x5 "z" x4) (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [C1] x4 + x5 + "z" + x4 in ["z" | "a" | "b" | "c"]*
 (assert (str.in_re x4 (re.* (re.range "a" "u"))))
+; [C2] x4 in [a-u]*
 (assert (str.in_re (str.++ x4 x5) (re.* (re.range "a" "u"))))
+; [C3] x4 + x5 in [a-u]*
 (assert (and (and (and (and (<= (+ (+ (str.len x5) (str.len x4)) (* (- 1) (str.len x2))) 0) (<= 0 (+ (+ (str.len x5) (str.len x4)) (* (- 1) (str.len x2))))) (<= 0 (+ (* (- 1) (str.len x4)) (str.len x2)))) (<= 0 (+ (+ (str.len x4) (* (- 1) (str.len x2))) 7))) (<= 0 (str.len x4))))
+; [C4] len(x5) + len(x4) + 1 * len(x2) <= 0 and 0 <= len(x5) + len(x4) + 1 * len(x2) and 0 <= 1 * len(x4) + len(x2) and 0 <= len(x4) + 1 * len(x2) + 7 and 0 <= len(x4)
 
 (assert (str.in_re x4 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L1] x4 in ["a" | "b" | "c"]*
 (assert (>= (+ (+ (str.len x4) (str.len x5)) 0) 0))
+; [L2] len(x4) + len(x5) + 0 >= 0
 (assert (>= (+ (str.len x4) 0) 0))
+; [L3] len(x4) + 0 >= 0
 (assert (str.in_re (str.++ x4 x5) (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L4] x4 + x5 in ["a" | "b" | "c"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x4 + x5 + "z" + x4 in ["z" | "a" | "b" | "c"]*
-; x4 in [a-u]*
-; x4 + x5 in [a-u]*
-; len(x5) + len(x4) + 1 * len(x2) <= 0 and 0 <= len(x5) + len(x4) + 1 * len(x2) and 0 <= 1 * len(x4) + len(x2) and 0 <= len(x4) + 1 * len(x2) + 7 and 0 <= len(x4)
-; Lemma comments
-; x4 in ["a" | "b" | "c"]*
-; len(x4) + len(x5) + 0 >= 0
-; len(x4) + 0 >= 0
-; x4 + x5 in ["a" | "b" | "c"]*

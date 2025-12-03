@@ -18,11 +18,7 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x3 () String)
 
 (assert (and (and (and (and (<= (+ (str.len x1) (- 1)) 0) (<= 0 (+ (str.len x1) (- 1)))) (and (<= (+ (+ (str.len x2) (* (- 1) (str.len x0))) 1) 0) (<= 0 (+ (+ (str.len x2) (* (- 1) (str.len x0))) 1)))) (<= 0 (+ (str.len x3) (- 1)))) (<= 0 (+ (str.len x0) (- 1)))))
+; [C1] len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x2) + 1 * len(x0) + 1 <= 0 and 0 <= len(x2) + 1 * len(x0) + 1 and 0 <= len(x3) + 1 and 0 <= len(x0) + 1
 
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; len(x1) + 1 <= 0 and 0 <= len(x1) + 1 and len(x2) + 1 * len(x0) + 1 <= 0 and 0 <= len(x2) + 1 * len(x0) + 1 and 0 <= len(x3) + 1 and 0 <= len(x0) + 1
-; Lemma comments

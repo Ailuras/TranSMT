@@ -16,25 +16,21 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x6 () String)
 
 (assert (str.in_re (str.++ x5 "z" "b" x6) (re.union (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "c"))) (re.++ (re.* (re.union (str.to_re "z") (str.to_re "a") (str.to_re "c"))) (str.to_re "b") (re.* (re.union (str.to_re "b") (str.to_re "a") (str.to_re "c")))))))
+; [C1] x5 + "z" + "b" + x6 in [["z" | "a" | "c"]* | [["z" | "a" | "c"]* + "b" + ["b" | "a" | "c"]*]]
 (assert (str.in_re (str.++ "b" x6) (re.* (re.range "a" "u"))))
+; [C2] "b" + x6 in [a-u]*
 (assert (str.in_re x5 (re.* (re.range "a" "u"))))
+; [C3] x5 in [a-u]*
 
 (assert (str.in_re x6 (re.* (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+; [L1] x6 in ["a" | "b" | "c"]*
 (assert (str.in_re x5 (re.* (re.union (str.to_re "a") (str.to_re "c")))))
+; [L2] x5 in ["a" | "c"]*
 (assert (>= (+ (str.len x5) 0) 0))
+; [L3] len(x5) + 0 >= 0
 (assert (str.in_re x5 (re.* (re.union (str.to_re "a") (str.to_re "c")))))
+; [L4] x5 in ["a" | "c"]*
 (assert (>= (+ (str.len x6) 0) 0))
+; [L5] len(x6) + 0 >= 0
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x5 + "z" + "b" + x6 in [["z" | "a" | "c"]* | [["z" | "a" | "c"]* + "b" + ["b" | "a" | "c"]*]]
-; "b" + x6 in [a-u]*
-; x5 in [a-u]*
-; Lemma comments
-; x6 in ["a" | "b" | "c"]*
-; x5 in ["a" | "c"]*
-; len(x5) + 0 >= 0
-; x5 in ["a" | "c"]*
-; len(x6) + 0 >= 0

@@ -2,21 +2,21 @@
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1155.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:43
-END: 2025-11-26 20:57:46
-DURATION_SEC: 3.067
+START: 2025-12-03 18:47:53
+END: 2025-12-03 18:48:00
+DURATION_SEC: 6.658
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1156.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:46
-END: 2025-11-26 20:57:47
-DURATION_SEC: 1.483
+START: 2025-12-03 18:48:00
+END: 2025-12-03 18:48:01
+DURATION_SEC: 1.394
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -26,21 +26,21 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1159.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:47
-END: 2025-11-26 20:57:51
-DURATION_SEC: 4.034
+START: 2025-12-03 18:48:01
+END: 2025-12-03 18:48:07
+DURATION_SEC: 5.618
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-115.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:51
-END: 2025-11-26 20:57:53
-DURATION_SEC: 1.580
+START: 2025-12-03 18:48:07
+END: 2025-12-03 18:48:08
+DURATION_SEC: 1.568
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
@@ -50,71 +50,70 @@ unsat
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1160.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:53
-END: 2025-11-26 20:57:56
-DURATION_SEC: 3.399
+START: 2025-12-03 18:48:08
+END: 2025-12-03 18:48:21
+DURATION_SEC: 12.364
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1161.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:57:56
-END: 2025-11-26 20:58:00
-DURATION_SEC: 3.388
+START: 2025-12-03 18:48:21
+END: 2025-12-03 18:48:45
+DURATION_SEC: 23.977
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1162.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:58:00
-END: 2025-11-26 20:58:03
-DURATION_SEC: 2.979
+START: 2025-12-03 18:48:45
+END: 2025-12-03 18:48:53
+DURATION_SEC: 7.946
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1163.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:58:03
-END: 2025-11-26 20:58:06
-DURATION_SEC: 2.739
-STATUS: SUCCESS
-EXIT_CODE: 0
+START: 2025-12-03 18:48:53
+END: 2025-12-03 18:49:53
+DURATION_SEC: 60.114
+STATUS: TIMEOUT
+EXIT_CODE: 1
 -----------------------------------------------------------
-unsat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1164.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:58:06
-END: 2025-11-26 20:58:08
-DURATION_SEC: 2.523
+START: 2025-12-03 18:49:53
+END: 2025-12-03 18:49:58
+DURATION_SEC: 5.571
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 
 ===========================================================
 Solver: ostrich
 FILE: benchmarks_REG/2015-Norn/HammingDistance/norn-benchmark-1165.smt2
 TIMEOUT: 60s
-START: 2025-11-26 20:58:08
-END: 2025-11-26 20:58:11
-DURATION_SEC: 3.101
+START: 2025-12-03 18:49:58
+END: 2025-12-03 18:50:20
+DURATION_SEC: 22.131
 STATUS: SUCCESS
 EXIT_CODE: 0
 -----------------------------------------------------------
-unsat
+sat
 

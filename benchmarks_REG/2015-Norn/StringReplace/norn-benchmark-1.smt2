@@ -15,13 +15,9 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (declare-fun x0 () String)
 
 (assert (not (str.in_re x0 (re.* (re.union (str.to_re "a") (str.to_re "c"))))))
+; [C1] x0 not in ["a" | "c"]*
 
-(assert false)
+(assert (not (str.in_re x0 (re.* (re.union (str.to_re "a") (str.to_re "c"))))))
+; [L1] x0 not in ["a" | "c"]*
 (check-sat)
 (exit)
-
-; ========================== [comments] ==========================
-; Clause comments
-; x0 not in ["a" | "c"]*
-; Lemma comments
-; false
