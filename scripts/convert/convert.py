@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Iterable, List, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PREPROCESS_PATH = REPO_ROOT / "src" / "REG-Split.py"
+PREPROCESS_PATH = REPO_ROOT / "build" / "bin" / "regsplit"
 
 
 @dataclass
@@ -30,7 +30,7 @@ class ProcessResult:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run src/REG-Split.py on a file or directory of files."
+        description="Run C++ regsplit on a file or directory of files."
     )
     parser.add_argument("input_path", type=Path, help="待转换的文件或文件夹。")
     parser.add_argument(
@@ -47,13 +47,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--tree",
         action="store_true",
-        help="传递 --tree 给 REG-Split.py，生成树状格式的 SMT2。",
+        help="传递 --tree 给 regsplit，生成树状格式的 SMT2。",
     )
     parser.add_argument(
         "--log-level",
         type=int,
         default=None,
-        help="传递 -l/--level 给 REG-Split.py，用于调节日志级别。",
+        help="传递 -l/--level 给 regsplit，用于调节日志级别。",
     )
     parser.add_argument(
         "--verbose",
@@ -100,7 +100,11 @@ def run_preprocess(
     start = time.time()
     try:
         output_file.parent.mkdir(parents=True, exist_ok=True)
-        cmd: list[str] = [sys.executable, str(PREPROCESS_PATH), str(input_file), str(output_file)]
+        # C++ binary usage: regsplit <input> [output] [options]
+        # REPO_ROOT is usually correct CWD if invoking binary with relative or absolute paths.
+        
+        # Ensure binary is executable (chmod +x) logic is assumed done by build.
+        cmd: list[str] = [str(PREPROCESS_PATH), str(input_file), str(output_file)]
         if log_level is not None:
             cmd.extend(["-l", str(log_level)])
         if tree:
@@ -108,7 +112,7 @@ def run_preprocess(
 
         completed = subprocess.run(
             cmd,
-            cwd=REPO_ROOT,
+            # cwd=REPO_ROOT, # Optional if paths are absolute or relative to cur dir
             capture_output=True,
             text=True,
             timeout=timeout,

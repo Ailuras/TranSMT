@@ -31,6 +31,7 @@ lib/
 *.so
 *.dylib
 compile_commands.json
+.cache/
 
 # Solver runs and logs
 *.out

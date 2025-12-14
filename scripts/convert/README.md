@@ -1,8 +1,9 @@
 # convert.py（批量预处理）
 
-包装 `src/REG-Split.py`，支持单个文件或目录批量转换，目录会保持原有相对路径结构，并在每个文件后给出成功/失败样例。
+支持单个文件或目录批量转换，目录会保持原有相对路径结构，并在每个文件后给出成功/失败样例。
 
 ## 用法示例
+
 ```bash
 # 转换单个文件（输出路径是文件名或已存在的目录）
 python3 scripts/convert/convert.py input.smt2 output.smt2
@@ -18,6 +19,7 @@ python3 scripts/convert/convert.py cases/ converted/ --timeout 120 --tree --log-
 ```
 
 ## 参数
+
 - `input_path`：待转换的文件或文件夹。
 - `output_path`：输出文件或文件夹。目录输入时会镜像相对路径；文件输入时可给文件路径或目录路径。不存在会自动创建。
 - `--timeout`：单个文件的超时时间（秒），默认 60。超时会视为失败但继续处理后续文件。

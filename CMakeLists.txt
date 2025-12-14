@@ -3,28 +3,104 @@ project(REG-Split-CPP VERSION 1.0)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Set common binary output directory
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 
-# Include directories
-include_directories(src)
+# Check homebrew paths on macOS
+if(APPLE)
+    set(EXTRA_SEARCH_PATHS
+        /opt/homebrew/opt/gmp
+        /opt/homebrew/opt/mpfr
+        /usr/local/opt/gmp
+        /usr/local/opt/mpfr
+        /opt/local
+        /usr/local
+    )
+else()
+    set(EXTRA_SEARCH_PATHS /usr/local /usr)
+endif()
 
-# Find sources
-file(GLOB_RECURSE SOURCES 
-    "src/*.cpp"
-    "src/*.h"
+# Find GMP library
+find_path(GMP_INCLUDE_DIRS gmp.h
+    PATHS ${EXTRA_SEARCH_PATHS}
+    PATH_SUFFIXES include
+)
+find_library(GMP_LIBRARIES gmp
+    PATHS ${EXTRA_SEARCH_PATHS}
+    PATH_SUFFIXES lib
 )
 
-# For now we might not have .cpp files yet, so main.cpp will be created soon.
-# We will explicitly list subdirectories once populated, or use glob for simplicity in this phase.
-# NOTE: GLOB is generally discouraged for complex projects but fine for initial migration setup.
+if(NOT GMP_INCLUDE_DIRS OR NOT GMP_LIBRARIES)
+    message(FATAL_ERROR "GMP library not found. Please install GMP (brew install gmp on macOS)")
+endif()
+message(STATUS "Found GMP: ${GMP_LIBRARIES}")
+message(STATUS "GMP include: ${GMP_INCLUDE_DIRS}")
 
-add_executable(regsplit ${SOURCES})
+# Find MPFR library
+find_path(MPFR_INCLUDE_DIRS mpfr.h
+    PATHS ${EXTRA_SEARCH_PATHS}
+    PATH_SUFFIXES include
+)
+find_library(MPFR_LIBRARIES mpfr
+    PATHS ${EXTRA_SEARCH_PATHS}
+    PATH_SUFFIXES lib
+)
 
-# Logging options (Future proofing for spdlog)
-# find_package(spdlog QUIET)
-# if(spdlog_FOUND)
-#     target_link_libraries(regsplit PRIVATE spdlog::spdlog)
-#     add_compile_definitions(USE_SPDLOG)
-# endif()
+if(NOT MPFR_INCLUDE_DIRS OR NOT MPFR_LIBRARIES)
+    message(FATAL_ERROR "MPFR library not found. Please install MPFR (brew install mpfr on macOS)")
+endif()
+message(STATUS "Found MPFR: ${MPFR_LIBRARIES}")
+message(STATUS "MPFR include: ${MPFR_INCLUDE_DIRS}")
+
+# Include directories
+include_directories(
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/external/SMTParser/include
+    ${GMP_INCLUDE_DIRS}
+    ${MPFR_INCLUDE_DIRS}
+)
+
+# SMTParser library sources
+file(GLOB_RECURSE SMTPARSER_SOURCES
+    "${CMAKE_SOURCE_DIR}/external/SMTParser/src/*.cpp"
+)
+
+# Find all header files
+file(GLOB_RECURSE REGSPLIT_HEADERS
+    "${CMAKE_SOURCE_DIR}/src/*.h"
+)
+
+# REG-Split sources
+set(REGSPLIT_SOURCES
+    src/main.cpp
+    src/Processor.cpp
+    src/InfoManager.cpp
+    src/bool/BoolProcessor.cpp
+    ${REGSPLIT_HEADERS}
+)
+
+# Create SMTParser static library
+add_library(smtparser STATIC ${SMTPARSER_SOURCES})
+target_include_directories(smtparser PUBLIC 
+    ${CMAKE_SOURCE_DIR}/external/SMTParser/include
+    ${GMP_INCLUDE_DIRS}
+    ${MPFR_INCLUDE_DIRS}
+)
+target_link_libraries(smtparser PUBLIC ${GMP_LIBRARIES} ${MPFR_LIBRARIES})
+
+# Create REG-Split executable
+add_executable(REG-Split ${REGSPLIT_SOURCES})
+target_link_libraries(REG-Split PRIVATE smtparser)
+target_include_directories(REG-Split PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/external/SMTParser/include
+    ${GMP_INCLUDE_DIRS}
+    ${MPFR_INCLUDE_DIRS}
+)
+
+# Compiler warnings
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(REG-Split PRIVATE -Wall -Wextra)
+endif()

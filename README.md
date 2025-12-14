@@ -105,7 +105,7 @@ graph TD
     Arith -.-> Expr
     
     %% Note
-    note[(*) Pending Implementation]:::util
+    legend["(*) Pending Implementation"]:::util
 ```
 
 ## Directory Structure
