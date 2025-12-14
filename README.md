@@ -1,15 +1,115 @@
-# norn-preprocess
+# REG-Split (C++ Version)
 
-## Bug 2：拆分引理交叉施用导致矛盾
-- **现象**：诸如 `2015-Norn+ab+norn-benchmark-98.smt2` 这类用例被转化后直接 `unsat`。
-- **原因**：`get_lemmas_var` 为某个正文字面生成的拆分 `var_tree` 会被拿去和同变量的所有字面组合，导致不同模式的拆分约束交叉叠加到同一组临时变量上，互相矛盾；同时包含显式 `false` 的拆分也被加入，引入硬约束。
-- **修复**：
-  - 记录拆分的来源字面 `(lit_index, var_tree)`，仅在重新处理该字面时生成等价引理，避免交叉施用。
-  - 对包含 literal `0` (`false`) 的拆分引理直接跳过，防止不可拆分分支生成硬矛盾。
+High-performance SMT preprocessor for string constraints, migrated from Python to C++.
 
-## Bug 3：拆分极性错误
-- **现象**：生成的引理类似  
-  `(or (not Leaf(6: x0 in ["a"]* + "b")) Leaf(13: x0 = x0_l1 + "a" + x0_r1))`  
-  实际效果是强行断言文字为真，导致与其他引理冲突。
-- **原因**：`get_exptree_var` 中使用了 `lit ∨ var_tree`，把纯正文字当作已知真值，而设计意图是“若该文字为真，则满足拆分”。
-- **修复**：改为蕴含形式 `(¬lit ∨ var_tree)`，仅在文字成立时要求拆分成立。
+## Overview
+
+REG-Split parses SMT2 files with string regex constraints and generates "splitting lemmas" to assist SMT solvers. The C++ implementation aims for high performance, strict type safety, and better memory management suitable for large-scale benchmarks.
+
+## Build & Run
+
+### Prerequisites
+
+* C++17 compliant compiler (GCC 7+, Clang 6+, MSVC 2017+)
+* CMake 3.10+
+* Make (optional, or use CMake directly)
+
+### Building
+
+The project includes a `Makefile` wrapper for convenience:
+
+```bash
+# Build the project (creates ./build directory)
+make
+
+# Run verification test (parses a sample benchmark)
+make test
+
+# Clean build artifacts
+make clean
+```
+
+Alternatively, standard CMake workflow:
+
+```bash
+mkdir build && cd build
+cmake ..
+make
+```
+
+### Usage
+
+```bash
+./build/bin/regsplit <input.smt2> [output.smt2] [options]
+```
+
+**Options:**
+
+* `-l, --level <0-5>`: Set logging verbosity (0=Noisy, 5=Silent). Default 3.
+* `--stats`: Print formula statistics.
+* `-t, --tree`: Enable tree-style output format.
+
+## Architecture
+
+The project is organized into three main layers: **Utils**, **Core**, and **Lemma Generation**.
+
+```mermaid
+graph TD
+    classDef core fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef lemma fill:#fff3e0,stroke:#ff6f00,stroke-width:2px;
+    classDef util fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+    %% Entry Point
+    Main(main.cpp)
+
+    %% Utils Layer
+    subgraph Utils [Utils Layer]
+        Config[Config.h]:::util
+        Logger[Logger.h]:::util
+        Parser[Parser.h]:::util
+    end
+
+    %% Core Layer
+    subgraph Core [Core Layer]
+        Expr[Expression.h - AST]:::core
+        Types[Types.h]:::core
+        subgraph Info [State Management]
+            InfoMgr[InfoManager]:::core
+            Data[SMTVar / SMTClause / SMTLit]:::core
+        end
+    end
+
+    %% Lemma Layer
+    subgraph Lemma [Lemma Generation Layer]
+        LemmaGen[LemmaGenerator]:::lemma
+        Arith[ArithmeticLemma]:::lemma
+        String[StringLemma*]:::lemma
+        Regex[RegexLogic*]:::lemma
+    end
+
+    %% Dependencies
+    Main --> Config
+    Main --> Logger
+    Main --> Parser
+    Main --> InfoMgr
+
+    Parser --> Expr
+    InfoMgr --> Expr
+    InfoMgr --> Data
+    
+    LemmaGen --> InfoMgr
+    Arith --> LemmaGen
+    String --> LemmaGen
+    Regex --> String
+    
+    Arith -.-> Expr
+    
+    %% Note
+    note[(*) Pending Implementation]:::util
+```
+
+## Directory Structure
+
+* `src/core/`: Core data structures (AST, Symbol Table).
+* `src/lemma/`: Business logic for lemma generation (Arithmetic, String splits).
+* `src/utils/`: Infrastructure (Parser, Logging, CLI).

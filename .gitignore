@@ -5,8 +5,9 @@ Thumbs.db
 # Editor/IDE
 .vscode/
 .idea/
+.clangd/
 
-# Python cache/virtualenv
+# Python cache/virtualenv (Legacy)
 __pycache__/
 *.py[cod]
 *.pyo
@@ -21,12 +22,26 @@ __pycache__/
 venv/
 env/
 
+# C++ Build Artifacts
+build/
+bin/
+lib/
+*.o
+*.a
+*.so
+*.dylib
+compile_commands.json
+
 # Solver runs and logs
 *.out
+*.log
 *.tmp
 *.bak
 .z3-trace/
+results/
+nohup.out
 
 # Generated reports
 charts/result*.xlsx
 charts/result*.csv
+charts/*.png

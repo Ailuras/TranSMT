@@ -57,6 +57,7 @@ nohup ./scripts/batch/batch.sh -s z3-noodler-mocha -i benchmarks/2015-Norn -o re
 python3 scripts/report/aggregate.py results/Norn --output charts/Norn.xlsx
 python3 scripts/collect/collect.py charts/result.xlsx --result TIMEOUT --solvers z3+cvc5
 python3 scripts/convert/convert.py test/2015-Norn test/2015-Norn-Converted
+python3 scripts/convert/convert.py analysis/descent_cases/benchmarks/2015-Norn/ChunkSplit analysis/descent_cases/benchmarks/2015-Norn/ChunkSplit-Converted
 
 python3 scripts/convert/convert.py benchmarks/2015-Norn benchmarks_REG/2015-Norn
 nohup ./scripts/batch/batch.sh -s z3 -i benchmarks_REG/2015-Norn -o results/Norn-REG/z3 -g 10 -j 10 &
