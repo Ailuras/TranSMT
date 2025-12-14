@@ -11,21 +11,22 @@ Publication: "String constraints for verification" by P.A. Abdulla, M.F. Atig, Y
 (set-info :license "https://creativecommons.org/licenses/by/4.0/")
 (set-info :category "industrial")
 (set-info :status unknown)
+; [C1] x1 in ["a" | "b"]*
+; [L1] x1 in ["a" | "b"]*
+; [L2] len(x1) + 0 >= 0
 
-(declare-fun var_0 () String)
-(declare-fun var_1 () String)
-(declare-fun var_2 () String)
-(declare-fun var_3 () String)
-(declare-fun var_4 () String)
-(declare-fun var_5 () String)
-(declare-fun var_6 () String)
-(declare-fun var_7 () String)
-(declare-fun var_8 () String)
-(declare-fun var_9 () String)
-(declare-fun var_10 () String)
-(declare-fun var_11 () String)
-(declare-fun var_12 () String)
+(declare-fun x0 () String)
 
-(assert (str.in_re var_1 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+(assert (str.in_re x0 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+; [C1] x0 in ["a" | "b"]*
+(assert (str.in_re x0 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+; [C2] x0 in ["a" | "b"]*
+(assert (>= (+ (str.len x0) 0) 0))
+; [C3] len(x0) + 0 >= 0
+
+(assert (str.in_re x0 (re.* (re.union (str.to_re "a") (str.to_re "b")))))
+; [L1] x0 in ["a" | "b"]*
+(assert (>= (+ (str.len x0) 0) 0))
+; [L2] len(x0) + 0 >= 0
 (check-sat)
 (exit)

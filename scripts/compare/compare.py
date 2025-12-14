@@ -1,66 +1,68 @@
 #!/usr/bin/env python3
 """Compare two aggregate Excel reports and highlight per-example differences.
 
-默认匹配键：filename + suite + category（要求三者都相同）。
---soft 时仅按 filename 匹配，suite/category 仅作为附带信息，可缺省；若某份报表中同一
-filename 出现多次，则跳过该 filename（避免 suite/category 不一致时误匹配）。
-
-只处理两个报表中 consistency 属于 Consistent 或 Other，且能得出唯一 SAT/UNSAT 的例子，
-计算每个报表的结果并对比是否一致。
-
-输出一个新的 Excel，总表包含：
-- filename | suite | category | consistency(对比结果) | path_<A> | result_<A> | path_<B> | result_<B>
-  - <A>/<B> 取自输入文件名（stem），如 charts/Norn.xlsx → result_Norn/path_Norn。
-  - consistency：两个报表结果相同为 Consistent，不同为 Conflict。仅收集双方都有的用例（不会输出 Missing）。
+Features:
+1. Compares ALL examples (SAT, UNSAT, UNKNOWN, TIMEOUT, ERROR).
+2. Missing examples are marked as 'Miss'.
+3. Comparison Labels:
+   - Conflict: Result differs (e.g., SAT vs UNSAT).
+   - Improvement: Time reduced or Status improved (Timeout -> Solved).
+   - Descent: Time increased or Status degraded (Solved -> Timeout).
+   - Others: Mixed results or insignificant changes.
+4. Per-solver columns showing status change and time difference.
+5. Statistics sheet summarizing overall and per-solver changes (Rich Format).
 """
 
 from __future__ import annotations
 
 import argparse
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Set, Tuple, Optional, Any
 
 from openpyxl import Workbook, load_workbook
-from openpyxl.styles import PatternFill, Font
+from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
+from openpyxl.utils import get_column_letter
 
+# Types
+ExampleKey = Tuple[str, str, str]  # filename, suite, category
 
-ALLOWED_CONSISTENCY = {"CONSISTENT", "OTHER"}
-ExampleKey = Tuple[str, str, str] | str
-
+@dataclass
+class SolverResult:
+    result: str
+    time: float
+    output: str = ""
 
 @dataclass
 class ExampleResult:
-    result: str  # "SAT" or "UNSAT"
-    source_consistency: str
+    filename: str
     suite: str
-    path: str
     category: str
-
+    path: str
+    solvers: Dict[str, SolverResult] = field(default_factory=dict)
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Compare two aggregate.xlsx files (Results sheet) and summarize per-example differences."
+        description="Compare two aggregate.xlsx files and summarize per-example differences."
     )
-    parser.add_argument("xlsx_a", type=Path, help="第一个 Excel（aggregate.py 生成）")
-    parser.add_argument("xlsx_b", type=Path, help="第二个 Excel（aggregate.py 生成）")
+    parser.add_argument("xlsx_a", type=Path, help="First Excel report (Base)")
+    parser.add_argument("xlsx_b", type=Path, help="Second Excel report (Comparison)")
     parser.add_argument(
         "--output",
         type=Path,
         default=Path("charts/compare.xlsx"),
-        help="输出对比结果的 Excel（默认 charts/compare.xlsx）",
+        help="Output Excel path (default: charts/compare.xlsx)",
     )
     parser.add_argument(
         "--soft",
         action="store_true",
-        help="仅按 filename 匹配，suite/category 可缺省；若某份报表中存在重复 filename，则跳过该用例。",
+        help="Match only by filename (ignores suite/category mismatches).",
     )
     return parser.parse_args()
 
-
-def load_results(xlsx_path: Path, soft: bool) -> Tuple[Dict[ExampleKey, ExampleResult], Set[ExampleKey]]:
-    """Load usable rows from a report."""
+def load_results(xlsx_path: Path, soft: bool) -> Tuple[Dict[ExampleKey, ExampleResult], List[str]]:
+    """Load all examples from the report."""
     if not xlsx_path.exists():
         print(f"error: Excel file not found: {xlsx_path}", file=sys.stderr)
         sys.exit(1)
@@ -78,241 +80,462 @@ def load_results(xlsx_path: Path, soft: bool) -> Tuple[Dict[ExampleKey, ExampleR
             if cell.value
         }
 
-        filename_col = headers.get("filename")
-        file_col = headers.get("file")
-        if filename_col is None and file_col is not None:
-            filename_col = file_col
+        filename_col = headers.get("filename") or headers.get("file")
         suite_col = headers.get("suite")
         category_col = headers.get("category")
-        consistency_col = headers.get("consistency")
         path_col = headers.get("path")
+        file_col = headers.get("file") 
 
-        if filename_col is None or consistency_col is None or (not soft and (suite_col is None or category_col is None)):
-            print(
-                f"error: required columns missing in {xlsx_path} "
-                f"(need filename/file and consistency; suite/category required unless --soft)",
-                file=sys.stderr,
-            )
-            sys.exit(1)
+        if not filename_col:
+             print(f"error: 'filename' or 'file' column missing in {xlsx_path}", file=sys.stderr)
+             sys.exit(1)
 
-        solver_result_cols = {
-            header[:-7]: idx
-            for header, idx in headers.items()
-            if header.endswith("_result")
-        }
-        if not solver_result_cols:
-            print(f"error: no <solver>_result columns found in {xlsx_path}", file=sys.stderr)
-            sys.exit(1)
-
-        results: Dict[ExampleKey, ExampleResult] = {}
+        solver_names = set()
+        for h in headers:
+            if h.endswith("_result"):
+                solver_names.add(h[:-7])
+        
+        sorted_solvers = sorted(list(solver_names))
+        
+        data: Dict[ExampleKey, ExampleResult] = {}
         duplicates: Set[ExampleKey] = set()
 
         for row in ws.iter_rows(min_row=2):
-            filename_raw = row[filename_col - 1].value if filename_col else None
-            suite_raw = row[suite_col - 1].value if suite_col else None
-            category_raw = row[category_col - 1].value if category_col else None
-            consistency_raw = row[consistency_col - 1].value
-            path_raw = row[path_col - 1].value if path_col else None
-
-            filename = str(filename_raw).strip() if filename_raw else ""
+            fname_val = row[filename_col - 1].value if filename_col else None
+            filename = str(fname_val).strip() if fname_val else ""
+            
             if filename:
-                filename_only = Path(filename).name  # 兼容老版“file”列含路径的情况
+                 filename_only = Path(filename).name
             else:
-                filename_only = ""
-            suite = str(suite_raw).strip() if suite_raw else ""
-            category = str(category_raw).strip() if category_raw else ""
-            consistency = str(consistency_raw).strip().upper() if consistency_raw else ""
-            path_str = str(path_raw).strip() if path_raw else ""
-
-            # 若没有独立 path 列，则尝试从 file/filename 列提取完整路径
-            file_col_value = str(row[file_col - 1].value).strip() if file_col and row[file_col - 1].value else ""
-            if not path_str and file_col_value:
-                extracted_parent = Path(file_col_value).parent
-                path_str = "" if str(extracted_parent) == "." else str(extracted_parent)
-            if not filename_only and file_col_value:
-                filename_only = Path(file_col_value).name
-
-            if path_str and filename_only:
-                file_path = str(Path(path_str) / filename_only)
+                 filename_only = ""
+            
+            suite = str(row[suite_col-1].value).strip() if suite_col and row[suite_col-1].value else ""
+            category = str(row[category_col-1].value).strip() if category_col and row[category_col-1].value else ""
+            
+            path_val = row[path_col-1].value if path_col and row[path_col-1].value else ""
+            file_val = row[file_col-1].value if file_col and row[file_col-1].value else ""
+            
+            if path_val:
+                path_str = path_val
+            elif file_val:
+                path_str = str(Path(file_val).parent)
+                if path_str == ".": path_str = ""
             else:
-                file_path = file_col_value or filename_only or path_str
-
+                path_str = ""
+            
             if not filename_only:
                 continue
-            if (not suite or not category) and not soft:
-                continue
-            suite = suite or ""
-            category = category or ""
-            if consistency not in ALLOWED_CONSISTENCY:
-                continue
 
-            sat_count = 0
-            unsat_count = 0
-            for idx in solver_result_cols.values():
-                value = row[idx - 1].value
-                if not value:
-                    continue
-                val = str(value).strip().upper()
-                if val == "SAT":
-                    sat_count += 1
-                elif val == "UNSAT":
-                    unsat_count += 1
-
-            # 仅接受唯一 SAT 或唯一 UNSAT，可消除混合/缺失的干扰
-            if sat_count > 0 and unsat_count == 0:
-                derived = "SAT"
-            elif unsat_count > 0 and sat_count == 0:
-                derived = "UNSAT"
+            if soft:
+                key = (filename_only, "", "") 
             else:
-                continue
+                key = (filename_only, suite, category)
 
-            key: ExampleKey = filename_only if soft else (filename_only, suite, category)
-            if key in duplicates:
+            if key in data:
+                duplicates.add(key)
                 continue
-            if key in results:
-                # soft 模式下重复 filename：标记并跳过该 filename
-                if soft:
-                    duplicates.add(key)
-                    results.pop(key, None)
-                continue
-            results[key] = ExampleResult(
-                result=derived,
-                source_consistency=consistency,
+            
+            solvers_res = {}
+            for s in sorted_solvers:
+                res_idx = headers.get(f"{s}_result")
+                time_idx = headers.get(f"{s}_time")
+                
+                r_val = row[res_idx-1].value if res_idx else ""
+                t_val = row[time_idx-1].value if time_idx else 0
+                
+                res_str = str(r_val).strip().upper() if r_val else "MISSING"
+                
+                try:
+                    time_float = float(t_val) if t_val is not None else 0.0
+                except (ValueError, TypeError):
+                    time_float = 0.0
+                
+                solvers_res[s] = SolverResult(result=res_str, time=time_float)
+
+            data[key] = ExampleResult(
+                filename=filename_only,
                 suite=suite,
-                path=file_path,
                 category=category,
+                path=path_str,
+                solvers=solvers_res
             )
-
-        return results, duplicates
+        
+        for d in duplicates:
+            if d in data:
+                del data[d]
+                
+        return data, sorted_solvers
     finally:
         wb.close()
 
+def compare_single_solver(res_a: SolverResult, res_b: SolverResult) -> Tuple[str, float]:
+    r_a = res_a.result
+    r_b = res_b.result
+    t_a = res_a.time
+    t_b = res_b.time
+    
+    if r_a == "MISSING" or r_b == "MISSING":
+        return "Missing", 0.0
+        
+    if r_a in ("SAT", "UNSAT") and r_b in ("SAT", "UNSAT") and r_a != r_b:
+        return "Conflict", t_b - t_a
 
-def normalize_label(xlsx_path: Path) -> str:
-    label = xlsx_path.stem.strip()
-    if not label:
-        return "report"
-    return label.replace(" ", "_")
-
-
-def compare_results(
-    a: Dict[ExampleKey, ExampleResult],
-    b: Dict[ExampleKey, ExampleResult],
-    skip_keys: Set[ExampleKey],
-    soft: bool,
-) -> List[Tuple[str, str, str, str, str, str, str, str]]:
-    rows: List[Tuple[str, str, str, str, str, str, str, str]] = []
-    keys = sorted((set(a.keys()) & set(b.keys())) - skip_keys)
-
-    for key in keys:
-        res_a = a.get(key)
-        res_b = b.get(key)
-
-        if soft:
-            filename = str(key)
-            suite_val = res_a.suite if res_a else (res_b.suite if res_b else "")
-            category_val = res_a.category if res_a else (res_b.category if res_b else "")
+    is_solved_a = r_a in ("SAT", "UNSAT")
+    is_solved_b = r_b in ("SAT", "UNSAT")
+    
+    epsilon = 0.01
+    
+    if is_solved_b and not is_solved_a:
+        return "Improvement", t_b - t_a
+    
+    if is_solved_a and not is_solved_b:
+        return "Descent", t_b - t_a
+        
+    if is_solved_a and is_solved_b:
+        diff = t_b - t_a
+        if diff < -epsilon:
+            return "Improvement", diff
+        elif diff > epsilon:
+            return "Descent", diff
         else:
-            filename, suite_val, category_val = key  # type: ignore[misc]
+            return "Unchanged", diff
+            
+    return "Unchanged", t_b - t_a
 
-        if not res_a or not res_b:
-            # should not happen with intersection, but guard in case of filtering mismatch
+def determine_row_label(solver_comparisons: Dict[str, str]) -> str:
+    labels = set(solver_comparisons.values())
+    
+    if "Conflict" in labels:
+        return "Conflict"
+    
+    has_imp = "Improvement" in labels
+    has_desc = "Descent" in labels
+    has_unch = "Unchanged" in labels
+    has_miss = "Missing" in labels
+    
+    if has_imp and not has_desc and not has_miss:
+        return "Improvement"
+    
+    if has_desc and not has_imp and not has_miss:
+        return "Descent"
+    
+    if has_imp and has_desc:
+        return "Others" 
+        
+    if has_miss:
+         return "Others"
+
+    return "Others" 
+
+def write_statistics_sheet(wb: Workbook, stats: Dict[str, Any], solvers: List[str]) -> None:
+    ws = wb.create_sheet("Statistics")
+    
+    # Styles
+    header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
+    header_font = Font(bold=True, color="FFFFFF")
+    section_fill = PatternFill(start_color="D9E1F2", end_color="D9E1F2", fill_type="solid")
+    section_font = Font(bold=True)
+    
+    label_fills = {
+        "Improvement": PatternFill(start_color="C6EFCE", end_color="C6EFCE", fill_type="solid"),
+        "Descent": PatternFill(start_color="FFC7CE", end_color="FFC7CE", fill_type="solid"),
+        "Conflict": PatternFill(start_color="FF6B6B", end_color="FF6B6B", fill_type="solid"),
+        "Miss": PatternFill(start_color="FFFF00", end_color="FFFF00", fill_type="solid"),
+        "Others": PatternFill(start_color="D9D9D9", end_color="D9D9D9", fill_type="solid"),
+        "Unchanged": PatternFill(start_color="FFFFFF", end_color="FFFFFF", fill_type="solid"),
+    }
+
+    descriptions = {
+        "Improvement": "Status improved (e.g., Timeout->SAT) or Time reduced.",
+        "Descent": "Status degraded (e.g., SAT->Timeout) or Time increased.",
+        "Conflict": "CRITICAL: Solvers disagree on SAT/UNSAT.",
+        "Miss": "Example only exists in one report.",
+        "Others": "Mixed improvements/regressions or no significant change.",
+        "Unchanged": "Identical results and similar time.",
+    }
+    
+    row_idx = 1
+    
+    # 1. Overall Statistics
+    ws.cell(row_idx, 1, "Overall Statistics").font = section_font
+    ws.cell(row_idx, 1).fill = section_fill
+    row_idx += 1
+    
+    headers = ["Label", "Count", "Percentage", "Description"]
+    for col_idx, header in enumerate(headers, 1):
+        cell = ws.cell(row_idx, col_idx, header)
+        cell.fill = header_fill
+        cell.font = header_font
+    row_idx += 1
+    
+    overall = stats["overall"]
+    total = sum(overall.values())
+    
+    for lbl in ["Improvement", "Descent", "Conflict", "Miss", "Others"]:
+        count = overall.get(lbl, 0)
+        percentage = (count / total * 100) if total > 0 else 0
+        desc = descriptions.get(lbl, "")
+        
+        ws.cell(row_idx, 1, lbl).fill = label_fills.get(lbl)
+        ws.cell(row_idx, 2, count)
+        ws.cell(row_idx, 3, f"{percentage:.2f}%")
+        ws.cell(row_idx, 4, desc)
+        row_idx += 1
+        
+    row_idx += 1
+    
+    # 2. Per-Solver Statistics
+    ws.cell(row_idx, 1, "Per-Solver Changes").font = section_font
+    ws.cell(row_idx, 1).fill = section_fill
+    row_idx += 1
+    
+    sub_headers = ["Solver", "Improvement", "Descent", "Conflict", "Miss", "Others", "Unchanged"]
+    for col_idx, header in enumerate(sub_headers, 1):
+        cell = ws.cell(row_idx, col_idx, header)
+        cell.fill = header_fill
+        cell.font = header_font
+    row_idx += 1
+    
+    per_solver = stats["per_solver"]
+    for s in solvers:
+        s_stats = per_solver.get(s, {})
+        ws.cell(row_idx, 1, s).font = Font(bold=True)
+        for i, lbl in enumerate(["Improvement", "Descent", "Conflict", "Miss", "Others", "Unchanged"]):
+            val = s_stats.get(lbl, 0)
+            ws.cell(row_idx, i + 2, val)
+        row_idx += 1
+        
+    row_idx += 1
+    
+    # 3. Detailed Breakdown by Suite/Category
+    ws.cell(row_idx, 1, "Detailed Breakdown (Top Impact Areas)").font = section_font
+    ws.cell(row_idx, 1).fill = section_fill
+    row_idx += 1
+    
+    breakdown = stats["breakdown"]
+    
+    for target_label in ["Conflict", "Improvement", "Descent"]:
+        label_data = breakdown.get(target_label, {})
+        if not label_data:
             continue
+            
+        count = overall.get(target_label, 0)
+        ws.cell(row_idx, 1, f"{target_label} ({count} cases)").font = Font(bold=True)
+        ws.cell(row_idx, 1).fill = label_fills.get(target_label)
+        row_idx += 1
+        
+        # By Suite
+        ws.cell(row_idx, 1, "By Suite:").font = Font(italic=True)
+        row_idx += 1
+        
+        suites = label_data.get("suite", {})
+        sorted_suites = sorted(suites.items(), key=lambda x: -x[1])[:5] # Top 5
+        for s, c in sorted_suites:
+            ws.cell(row_idx, 2, f"{s}: {c}")
+            row_idx += 1
+            
+        # By Category
+        ws.cell(row_idx, 1, "By Category:").font = Font(italic=True)
+        row_idx += 1
+        
+        cats = label_data.get("category", {})
+        sorted_cats = sorted(cats.items(), key=lambda x: -x[1])[:5] # Top 5
+        for c, n in sorted_cats:
+            ws.cell(row_idx, 2, f"{c}: {n}")
+            row_idx += 1
+            
+        row_idx += 1
 
-        combined = "Consistent" if res_a.result == res_b.result else "Conflict"
-
-        rows.append(
-            (
-                filename,
-                suite_val,
-                category_val,
-                combined,
-                res_a.path if res_a else "",
-                res_a.result if res_a else "",
-                res_b.path if res_b else "",
-                res_b.result if res_b else "",
-            )
-        )
-    return rows
-
+    # Auto-width
+    for col in ws.columns:
+        max_len = 0
+        column = col[0].column_letter
+        for cell in col:
+            if cell.value:
+                lines = str(cell.value).split('\n')
+                for line in lines:
+                    max_len = max(max_len, len(line))
+        adjusted_width = (max_len + 2) * 1.2
+        ws.column_dimensions[column].width = min(adjusted_width, 60)
 
 def write_output(
     output_path: Path,
-    rows: List[Tuple[str, str, str, str, str, str, str, str]],
+    rows: List[Dict[str, Any]],
+    solvers: List[str],
+    stats: Dict[str, Any],
     label_a: str,
-    label_b: str,
+    label_b: str
 ) -> None:
     wb = Workbook()
+    
+    # 1. Comparison Sheet
     ws = wb.active
     ws.title = "Comparison"
-
+    
     header_fill = PatternFill(start_color="4472C4", end_color="4472C4", fill_type="solid")
     header_font = Font(bold=True, color="FFFFFF")
-    consistency_fills = {
-        "Consistent": PatternFill(start_color="C6EFCE", end_color="C6EFCE", fill_type="solid"),
-        "Conflict": PatternFill(start_color="FFC7CE", end_color="FFC7CE", fill_type="solid"),
-        "Missing": PatternFill(start_color="D9D9D9", end_color="D9D9D9", fill_type="solid"),
+    
+    label_fills = {
+        "Improvement": PatternFill(start_color="C6EFCE", end_color="C6EFCE", fill_type="solid"), # Green
+        "Descent": PatternFill(start_color="FFC7CE", end_color="FFC7CE", fill_type="solid"), # Red
+        "Conflict": PatternFill(start_color="FF6B6B", end_color="FF6B6B", fill_type="solid"), # Bright Red
+        "Miss": PatternFill(start_color="FFFF00", end_color="FFFF00", fill_type="solid"), # Yellow
+        "Others": PatternFill(start_color="D9D9D9", end_color="D9D9D9", fill_type="solid"), # Grey
+        "Unchanged": PatternFill(start_color="FFFFFF", end_color="FFFFFF", fill_type="solid"), # White
     }
-
-    headers = [
-        "filename",
-        "suite",
-        "category",
-        "consistency",
-        f"path_{label_a}",
-        f"result_{label_a}",
-        f"path_{label_b}",
-        f"result_{label_b}",
-    ]
+    
+    headers = ["filename", "suite", "category", "path", "Label"]
+    for s in solvers:
+        headers.extend([f"{s}_Change", f"{s}_TimeDiff", f"{s}_{label_a}", f"{s}_{label_b}"])
+        
     ws.append(headers)
     for cell in ws[1]:
         cell.fill = header_fill
         cell.font = header_font
-
-    for row in rows:
-        ws.append(list(row))
-        current_row = ws.max_row
-        cons_val = row[3]
-        fill = consistency_fills.get(cons_val)
-        if fill:
-            ws.cell(row=current_row, column=4).fill = fill
-
-    # 自动列宽（粗略）
+        
+    for r in rows:
+        row_vals = [
+            r["filename"],
+            r["suite"],
+            r["category"],
+            r["path"],
+            r["label"]
+        ]
+        
+        label = r["label"]
+        
+        for s in solvers:
+            s_data = r["solvers"].get(s, {})
+            row_vals.extend([
+                s_data.get("comp_label", ""),
+                s_data.get("time_diff", 0.0),
+                s_data.get("res_a", ""),
+                s_data.get("res_b", "")
+            ])
+            
+        ws.append(row_vals)
+        cur_row = ws.max_row
+        
+        if label in label_fills:
+            ws.cell(row=cur_row, column=5).fill = label_fills[label]
+            
+        for i, s in enumerate(solvers):
+            col_idx = 6 + (i * 4)
+            val = row_vals[col_idx-1]
+            if val in label_fills:
+                ws.cell(row=cur_row, column=col_idx).fill = label_fills[val]
+                
     for col in ws.columns:
         max_len = 0
-        column_letter = col[0].column_letter
+        column = col[0].column_letter
         for cell in col:
             if cell.value:
-                max_len = max(max_len, len(str(cell.value)))
-        ws.column_dimensions[column_letter].width = min(5 + max_len * 1.2, 80)
+                lines = str(cell.value).split('\n')
+                for line in lines:
+                    max_len = max(max_len, len(line))
+        adjusted_width = (max_len + 2) * 1.2
+        ws.column_dimensions[column].width = min(adjusted_width, 60)
 
+    # 2. Statistics Sheet
+    write_statistics_sheet(wb, stats, solvers)
+        
     output_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(output_path)
 
-
 def main() -> int:
     args = parse_args()
-
-    results_a, duplicates_a = load_results(args.xlsx_a, soft=args.soft)
-    results_b, duplicates_b = load_results(args.xlsx_b, soft=args.soft)
-
-    skip_keys: Set[ExampleKey] = set()
-    if args.soft:
-        skip_keys = duplicates_a | duplicates_b
-        if skip_keys:
-            print(f"soft mode: skipped {len(skip_keys)} filename(s) due to duplicates", file=sys.stderr)
-
-    rows = compare_results(results_a, results_b, skip_keys=skip_keys, soft=args.soft)
-    if not rows:
-        print("warning: no comparable rows found", file=sys.stderr)
-
-    label_a = normalize_label(args.xlsx_a)
-    label_b = normalize_label(args.xlsx_b)
-    write_output(args.output, rows, label_a, label_b)
+    
+    data_a, solvers_a = load_results(args.xlsx_a, args.soft)
+    data_b, solvers_b = load_results(args.xlsx_b, args.soft)
+    
+    all_solvers = sorted(list(set(solvers_a) | set(solvers_b)))
+    all_keys = sorted(list(set(data_a.keys()) | set(data_b.keys())))
+    
+    rows = []
+    
+    stats = {
+        "overall": {"Improvement": 0, "Descent": 0, "Conflict": 0, "Miss": 0, "Others": 0, "Unchanged": 0},
+        "per_solver": {s: {"Improvement": 0, "Descent": 0, "Conflict": 0, "Miss": 0, "Missing": 0, "Others": 0, "Unchanged": 0} for s in all_solvers},
+        "breakdown": {
+            "Conflict": {"suite": {}, "category": {}},
+            "Improvement": {"suite": {}, "category": {}},
+            "Descent": {"suite": {}, "category": {}},
+        }
+    }
+    
+    for key in all_keys:
+        in_a = key in data_a
+        in_b = key in data_b
+        
+        ex_a = data_a.get(key)
+        ex_b = data_b.get(key)
+        
+        filename = key[0] if args.soft else key[0]
+        suite = ex_a.suite if ex_a else (ex_b.suite if ex_b else "")
+        category = ex_a.category if ex_a else (ex_b.category if ex_b else "")
+        path_str = ex_a.path if ex_a else (ex_b.path if ex_b else "")
+        
+        row_data = {
+            "filename": filename,
+            "suite": suite,
+            "category": category,
+            "path": path_str,
+            "solvers": {}
+        }
+        
+        if not in_a or not in_b:
+            label = "Miss"
+        else:
+            label = None 
+            
+        solver_comparisons = {}
+        
+        for s in all_solvers:
+            res_a = ex_a.solvers.get(s) if ex_a else SolverResult("MISSING", 0)
+            res_b = ex_b.solvers.get(s) if ex_b else SolverResult("MISSING", 0)
+            
+            if not res_a: res_a = SolverResult("MISSING", 0)
+            if not res_b: res_b = SolverResult("MISSING", 0)
+            
+            comp_label, time_diff = compare_single_solver(res_a, res_b)
+            
+            solver_comparisons[s] = comp_label
+            stats["per_solver"][s][comp_label] += 1
+            
+            row_data["solvers"][s] = {
+                "comp_label": comp_label,
+                "time_diff": time_diff,
+                "res_a": res_a.result + (f" ({res_a.time:.2f}s)" if res_a.result not in ["MISSING", "UNKNOWN", "ERROR", "TIMEOUT"] else ""),
+                "res_b": res_b.result + (f" ({res_b.time:.2f}s)" if res_b.result not in ["MISSING", "UNKNOWN", "ERROR", "TIMEOUT"] else "")
+            }
+            
+        if label is None:
+            label = determine_row_label(solver_comparisons)
+            
+        if label == "Improvement" and all(v == "Unchanged" for v in solver_comparisons.values()):
+             label = "Unchanged"
+             
+        if not in_a or not in_b:
+             label = "Miss"
+             
+        stats["overall"][label] = stats["overall"].get(label, 0) + 1
+        row_data["label"] = label
+        rows.append(row_data)
+        
+        # Populate Breakdown
+        if label in ["Conflict", "Improvement", "Descent"]:
+            bd = stats["breakdown"][label]
+            bd["suite"][suite] = bd["suite"].get(suite, 0) + 1
+            bd["category"][category] = bd["category"].get(category, 0) + 1
+        
+    label_a = args.xlsx_a.stem
+    label_b = args.xlsx_b.stem
+    
+    write_output(args.output, rows, all_solvers, stats, label_a, label_b)
     print(f"Comparison written to: {args.output}")
     print(f"Total rows: {len(rows)}")
+    
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

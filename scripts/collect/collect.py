@@ -2,7 +2,7 @@
 """Collect SMT examples from the aggregate Excel report.
 
 Works with the output of scripts/report/aggregate.py. Supports filtering by
-consistency and/or solver results (AND/OR expressions). Matching rows'
+label (consistency) and/or solver results (AND/OR expressions). Matching rows'
 `path` + `filename` are joined and copied to the output directory, with options
 to keep or flatten directory structure and to clear the output directory first.
 """
@@ -22,7 +22,7 @@ from openpyxl import load_workbook
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Collect SMT files from aggregate.xlsx using consistency or solver result filters."
+        description="Collect SMT files from aggregate.xlsx using label or solver result filters."
     )
     parser.add_argument(
         "xlsx_file",
@@ -30,15 +30,15 @@ def parse_args() -> argparse.Namespace:
         help="Excel file produced by scripts/report/aggregate.py",
     )
     parser.add_argument(
-        "--consistency",
+        "--label",
         default=None,
-        help="Filter rows by consistency label（例如 Other, Conflict），缺省不过滤。",
+        help="Filter rows by Label (e.g. Other, Conflict), default no filter.",
     )
     parser.add_argument(
         "--result",
         dest="result_value",
         default=None,
-        help="目标求解结果，匹配 <solver>_result 列（例如 TIMEOUT, UNKNOWN, SAT）。",
+        help="Target solver result, matches <solver>_result column (e.g. TIMEOUT, UNKNOWN, SAT).",
     )
     parser.add_argument(
         "--solvers",
@@ -123,7 +123,7 @@ def matches_solver_filter(
 
 def collect_file_paths(
     xlsx_file: Path,
-    consistency: Optional[str],
+    label_filter: Optional[str],
     target_result: Optional[str],
     solver_groups: Sequence[Tuple[str, ...]],
 ) -> tuple[List[CollectedFile], List[str]]:
@@ -150,9 +150,14 @@ def collect_file_paths(
         if suite_col is None or category_col is None:
             print("error: 'suite' and/or 'category' column not found in Results sheet", file=sys.stderr)
             sys.exit(1)
-        consistency_col = headers.get("consistency")
-        if consistency and consistency_col is None:
-            print("error: 'consistency' column missing but --consistency provided", file=sys.stderr)
+            
+        label_col = headers.get("label")
+        if not label_col:
+            # Fallback to consistency if label not found
+            label_col = headers.get("consistency")
+            
+        if label_filter and label_col is None:
+            print("error: 'label' (or 'consistency') column missing but --label provided", file=sys.stderr)
             sys.exit(1)
 
         solver_result_cols = {
@@ -167,7 +172,7 @@ def collect_file_paths(
             sys.exit(1)
 
         normalized_target = target_result.upper().strip() if target_result else None
-        consistency_check = consistency.lower().strip() if consistency else None
+        label_check = label_filter.lower().strip() if label_filter else None
 
         requested = {solver for group in solver_groups for solver in group}
         missing = sorted(requested - set(available_solvers))
@@ -187,9 +192,9 @@ def collect_file_paths(
             if not filename_cell:
                 continue
 
-            if consistency_check and consistency_col:
-                row_consistency = row[consistency_col - 1].value
-                if not row_consistency or str(row_consistency).strip().lower() != consistency_check:
+            if label_check and label_col:
+                row_label = row[label_col - 1].value
+                if not row_label or str(row_label).strip().lower() != label_check:
                     continue
 
             solver_results: Dict[str, str] = {}
@@ -290,7 +295,7 @@ def main() -> int:
     print("=" * 60)
     print("Configuration:")
     print(f"  Excel file: {args.xlsx_file}")
-    print(f"  Consistency filter: {args.consistency or 'Any'}")
+    print(f"  Label filter: {args.label or 'Any'}")
     print(f"  Solver result filter: {target_result or 'Any'}")
     if args.solvers_expr:
         print(f"  Solver expression: {args.solvers_expr}")
@@ -306,7 +311,7 @@ def main() -> int:
 
     file_records, available_solvers = collect_file_paths(
         args.xlsx_file,
-        args.consistency,
+        args.label,
         target_result,
         solver_groups,
     )

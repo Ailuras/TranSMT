@@ -854,7 +854,7 @@ class SMTLit:
         return str(self)
 
 class InfoManager:
-    def __init__(self):
+    def __init__(self, no_expand_union=False):
         self.preamble = []
         self.postamble = []
         self.var_counter = 0
@@ -871,7 +871,7 @@ class InfoManager:
         self.literals = []
         self.add_literal(SMTLit('false'))
         self.add_literal(SMTLit('true'))
-        self.rewrite_processor = RewriteProcessor()
+        self.rewrite_processor = RewriteProcessor(no_expand_union=no_expand_union)
 
     def _process_declare(self, line):
         expr = Parser.parse_expression(Parser.tokenize(line))
@@ -1027,6 +1027,8 @@ class InfoManager:
                 lit.origin = True
 
 class RewriteProcessor:
+    def __init__(self, no_expand_union=False):
+        self.no_expand_union = no_expand_union
 
     def extract_vars(self, exp):
         vars_found = set()
@@ -1534,6 +1536,8 @@ class RewriteProcessor:
         return [h] + [self.remove_re_nesting(e) for e in expr[1:]]
         
     def deploy_union_in_kleene(self, expr):
+        if self.no_expand_union:
+            return expr
         if not isinstance(expr, list) or not expr:
             return expr
         if isinstance(expr, str):
@@ -3514,8 +3518,9 @@ class LemmaGenerator:
         return None
 
 class SMTProcessor:
-    def __init__(self, tree=False):
-        self.info_manager = InfoManager()
+    def __init__(self, tree=False, stats=False, no_expand_union=False):
+        self.stats_enabled = stats
+        self.info_manager = InfoManager(no_expand_union=no_expand_union)
         self.lemma_generator = LemmaGenerator(self.info_manager)
         self.tree = tree
         Parser.set_tree_format(tree)
@@ -3553,8 +3558,24 @@ class SMTProcessor:
             for line in lines:
                 self.info_manager.process_line(line)
         self.info_manager.update_info()
+
+        initial_lits = len(self.info_manager.literals)
+        initial_clauses = len(self.info_manager.clauses)
+
         is_sat = self.get_lemmas()
         print(is_sat)
+
+        if self.stats_enabled:
+            final_lits = len(self.info_manager.literals)
+            final_lemmas = len(self.info_manager.lemmas)
+            print("-" * 40)
+            print(f"Statistics for {input_file}")
+            print(f"Initial Literals: {initial_lits}")
+            print(f"Initial Clauses:  {initial_clauses}")
+            print(f"Final Literals:   {final_lits}")
+            print(f"Generated Lemmas: {final_lemmas}")
+            print(f"Expansion Factor: {final_lits / initial_lits if initial_lits else 0:.2f}x")
+            print("-" * 40)
 
         def format_comment(label, index, raw):
             if not raw:
@@ -3605,6 +3626,8 @@ if __name__=='__main__':
     parser.add_argument('output_file', nargs='?', help='Output file (optional)')
     parser.add_argument('-l', '--level', default=3, help='Logging level: 0-5 map to DEBUG0-DEBUG5 (default: 3)', type=int)
     parser.add_argument('-t', '--tree', action='store_true', help='Enable tree-style output format')
+    parser.add_argument('--stats', action='store_true', help='Print statistics about the formula size and operations')
+    parser.add_argument('--no-expand-union', action='store_true', help='Disable aggressive union expansion in Kleene star')
     args = parser.parse_args()
     setup_logger(args.level)
-    SMTProcessor(tree=args.tree).process_file(args.input_file, args.output_file)
+    SMTProcessor(tree=args.tree, stats=args.stats, no_expand_union=args.no_expand_union).process_file(args.input_file, args.output_file)
