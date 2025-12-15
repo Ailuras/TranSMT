@@ -6,6 +6,8 @@
 #include "InfoManager.h"
 #include "common/Logger.h"
 #include "kind.h"
+#include "theory/Comment.h"
+#include "theory/Rewriter.h"
 
 namespace REGSplit {
 
@@ -35,13 +37,16 @@ LitId InfoManager::getOrRegisterAtom(NodeRef node) {
   if (!node)
     return 0;
 
+  // Rewrite to canonical form before registering
+  NodeRef canonical = Rewriter::rewrite(node);
+
   // Check hash map
-  size_t h = node->hashCode();
+  size_t h = canonical->hashCode();
   auto it = atom_hash_to_id_.find(h);
   if (it != atom_hash_to_id_.end()) {
     // Verify hash collision by checking node equality
     NodeRef existing = id_to_atom_[it->second];
-    if (existing->toString() == node->toString()) {
+    if (existing->toString() == canonical->toString()) {
       return it->second;
     }
   }
@@ -49,9 +54,9 @@ LitId InfoManager::getOrRegisterAtom(NodeRef node) {
   // New atom - assign ID
   LitId id = next_atom_id_++;
   atom_hash_to_id_[h] = id;
-  id_to_atom_[id] = node;
+  id_to_atom_[id] = canonical;
 
-  LOG_DEBUG("Registered Atom(", id, "): ", SMTParser::dumpSMTLIB2(node));
+  LOG_DEBUG("Registered Atom(", id, "): ", Comment::toReadable(canonical));
   return id;
 }
 

@@ -5,6 +5,7 @@
 
 #include "Processor.h"
 #include "common/Logger.h"
+#include "theory/Comment.h"
 #include <fstream>
 #include <iostream>
 
@@ -96,12 +97,19 @@ void Processor::writeOutput(const std::string &output_file) {
 
   // Write simplified assertions from parser (after BoolProcessor sync)
   for (const auto &assert : parser_->assertions) {
+    // Write readable comment
+    out << "; " << Comment::toReadable(assert) << "\n";
     out << "(assert " << SMTParser::dumpSMTLIB2(assert) << ")\n";
   }
 
   // Write lemmas
   for (const auto &lemma : info_->getLemmas()) {
-    out << "; " << lemma.comment << "\n";
+    // Write readable comment (use lemma.comment if provided, otherwise
+    // generate)
+    if (!lemma.comment.empty()) {
+      out << "; " << lemma.comment << "\n";
+    }
+    out << "; " << Comment::toReadable(lemma.formula) << "\n";
     out << "(assert " << SMTParser::dumpSMTLIB2(lemma.formula) << ")\n";
   }
 

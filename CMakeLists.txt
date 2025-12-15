@@ -78,6 +78,8 @@ set(REGSPLIT_SOURCES
     src/Processor.cpp
     src/InfoManager.cpp
     src/bool/BoolProcessor.cpp
+    src/theory/Comment.cpp
+    src/theory/Rewriter.cpp
     ${REGSPLIT_HEADERS}
 )
 
