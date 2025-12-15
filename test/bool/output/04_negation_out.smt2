@@ -3,6 +3,7 @@
 
 (declare-fun x () String)
 
+; (distinct 0 (str.len x))
 (assert (distinct 0 (str.len x)))
 
 (check-sat)

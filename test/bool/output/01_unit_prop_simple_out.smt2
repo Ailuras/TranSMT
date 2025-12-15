@@ -3,6 +3,7 @@
 
 (declare-fun x () String)
 
+; 0 <= len(x)
 (assert (<= 0 (str.len x)))
 
 (check-sat)

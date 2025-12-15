@@ -3,6 +3,7 @@
 
 (declare-fun x () String)
 
+; not 5 = len(x) or x in ""abc""
 (assert (or (not (= 5 (str.len x))) (str.in_re x (str.to_re "abc"))))
 
 (check-sat)

@@ -93,6 +93,11 @@ public:
   NodeRef getAtom(LitId id) const;
 
   /**
+   * @brief Replace an atom with a new node (for simplification)
+   */
+  void replaceAtom(LitId id, NodeRef new_node);
+
+  /**
    * @brief Get total number of registered atoms
    */
   size_t getAtomCount() const { return id_to_atom_.size(); }

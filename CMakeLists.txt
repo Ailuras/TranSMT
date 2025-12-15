@@ -80,6 +80,8 @@ set(REGSPLIT_SOURCES
     src/bool/BoolProcessor.cpp
     src/theory/Comment.cpp
     src/theory/Rewriter.cpp
+    src/theory/RegexInfo.cpp
+    src/theory/CharSimplifier.cpp
     ${REGSPLIT_HEADERS}
 )
 

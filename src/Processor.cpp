@@ -43,21 +43,66 @@ void Processor::process() {
   info_->loadscanVariables();
   info_->loadAssertions();
 
-  // 2. Process boolean logic
-  LOG_INFO("Initializing boolean processor...");
-  bool_processor_->process(info_->getAssertions());
+  // Initialize regex info and char simplifier
+  regex_info_ = std::make_unique<RegexInfo>();
+  char_simplifier_ = std::make_unique<CharSimplifier>(*regex_info_, *info_);
 
-  // 3. Sync simplified formula back to Parser
+  // Main processing loop (iterate until fixpoint or max iterations)
+  for (int iteration = 0; iteration < MAX_ITERATIONS; ++iteration) {
+    LOG_INFO("=== Iteration ", iteration + 1, " ===");
+
+    // 2. Process boolean logic (this registers atoms in InfoManager)
+    LOG_INFO("Processing boolean logic...");
+    bool_processor_->process(info_->getAssertions());
+
+    // 3. Register regex atoms and collect char info (after atoms are created)
+    registerRegexAtoms();
+
+    // 4. Get atom status map
+    auto atom_status = bool_processor_->getAtomStatusMap();
+    LOG_INFO("Atom status: ", atom_status.size(), " atoms");
+
+    // 5. Character-based simplification
+    // Convert AtomStatus map to bool map
+    std::unordered_map<LitId, bool> status_bool;
+    for (const auto &[id, status] : atom_status) {
+      if (status == BoolProcessor::AtomStatus::TRUE) {
+        status_bool[id] = true;
+      } else if (status == BoolProcessor::AtomStatus::FALSE) {
+        status_bool[id] = false;
+      }
+      // Skip UNKNOWN
+    }
+
+    bool changed = char_simplifier_->simplify(status_bool);
+
+    if (!changed) {
+      LOG_INFO("No changes in iteration ", iteration + 1, ", reached fixpoint");
+      break;
+    }
+
+    LOG_INFO("Simplified ", char_simplifier_->getSimplifiedCount(), " atoms");
+  }
+
+  // 6. Sync simplified formula back to Parser
   bool_processor_->syncToParser();
 
-  // 4. Get and log atom status map
-  auto atom_status = bool_processor_->getAtomStatusMap();
-  LOG_INFO("Atom status: ", atom_status.size(), " atoms after processing");
-
-  // 5. Generate Lemmas (Placeholder for now)
+  // 7. Generate Lemmas (Placeholder for now)
   generateLemmas();
 
   bool_processor_->printStatus();
+  regex_info_->printStatus();
+}
+
+void Processor::registerRegexAtoms() {
+  // Register all regex atoms with RegexInfo
+  for (size_t i = 0; i < info_->getAtomCount(); ++i) {
+    LitId atom_id = static_cast<LitId>(i + 1);
+    NodeRef node = info_->getAtom(atom_id);
+    if (node) {
+      regex_info_->registerAtom(atom_id, node);
+    }
+  }
 }
 
 void Processor::generateLemmas() {

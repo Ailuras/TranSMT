@@ -4,6 +4,7 @@
 (declare-fun y () String)
 (declare-fun x () String)
 
+; 5 = len(x) and 3 = len(y)
 (assert (and (= 5 (str.len x)) (= 3 (str.len y))))
 
 (check-sat)

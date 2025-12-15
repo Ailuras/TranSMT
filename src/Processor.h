@@ -8,6 +8,8 @@
 
 #include "InfoManager.h"
 #include "bool/BoolProcessor.h"
+#include "theory/CharSimplifier.h"
+#include "theory/RegexInfo.h"
 #include <memory>
 #include <string>
 
@@ -44,9 +46,14 @@ private:
   std::unique_ptr<SMTParser::Parser> parser_;
   std::unique_ptr<InfoManager> info_;
   std::unique_ptr<BoolProcessor> bool_processor_;
+  std::unique_ptr<RegexInfo> regex_info_;
+  std::unique_ptr<CharSimplifier> char_simplifier_;
 
   // Internal methods
   void generateLemmas();
+  void registerRegexAtoms(); // Register regex atoms and collect char info
+
+  static constexpr int MAX_ITERATIONS = 4;
 
   // Helper to run external solver if needed
   // bool checkSat();

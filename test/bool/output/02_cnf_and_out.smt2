@@ -4,6 +4,7 @@
 (declare-fun y () String)
 (declare-fun x () String)
 
+; 5 = len(x) and x in ""a"" + [[""b""]*] and 3 = len(y)
 (assert (and (= 5 (str.len x)) (str.in_re x (re.++ (str.to_re "a") (re.* (str.to_re "b")))) (= 3 (str.len y))))
 
 (check-sat)

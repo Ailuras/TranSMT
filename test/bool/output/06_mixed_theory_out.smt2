@@ -4,6 +4,7 @@
 (declare-fun n () Int)
 (declare-fun x () String)
 
+; n >= 0 and n <= 100 and n = len(x) and x in ""abc""
 (assert (and (>= n 0) (<= n 100) (= n (str.len x)) (str.in_re x (str.to_re "abc"))))
 
 (check-sat)

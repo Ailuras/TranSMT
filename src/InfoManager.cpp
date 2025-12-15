@@ -68,6 +68,14 @@ NodeRef InfoManager::getAtom(LitId id) const {
   return nullptr;
 }
 
+void InfoManager::replaceAtom(LitId id, NodeRef new_node) {
+  auto it = id_to_atom_.find(id);
+  if (it != id_to_atom_.end()) {
+    it->second = new_node;
+    LOG_DEBUG("Replaced Atom(", id, "): ", Comment::toReadable(new_node));
+  }
+}
+
 void InfoManager::addLemma(NodeRef lemma_expr, const std::string &type,
                            const std::string &comment) {
   if (!lemma_expr)

@@ -3,6 +3,7 @@
 
 (declare-fun x () String)
 
+; true
 (assert true)
 
 (check-sat)

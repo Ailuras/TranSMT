@@ -3,6 +3,7 @@
 
 (declare-fun x () String)
 
+; x in [""a""]* and x not in [""a""]*
 (assert (and (str.in_re x (re.* (str.to_re "a"))) (not (str.in_re x (re.* (str.to_re "a"))))))
 
 (check-sat)

@@ -3,6 +3,7 @@
 
 (declare-fun x () String)
 
+; len(x) = 2 or 0 = len(x) or 1 = len(x)
 (assert (or (= (str.len x) 2) (= 0 (str.len x)) (= 1 (str.len x))))
 
 (check-sat)

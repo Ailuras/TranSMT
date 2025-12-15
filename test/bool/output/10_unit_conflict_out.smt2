@@ -3,6 +3,7 @@
 
 (declare-fun x () String)
 
+; 5 = len(x) and ((distinct 5 (str.len x)) or 6 = len(x))
 (assert (and (= 5 (str.len x)) (or (distinct 5 (str.len x)) (= 6 (str.len x)))))
 
 (check-sat)
