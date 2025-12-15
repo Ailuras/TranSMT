@@ -39,6 +39,60 @@ public:
   bool propagate();
 
   /**
+   * @brief Remove tautology clauses (A or ~A)
+   * @return number of clauses removed
+   */
+  size_t removeTautologies();
+
+  /**
+   * @brief Remove subsumed clauses
+   * If clause A is subset of clause B, then B is subsumed and can be removed
+   * @return number of clauses removed
+   */
+  size_t removeSubsumed();
+
+  /**
+   * @brief Apply all simplification strategies
+   * @return true if any simplification was applied
+   */
+  bool simplify();
+
+  /**
+   * @brief Rebuild a DAGNode formula from current CNF clauses and assignments
+   * @return AND of all remaining clauses (after simplification)
+   */
+  NodeRef rebuildFormula();
+
+  /**
+   * @brief Synchronize simplified formula back to Parser
+   * Updates parser.assertions with the rebuilt formula
+   */
+  void syncToParser();
+
+  /**
+   * @brief Atom status after boolean processing
+   */
+  enum class AtomStatus {
+    TRUE,     // Atom is assigned TRUE
+    FALSE,    // Atom is assigned FALSE (i.e., NOT atom is true)
+    UNKNOWN   // Atom's truth value is undetermined
+  };
+
+  /**
+   * @brief Get the status map of all atoms currently in use
+   * 
+   * Returns a map from LitId to AtomStatus based on:
+   * 1. Current assignment (from unit propagation)
+   * 2. Which atoms still appear in remaining clauses
+   * 
+   * Note: This map is dynamic and should be recomputed after each
+   * process() or addLemma() call.
+   * 
+   * @return Map of LitId -> AtomStatus for all active atoms
+   */
+  std::unordered_map<LitId, AtomStatus> getAtomStatusMap() const;
+
+  /**
    * @brief Check if a node is assigned true/false
    */
   SatResult getValue(NodeRef node) const;

@@ -46,7 +46,14 @@ void Processor::process() {
   LOG_INFO("Initializing boolean processor...");
   bool_processor_->process(info_->getAssertions());
 
-  // 3. Generate Lemmas (Placeholder for now)
+  // 3. Sync simplified formula back to Parser
+  bool_processor_->syncToParser();
+
+  // 4. Get and log atom status map
+  auto atom_status = bool_processor_->getAtomStatusMap();
+  LOG_INFO("Atom status: ", atom_status.size(), " atoms after processing");
+
+  // 5. Generate Lemmas (Placeholder for now)
   generateLemmas();
 
   bool_processor_->printStatus();
@@ -87,10 +94,9 @@ void Processor::writeOutput(const std::string &output_file) {
   }
   out << "\n";
 
-  // Write original assertions
-  for (const auto &assert : info_->getAssertions()) {
+  // Write simplified assertions from parser (after BoolProcessor sync)
+  for (const auto &assert : parser_->assertions) {
     out << "(assert " << SMTParser::dumpSMTLIB2(assert) << ")\n";
-    // Wait, DAGNode doesn't have toSMT2. We should use SMTParser::dumpSMTLIB2
   }
 
   // Write lemmas
