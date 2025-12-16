@@ -3,7 +3,7 @@
  * @brief Implementation of human-readable comment generation
  */
 
-#include "theory/Comment.h"
+#include "common/Comment.h"
 #include "dag.h"
 #include "kind.h"
 #include <sstream>

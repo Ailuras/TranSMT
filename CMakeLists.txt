@@ -78,12 +78,13 @@ set(REGSPLIT_SOURCES
     src/Processor.cpp
     src/InfoManager.cpp
     src/bool/BoolProcessor.cpp
-    src/theory/Comment.cpp
-    src/theory/Rewriter.cpp
+    src/common/Comment.cpp
+    src/common/Rewriter.cpp
     src/theory/RegexInfo.cpp
     src/theory/CharSimplifier.cpp
-    src/theory/SplitLemmaGenerator.cpp
-    src/theory/ArithProcessor.cpp
+    src/theory/SplitProcessor.cpp
+    src/theory/LengthProcessor.cpp
+    src/theory/SubsumptionProcessor.cpp
     ${REGSPLIT_HEADERS}
 )
 

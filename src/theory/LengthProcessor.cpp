@@ -1,10 +1,10 @@
 /**
- * @file ArithProcessor.cpp
+ * @file LengthProcessor.cpp
  * @brief Implementation of length constraint generation using Parser factory
  * methods
  */
 
-#include "theory/ArithProcessor.h"
+#include "theory/LengthProcessor.h"
 #include "InfoManager.h"
 #include "common/Logger.h"
 #include <sstream>
@@ -18,10 +18,10 @@ std::string LengthConstraint::toSMTLIB2() const {
   return oss.str();
 }
 
-ArithProcessor::ArithProcessor(InfoManager &info, SMTParser::Parser &parser)
+LengthProcessor::LengthProcessor(InfoManager &info, SMTParser::Parser &parser)
     : info_(info), parser_(parser) {}
 
-size_t ArithProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
+size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
   lemmas_generated_ = 0;
 
   for (LitId atom_id : true_atoms) {
@@ -40,12 +40,12 @@ size_t ArithProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
     }
   }
 
-  LOG_INFO("ArithProcessor: Generated ", lemmas_generated_, " length lemmas");
+  LOG_INFO("LengthProcessor: Generated ", lemmas_generated_, " length lemmas");
   return lemmas_generated_;
 }
 
 std::vector<LengthConstraint>
-ArithProcessor::getLengthConstraints(NodeRef node) {
+LengthProcessor::getLengthConstraints(NodeRef node) {
   std::vector<LengthConstraint> result;
 
   using namespace SMTParser;
@@ -143,7 +143,7 @@ static bool isSafeStringVar(NodeRef node) {
   return node->isVStr();
 }
 
-NodeRef ArithProcessor::getStrLengthExpr(NodeRef str_expr) {
+NodeRef LengthProcessor::getStrLengthExpr(NodeRef str_expr) {
   using namespace SMTParser;
 
   if (!str_expr)
@@ -193,7 +193,7 @@ NodeRef ArithProcessor::getStrLengthExpr(NodeRef str_expr) {
   return nullptr;
 }
 
-int ArithProcessor::getBiasLengthExpr(NodeRef regex) {
+int LengthProcessor::getBiasLengthExpr(NodeRef regex) {
   using namespace SMTParser;
 
   if (!regex)
@@ -259,7 +259,7 @@ int ArithProcessor::getBiasLengthExpr(NodeRef regex) {
   return 0;
 }
 
-int ArithProcessor::getBaseLengthExpr(NodeRef regex) {
+int LengthProcessor::getBaseLengthExpr(NodeRef regex) {
   std::vector<int> base_set = getBaseSet(regex);
   if (base_set.empty()) {
     return 0;
@@ -267,7 +267,7 @@ int ArithProcessor::getBaseLengthExpr(NodeRef regex) {
   return gcdOfList(base_set);
 }
 
-std::vector<int> ArithProcessor::getBaseSet(NodeRef regex) {
+std::vector<int> LengthProcessor::getBaseSet(NodeRef regex) {
   std::vector<int> result;
 
   using namespace SMTParser;
@@ -308,7 +308,7 @@ std::vector<int> ArithProcessor::getBaseSet(NodeRef regex) {
   return result;
 }
 
-int ArithProcessor::gcd(int a, int b) {
+int LengthProcessor::gcd(int a, int b) {
   while (b != 0) {
     int t = b;
     b = a % b;
@@ -317,7 +317,7 @@ int ArithProcessor::gcd(int a, int b) {
   return a;
 }
 
-int ArithProcessor::gcdOfList(const std::vector<int> &nums) {
+int LengthProcessor::gcdOfList(const std::vector<int> &nums) {
   if (nums.empty())
     return 1;
   int result = nums[0];
@@ -329,7 +329,7 @@ int ArithProcessor::gcdOfList(const std::vector<int> &nums) {
   return result;
 }
 
-NodeRef ArithProcessor::simplifyArithmetic(NodeRef len_expr, int bias) {
+NodeRef LengthProcessor::simplifyArithmetic(NodeRef len_expr, int bias) {
   using namespace SMTParser;
 
   if (bias == 0) {
@@ -342,7 +342,7 @@ NodeRef ArithProcessor::simplifyArithmetic(NodeRef len_expr, int bias) {
                         bias_node);
 }
 
-NodeRef ArithProcessor::createStrLen(NodeRef var) {
+NodeRef LengthProcessor::createStrLen(NodeRef var) {
   using namespace SMTParser;
   // Use Parser factory method for str.len operation
   return parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_STR_LEN, var);

@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Iterable, List, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PREPROCESS_PATH = REPO_ROOT / "build" / "bin" / "regsplit"
+PREPROCESS_PATH = REPO_ROOT / "build" / "REG-Split"
 
 
 @dataclass

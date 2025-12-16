@@ -1,10 +1,10 @@
 /**
- * @file SplitLemmaGenerator.h
+ * @file SplitProcessor.h
  * @brief Generates split lemmas based on unique character split points
  */
 
-#ifndef REGSPLIT_THEORY_SPLITLEMMAGENERATOR_H
-#define REGSPLIT_THEORY_SPLITLEMMAGENERATOR_H
+#ifndef REGSPLIT_THEORY_SPLITPROCESSOR_H
+#define REGSPLIT_THEORY_SPLITPROCESSOR_H
 
 #include "common/Types.h"
 #include "theory/RegexInfo.h"
@@ -23,10 +23,10 @@ class InfoManager;
  * For a constraint like: x ++ "a" ++ y in R1 ++ "a" ++ R2
  * where "a" is unique, generates: (x in R1) AND (y in R2)
  */
-class SplitLemmaGenerator {
+class SplitProcessor {
 public:
-  SplitLemmaGenerator(RegexInfo &regex_info, InfoManager &info);
-  ~SplitLemmaGenerator() = default;
+  SplitProcessor(RegexInfo &regex_info, InfoManager &info);
+  ~SplitProcessor() = default;
 
   /**
    * @brief Generate split lemmas for all TRUE atoms
@@ -39,6 +39,35 @@ private:
   RegexInfo &regex_info_;
   InfoManager &info_;
   size_t lemmas_generated_ = 0;
+
+  // Split depth tracking to prevent infinite splitting
+  std::map<std::string, int> split_depth_;
+  static constexpr int MAX_SPLIT_DEPTH = 2;
+
+  // === Safeguard Functions ===
+
+  /**
+   * @brief Check if a variable name represents an original (non-temporary)
+   * variable Temporary variables are named with patterns like "x_left_0",
+   * "x_l1", etc.
+   */
+  bool isOriginalVariable(const std::string &var_name);
+
+  /**
+   * @brief Get split depth for a variable, return 0 if not split yet
+   */
+  int getSplitDepth(const std::string &var_name);
+
+  /**
+   * @brief Increment split depth for a variable name
+   */
+  void incrementSplitDepth(const std::string &var_name);
+
+  /**
+   * @brief Check if splitting is allowed for this variable
+   * Returns false if depth limit reached or variable is temporary
+   */
+  bool canSplit(const std::string &var_name);
 
   // === Core Functions ===
 
@@ -150,4 +179,4 @@ private:
 
 } // namespace REGSplit
 
-#endif // REGSPLIT_THEORY_SPLITLEMMAGENERATOR_H
+#endif // REGSPLIT_THEORY_SPLITPROCESSOR_H

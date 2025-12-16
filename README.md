@@ -12,104 +12,157 @@ REG-Split parses SMT2 files with string regex constraints and generates "splitti
 
 * C++17 compliant compiler (GCC 7+, Clang 6+, MSVC 2017+)
 * CMake 3.10+
-* Make (optional, or use CMake directly)
+* GMP and MPFR libraries
+* Make (optional)
 
 ### Building
 
-The project includes a `Makefile` wrapper for convenience:
-
 ```bash
-# Build the project (creates ./build directory)
-make
-
-# Run verification test (parses a sample benchmark)
-make test
-
-# Clean build artifacts
-make clean
-```
-
-Alternatively, standard CMake workflow:
-
-```bash
+# Build the project
 mkdir build && cd build
 cmake ..
+make -j4
+
+# Or use make wrapper
 make
 ```
 
 ### Usage
 
 ```bash
-./build/bin/regsplit <input.smt2> [output.smt2] [options]
+./build/REG-Split <input.smt2> [output.smt2] [options]
 ```
 
 **Options:**
 
 * `-l, --level <0-5>`: Set logging verbosity (0=Noisy, 5=Silent). Default 3.
-* `--stats`: Print formula statistics.
-* `-t, --tree`: Enable tree-style output format.
+
+### Testing
+
+```bash
+# Run all tests
+./test/run_tests.sh
+```
+
+---
 
 ## Architecture
 
-The project is organized into three main layers: **Utils**, **Core**, and **Lemma Generation**.
+### Module Structure
 
-```mermaid
-graph TD
-    classDef core fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
-    classDef lemma fill:#fff3e0,stroke:#ff6f00,stroke-width:2px;
-    classDef util fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
-
-    %% Entry Point
-    Main(main.cpp)
-
-    %% Utils Layer
-    subgraph Utils [Utils Layer]
-        Config[Config.h]:::util
-        Logger[Logger.h]:::util
-        Parser[Parser.h]:::util
-    end
-
-    %% Core Layer
-    subgraph Core [Core Layer]
-        Expr[Expression.h - AST]:::core
-        Types[Types.h]:::core
-        subgraph Info [State Management]
-            InfoMgr[InfoManager]:::core
-            Data[SMTVar / SMTClause / SMTLit]:::core
-        end
-    end
-
-    %% Lemma Layer
-    subgraph Lemma [Lemma Generation Layer]
-        LemmaGen[LemmaGenerator]:::lemma
-        Arith[ArithmeticLemma]:::lemma
-        String[StringLemma*]:::lemma
-        Regex[RegexLogic*]:::lemma
-    end
-
-    %% Dependencies
-    Main --> Config
-    Main --> Logger
-    Main --> Parser
-    Main --> InfoMgr
-
-    Parser --> Expr
-    InfoMgr --> Expr
-    InfoMgr --> Data
-    
-    LemmaGen --> InfoMgr
-    Arith --> LemmaGen
-    String --> LemmaGen
-    Regex --> String
-    
-    Arith -.-> Expr
-    
-    %% Note
-    legend["(*) Pending Implementation"]:::util
+```
+src/
+├── common/          # Utility modules
+│   ├── Logger.h     # Logging infrastructure
+│   ├── Types.h      # Type definitions (NodeRef, LitId, etc.)
+│   ├── Comment.*    # Human-readable comment generation
+│   └── Rewriter.*   # Expression rewriting/normalization
+│
+├── bool/            # Boolean/CNF processing
+│   └── BoolProcessor.*   # CNF conversion, unit propagation, DPLL
+│
+├── theory/          # Theory lemma generation
+│   ├── RegexInfo.*          # Regex metadata extraction (chars, pattern info)
+│   ├── CharSimplifier.*     # Character-based regex simplification
+│   ├── SplitProcessor.*     # Split point lemmas (unique char splitting)
+│   ├── LengthProcessor.*    # Length constraint lemmas (bias/base GCD)
+│   └── SubsumptionProcessor.*  # Kleene star containment detection
+│
+├── Processor.*      # Main processing pipeline orchestration
+├── InfoManager.*    # Central state management (atoms, lemmas, variables)
+└── main.cpp         # Entry point
 ```
 
-## Directory Structure
+### Data Flow
 
-* `src/core/`: Core data structures (AST, Symbol Table).
-* `src/lemma/`: Business logic for lemma generation (Arithmetic, String splits).
-* `src/utils/`: Infrastructure (Parser, Logging, CLI).
+```
+Input SMT2 → Parser → InfoManager → BoolProcessor → [Theory Processors] → Output SMT2
+                                          ↓
+                           ┌──────────────┼──────────────┐
+                           ↓              ↓              ↓
+                    CharSimplifier  SplitProcessor  LengthProcessor
+                                                         ↓
+                                               SubsumptionProcessor
+```
+
+---
+
+## Implemented Features
+
+### 1. Boolean Processing (`bool/BoolProcessor`)
+
+- CNF conversion from arbitrary formulas
+* Unit propagation and pure literal elimination
+* Atom deduplication and status tracking
+* Parser synchronization
+
+### 2. Character Simplification (`theory/CharSimplifier`)
+
+- Collects allowed characters from regex constraints
+* Removes disallowed characters from patterns
+* Rewrites simplified regex back to atoms
+
+### 3. Split Lemma Generation (`theory/SplitProcessor`)
+
+- Identifies unique characters in `str.++` expressions
+* Splits constraints at unique character points
+* **Safeguards:**
+  * `MAX_SPLIT_DEPTH = 2` prevents infinite splitting
+  * Only original variables split (temp vars like `x_left_1` blocked)
+  * Tracks split depth per variable
+
+### 4. Length Constraint Lemmas (`theory/LengthProcessor`)
+
+- Computes bias (fixed length parts) from regex
+* Computes base (GCD of repeating parts)
+* Generates: `len(x) - bias >= 0` and `(len(x) - bias) mod base == 0`
+* Uses Parser factory methods (mkConstInt, mkOper)
+
+### 5. Subsumption Detection (`theory/SubsumptionProcessor`)
+
+- Detects Kleene star containment: `[a]* ⊆ [a|b]*`
+* Generates implication lemmas: `¬(x in R1) ∨ (x in R2)`
+
+### 6. Utilities (`common/`)
+
+- **Comment**: Converts DAGNode to human-readable format
+* **Rewriter**: Flattens concat/union, removes empty strings, merges Kleene stars
+
+---
+
+## Test Suite
+
+Located in `test/` directory, organized by category:
+
+| Category | Tests | Description |
+|----------|-------|-------------|
+| `bool/`  | 17    | CNF, propagation, tautology, contradiction |
+| `theory/`| 5     | Comments, rewriter, char simplify, length, subsumption |
+| `split/` | 2     | Split lemma generation |
+
+Run: `./test/run_tests.sh`
+
+---
+
+## Known Issues
+
+* Some complex regex patterns (e.g., `re.range`) may cause crashes in certain code paths
+* Character simplification can sometimes merge distinct patterns unexpectedly
+
+---
+
+## Python Reference
+
+The original Python implementation is in `python/REG-Split.py`. Key classes:
+* `InfoManager`: Manages literals, clauses, variables
+* `LemmaGenerator`: Generates splitting lemmas
+* `RegexProcessor`: Regex analysis and manipulation
+
+---
+
+## Future Work
+
+* [ ] Complete variable equation generation (`get_equal_expr`)
+* [ ] Improve regex range handling
+* [ ] Add benchmarking infrastructure
+* [ ] Performance optimization for large formulas

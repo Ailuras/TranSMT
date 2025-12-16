@@ -1,9 +1,9 @@
 /**
- * @file SplitLemmaGenerator.cpp
+ * @file SplitProcessor.cpp
  * @brief Implementation of split lemma generation
  */
 
-#include "theory/SplitLemmaGenerator.h"
+#include "theory/SplitProcessor.h"
 #include "InfoManager.h"
 #include "common/Logger.h"
 #include "dag.h"
@@ -11,12 +11,67 @@
 
 namespace REGSplit {
 
-SplitLemmaGenerator::SplitLemmaGenerator(RegexInfo &regex_info,
-                                         InfoManager &info)
+SplitProcessor::SplitProcessor(RegexInfo &regex_info, InfoManager &info)
     : regex_info_(regex_info), info_(info) {}
 
-size_t
-SplitLemmaGenerator::generateLemmas(const std::vector<LitId> &true_atoms) {
+// === Safeguard Function Implementations ===
+
+bool SplitProcessor::isOriginalVariable(const std::string &var_name) {
+  // Temporary variables have patterns like: x_left_0, x_l1, x_right_2, x_r3
+  // Original variables don't contain these patterns
+  if (var_name.find("_left_") != std::string::npos ||
+      var_name.find("_right_") != std::string::npos ||
+      var_name.find("_l") != std::string::npos ||
+      var_name.find("_r") != std::string::npos) {
+    return false;
+  }
+  return true;
+}
+
+int SplitProcessor::getSplitDepth(const std::string &var_name) {
+  auto it = split_depth_.find(var_name);
+  if (it == split_depth_.end()) {
+    return 0;
+  }
+  return it->second;
+}
+
+void SplitProcessor::incrementSplitDepth(const std::string &var_name) {
+  split_depth_[var_name]++;
+  LOG_DEBUG("SplitProcessor: Variable '", var_name, "' split depth now ",
+            split_depth_[var_name]);
+}
+
+bool SplitProcessor::canSplit(const std::string &var_name) {
+  // Only allow splitting of original variables
+  if (!isOriginalVariable(var_name)) {
+    LOG_DEBUG("SplitProcessor: Skipping split - '", var_name,
+              "' is a temporary variable");
+    return false;
+  }
+
+  // Check depth limit
+  int depth = getSplitDepth(var_name);
+  if (depth >= MAX_SPLIT_DEPTH) {
+    LOG_DEBUG("SplitProcessor: Skipping split - '", var_name,
+              "' has reached max depth ", MAX_SPLIT_DEPTH);
+    return false;
+  }
+
+  return true;
+}
+
+// Helper to safely check if node is a string variable
+static bool isSafeStringVar(NodeRef node) {
+  if (!node)
+    return false;
+  auto sort = node->getSort();
+  if (!sort)
+    return false;
+  return node->isVStr();
+}
+
+size_t SplitProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
   lemmas_generated_ = 0;
 
   for (LitId atom_id : true_atoms) {
@@ -28,13 +83,13 @@ SplitLemmaGenerator::generateLemmas(const std::vector<LitId> &true_atoms) {
   }
 
   if (lemmas_generated_ > 0) {
-    LOG_INFO("SplitLemmaGenerator: Generated ", lemmas_generated_, " lemmas");
+    LOG_INFO("SplitProcessor: Generated ", lemmas_generated_, " lemmas");
   }
 
   return lemmas_generated_;
 }
 
-bool SplitLemmaGenerator::processAtom(LitId atom_id, NodeRef node) {
+bool SplitProcessor::processAtom(LitId atom_id, NodeRef node) {
   using namespace SMTParser;
 
   // Only process str.in_re atoms
@@ -53,14 +108,14 @@ bool SplitLemmaGenerator::processAtom(LitId atom_id, NodeRef node) {
 
   // Try edge case: constant prefix/suffix handling
   if (handleConstantPrefix(lhs, rhs)) {
-    LOG_DEBUG("SplitLemmaGenerator: Handled constant prefix/suffix for atom ",
+    LOG_DEBUG("SplitProcessor: Handled constant prefix/suffix for atom ",
               atom_id);
     return true;
   }
 
   // Try edge case: detect conflicts
   if (detectConflict(lhs, rhs)) {
-    LOG_DEBUG("SplitLemmaGenerator: Detected conflict for atom ", atom_id);
+    LOG_DEBUG("SplitProcessor: Detected conflict for atom ", atom_id);
     return true;
   }
 
@@ -76,13 +131,13 @@ bool SplitLemmaGenerator::processAtom(LitId atom_id, NodeRef node) {
     info_.addLemma(left_constraint, "split", "Split left part");
     info_.addLemma(right_constraint, "split", "Split right part");
     lemmas_generated_ += 2;
-    LOG_DEBUG("SplitLemmaGenerator: Generated split lemma for atom ", atom_id);
+    LOG_DEBUG("SplitProcessor: Generated split lemma for atom ", atom_id);
   }
 
   return true;
 }
 
-bool SplitLemmaGenerator::handleUnionDispatch(NodeRef lhs, NodeRef rhs_union) {
+bool SplitProcessor::handleUnionDispatch(NodeRef lhs, NodeRef rhs_union) {
   using namespace SMTParser;
 
   // For (x in R1 | R2), recursively process each branch
@@ -107,10 +162,34 @@ bool SplitLemmaGenerator::handleUnionDispatch(NodeRef lhs, NodeRef rhs_union) {
 }
 
 std::vector<std::pair<NodeRef, NodeRef>>
-SplitLemmaGenerator::splitConstraint(NodeRef lhs, NodeRef rhs) {
+SplitProcessor::splitConstraint(NodeRef lhs, NodeRef rhs) {
   std::vector<std::pair<NodeRef, NodeRef>> result;
 
   using namespace SMTParser;
+
+  // Safeguard: Check if LHS variable(s) can be split
+  // Extract variable name from LHS
+  std::string var_name;
+  if (isSafeStringVar(lhs)) {
+    // Single variable
+    var_name = lhs->getName();
+  } else if (lhs->getKind() == NODE_KIND::NT_STR_CONCAT) {
+    // For str.++ expressions, check each child for variables
+    // Use first variable found as constraint
+    for (size_t i = 0; i < lhs->getChildrenSize(); ++i) {
+      NodeRef child = lhs->getChild(i);
+      if (isSafeStringVar(child)) {
+        var_name = child->getName();
+        break;
+      }
+    }
+  }
+
+  // If we found a variable, check if splitting is allowed
+  if (!var_name.empty() && !canSplit(var_name)) {
+    LOG_DEBUG("SplitProcessor: Split blocked for variable '", var_name, "'");
+    return result; // Empty result = no split
+  }
 
   // Find unique characters in LHS
   std::set<char> unique_chars = getUniqueChars(lhs);
@@ -148,6 +227,11 @@ SplitLemmaGenerator::splitConstraint(NodeRef lhs, NodeRef rhs) {
 
     result.emplace_back(left_constraint, right_constraint);
 
+    // Increment split depth for this variable to track further splits
+    if (!var_name.empty()) {
+      incrementSplitDepth(var_name);
+    }
+
     // For now, use first successful split
     break;
   }
@@ -155,7 +239,7 @@ SplitLemmaGenerator::splitConstraint(NodeRef lhs, NodeRef rhs) {
   return result;
 }
 
-std::map<char, int> SplitLemmaGenerator::getParikhImage(NodeRef expr) {
+std::map<char, int> SplitProcessor::getParikhImage(NodeRef expr) {
   std::map<char, int> result;
   if (!expr)
     return result;
@@ -190,7 +274,7 @@ std::map<char, int> SplitLemmaGenerator::getParikhImage(NodeRef expr) {
   return result;
 }
 
-std::set<char> SplitLemmaGenerator::getUniqueChars(NodeRef lhs) {
+std::set<char> SplitProcessor::getUniqueChars(NodeRef lhs) {
   std::set<char> result;
   auto parikh = getParikhImage(lhs);
 
@@ -203,7 +287,7 @@ std::set<char> SplitLemmaGenerator::getUniqueChars(NodeRef lhs) {
   return result;
 }
 
-int SplitLemmaGenerator::getUniqueCharIndex(NodeRef concat_expr, char c) {
+int SplitProcessor::getUniqueCharIndex(NodeRef concat_expr, char c) {
   using namespace SMTParser;
 
   // If it's a str.++ expression
@@ -225,8 +309,7 @@ int SplitLemmaGenerator::getUniqueCharIndex(NodeRef concat_expr, char c) {
   return -1;
 }
 
-std::optional<int> SplitLemmaGenerator::getRegexSplitPoint(NodeRef regex,
-                                                           char c) {
+std::optional<int> SplitProcessor::getRegexSplitPoint(NodeRef regex, char c) {
   using namespace SMTParser;
 
   // For re.++ expression, find where char must appear
@@ -273,7 +356,7 @@ std::optional<int> SplitLemmaGenerator::getRegexSplitPoint(NodeRef regex,
   return std::nullopt;
 }
 
-bool SplitLemmaGenerator::charAppearsInRegex(NodeRef regex, char c) {
+bool SplitProcessor::charAppearsInRegex(NodeRef regex, char c) {
   if (!regex)
     return false;
 
@@ -315,8 +398,8 @@ bool SplitLemmaGenerator::charAppearsInRegex(NodeRef regex, char c) {
   return false;
 }
 
-std::pair<NodeRef, NodeRef> SplitLemmaGenerator::splitConcat(NodeRef concat,
-                                                             int index) {
+std::pair<NodeRef, NodeRef> SplitProcessor::splitConcat(NodeRef concat,
+                                                        int index) {
   using namespace SMTParser;
 
   NODE_KIND kind = concat->getKind();
@@ -402,7 +485,7 @@ std::pair<NodeRef, NodeRef> SplitLemmaGenerator::splitConcat(NodeRef concat,
 
 // === Edge Case Implementations ===
 
-bool SplitLemmaGenerator::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
+bool SplitProcessor::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
   using namespace SMTParser;
 
   // Check if LHS is a str.++ with constant at start or end
@@ -484,8 +567,7 @@ bool SplitLemmaGenerator::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
 
           info_.addLemma(simplified, "split", "Prefix stripped");
           lemmas_generated_++;
-          LOG_DEBUG("SplitLemmaGenerator: Stripped prefix '", clean_prefix,
-                    "'");
+          LOG_DEBUG("SplitProcessor: Stripped prefix '", clean_prefix, "'");
           return true;
         } else if (!rhs_prefix.empty() && rhs_prefix != clean_prefix) {
           // Prefixes don't match - this is a conflict
@@ -549,8 +631,7 @@ bool SplitLemmaGenerator::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
 
           info_.addLemma(simplified, "split", "Suffix stripped");
           lemmas_generated_++;
-          LOG_DEBUG("SplitLemmaGenerator: Stripped suffix '", clean_suffix,
-                    "'");
+          LOG_DEBUG("SplitProcessor: Stripped suffix '", clean_suffix, "'");
           return true;
         }
       }
@@ -560,7 +641,7 @@ bool SplitLemmaGenerator::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
   return false;
 }
 
-bool SplitLemmaGenerator::detectConflict(NodeRef lhs, NodeRef rhs) {
+bool SplitProcessor::detectConflict(NodeRef lhs, NodeRef rhs) {
   using namespace SMTParser;
 
   // Detect case where LHS has a constant that cannot appear in RHS
@@ -569,7 +650,7 @@ bool SplitLemmaGenerator::detectConflict(NodeRef lhs, NodeRef rhs) {
   for (const auto &[c, count] : lhs_parikh) {
     if (count > 0 && !charAppearsInRegex(rhs, c)) {
       // LHS has char that can't appear in RHS - conflict!
-      LOG_DEBUG("SplitLemmaGenerator: Conflict detected - char '", c,
+      LOG_DEBUG("SplitProcessor: Conflict detected - char '", c,
                 "' in LHS but not in RHS");
 
       // Generate false lemma
@@ -585,7 +666,7 @@ bool SplitLemmaGenerator::detectConflict(NodeRef lhs, NodeRef rhs) {
 
 // === Advanced Helper Function Implementations ===
 
-bool SplitLemmaGenerator::canBeEmpty(NodeRef regex) {
+bool SplitProcessor::canBeEmpty(NodeRef regex) {
   if (!regex)
     return true;
 
@@ -638,7 +719,7 @@ bool SplitLemmaGenerator::canBeEmpty(NodeRef regex) {
   return false;
 }
 
-bool SplitLemmaGenerator::isDirectMatch(NodeRef regex, char c) {
+bool SplitProcessor::isDirectMatch(NodeRef regex, char c) {
   if (!regex)
     return false;
 
@@ -666,7 +747,7 @@ bool SplitLemmaGenerator::isDirectMatch(NodeRef regex, char c) {
   return false;
 }
 
-bool SplitLemmaGenerator::isMustMatch(NodeRef regex, char c) {
+bool SplitProcessor::isMustMatch(NodeRef regex, char c) {
   if (!regex)
     return false;
 
@@ -726,7 +807,7 @@ bool SplitLemmaGenerator::isMustMatch(NodeRef regex, char c) {
   return false;
 }
 
-std::vector<int> SplitLemmaGenerator::findCharIndices(NodeRef regex, char c) {
+std::vector<int> SplitProcessor::findCharIndices(NodeRef regex, char c) {
   std::vector<int> result;
   if (!regex)
     return result;
@@ -745,8 +826,7 @@ std::vector<int> SplitLemmaGenerator::findCharIndices(NodeRef regex, char c) {
   return result;
 }
 
-std::vector<int> SplitLemmaGenerator::findMustAppearIndices(NodeRef regex,
-                                                            char c) {
+std::vector<int> SplitProcessor::findMustAppearIndices(NodeRef regex, char c) {
   std::vector<int> indices = findCharIndices(regex, c);
   if (indices.empty())
     return indices;
@@ -767,7 +847,7 @@ std::vector<int> SplitLemmaGenerator::findMustAppearIndices(NodeRef regex,
   return must_indices;
 }
 
-NodeRef SplitLemmaGenerator::reversePattern(NodeRef expr) {
+NodeRef SplitProcessor::reversePattern(NodeRef expr) {
   if (!expr)
     return nullptr;
 
@@ -838,9 +918,9 @@ NodeRef SplitLemmaGenerator::reversePattern(NodeRef expr) {
   return expr;
 }
 
-std::vector<NodeRef>
-SplitLemmaGenerator::removeMatchedConstant(NodeRef lhs, NodeRef rhs,
-                                           int constant_idx) {
+std::vector<NodeRef> SplitProcessor::removeMatchedConstant(NodeRef lhs,
+                                                           NodeRef rhs,
+                                                           int constant_idx) {
   std::vector<NodeRef> result;
 
   using namespace SMTParser;

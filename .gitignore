@@ -46,3 +46,6 @@ nohup.out
 charts/result*.xlsx
 charts/result*.csv
 charts/*.png
+
+# Dependency library
+external/

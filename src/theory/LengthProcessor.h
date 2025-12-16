@@ -1,13 +1,13 @@
 /**
- * @file ArithProcessor.h
+ * @file LengthProcessor.h
  * @brief Generates length constraint lemmas for regex expressions
  *
  * For a constraint x in R where R = "abc" ++ (de)* ++ "f"
  * generates: len(x) >= 4 AND (len(x) - 4) mod 2 == 0
  */
 
-#ifndef REGSPLIT_THEORY_ARITHPROCESSOR_H
-#define REGSPLIT_THEORY_ARITHPROCESSOR_H
+#ifndef REGSPLIT_THEORY_LENGTHPROCESSOR_H
+#define REGSPLIT_THEORY_LENGTHPROCESSOR_H
 
 #include "common/Types.h"
 #include "parser.h"
@@ -34,15 +34,15 @@ struct LengthConstraint {
  *
  * Uses SMTParser's factory methods for proper node creation
  */
-class ArithProcessor {
+class LengthProcessor {
 public:
   /**
    * @brief Constructor
    * @param info Reference to InfoManager
    * @param parser Reference to SMTParser for node factory methods
    */
-  ArithProcessor(InfoManager &info, SMTParser::Parser &parser);
-  ~ArithProcessor() = default;
+  LengthProcessor(InfoManager &info, SMTParser::Parser &parser);
+  ~LengthProcessor() = default;
 
   /**
    * @brief Generate length constraint lemmas for all TRUE atoms
@@ -107,4 +107,4 @@ private:
 
 } // namespace REGSplit
 
-#endif // REGSPLIT_THEORY_ARITHPROCESSOR_H
+#endif // REGSPLIT_THEORY_LENGTHPROCESSOR_H

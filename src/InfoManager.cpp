@@ -4,10 +4,10 @@
  */
 
 #include "InfoManager.h"
+#include "common/Comment.h"
 #include "common/Logger.h"
+#include "common/Rewriter.h"
 #include "kind.h"
-#include "theory/Comment.h"
-#include "theory/Rewriter.h"
 
 namespace REGSplit {
 

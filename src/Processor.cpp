@@ -4,8 +4,8 @@
  */
 
 #include "Processor.h"
+#include "common/Comment.h"
 #include "common/Logger.h"
-#include "theory/Comment.h"
 #include <fstream>
 #include <iostream>
 
@@ -46,9 +46,9 @@ void Processor::process() {
   // Initialize regex info and char simplifier
   regex_info_ = std::make_unique<RegexInfo>();
   char_simplifier_ = std::make_unique<CharSimplifier>(*regex_info_, *info_);
-  split_generator_ =
-      std::make_unique<SplitLemmaGenerator>(*regex_info_, *info_);
-  arith_processor_ = std::make_unique<ArithProcessor>(*info_, *parser_);
+  split_generator_ = std::make_unique<SplitProcessor>(*regex_info_, *info_);
+  length_processor_ = std::make_unique<LengthProcessor>(*info_, *parser_);
+  subsumption_processor_ = std::make_unique<SubsumptionProcessor>(*info_);
 
   // Main processing loop (iterate until fixpoint or max iterations)
   for (int iteration = 0; iteration < MAX_ITERATIONS; ++iteration) {
@@ -124,8 +124,12 @@ void Processor::generateLemmas() {
   LOG_INFO("Generated ", split_count, " split lemmas");
 
   // Generate length constraint lemmas (after split)
-  size_t length_count = arith_processor_->generateLemmas(true_atoms);
+  size_t length_count = length_processor_->generateLemmas(true_atoms);
   LOG_INFO("Generated ", length_count, " length lemmas");
+
+  // Generate subsumption lemmas (Kleene star containment)
+  size_t subsumption_count = subsumption_processor_->generateLemmas(true_atoms);
+  LOG_INFO("Generated ", subsumption_count, " subsumption lemmas");
 }
 
 void Processor::writeOutput(const std::string &output_file) {
