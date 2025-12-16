@@ -12,6 +12,14 @@
 
 namespace REGSplit {
 
+// Helper to strip quotes from string constant name
+static std::string stripQuotes(const std::string &str) {
+  if (str.size() >= 2 && str.front() == '"' && str.back() == '"') {
+    return str.substr(1, str.size() - 2);
+  }
+  return str;
+}
+
 CharSimplifier::CharSimplifier(RegexInfo &regex_info, InfoManager &info)
     : regex_info_(regex_info), info_(info) {}
 
@@ -136,14 +144,14 @@ NodeRef CharSimplifier::removeTabuChars(NodeRef regex,
 
   // re.range "a" "z"
   if (kind == NODE_KIND::NT_REG_RANGE && regex->getChildrenSize() >= 2) {
-    std::string start_str = regex->getChild(0)->getName();
-    std::string end_str = regex->getChild(1)->getName();
+    std::string start_str = stripQuotes(regex->getChild(0)->getName());
+    std::string end_str = stripQuotes(regex->getChild(1)->getName());
     if (start_str.empty() || end_str.empty())
       return regex;
 
-    char start = start_str[0];
-    char end = end_str[0];
-    return optimizeRange(start, end, allowed);
+    char start_c = start_str[0];
+    char end_c = end_str[0];
+    return optimizeRange(start_c, end_c, allowed, regex->getSort());
   }
 
   // re.++ (concat)
@@ -221,7 +229,8 @@ NodeRef CharSimplifier::removeTabuChars(NodeRef regex,
 }
 
 NodeRef CharSimplifier::optimizeRange(char start, char end,
-                                      const std::set<char> &allowed) {
+                                      const std::set<char> &allowed,
+                                      SortRef sort) {
   using namespace SMTParser;
 
   // Find valid chars in range
@@ -255,17 +264,20 @@ NodeRef CharSimplifier::optimizeRange(char start, char end,
   std::vector<NodeRef> union_children;
   for (const auto &[rs, re] : ranges) {
     if (rs == re) {
-      // Single char
-      auto char_node = std::make_shared<DAGNode>(std::string(1, rs));
-      union_children.push_back(std::make_shared<DAGNode>(
-          nullptr, NODE_KIND::NT_STR_TO_REG, "str.to_re",
-          std::vector<NodeRef>{char_node}));
+      // Single char - use quoted format for string constant
+      std::string quoted_char = "\"" + std::string(1, rs) + "\"";
+      auto char_node = std::make_shared<DAGNode>(quoted_char);
+      union_children.push_back(
+          std::make_shared<DAGNode>(sort, NODE_KIND::NT_STR_TO_REG, "str.to_re",
+                                    std::vector<NodeRef>{char_node}));
     } else {
-      // Range
-      auto start_node = std::make_shared<DAGNode>(std::string(1, rs));
-      auto end_node = std::make_shared<DAGNode>(std::string(1, re));
+      // Range - use quoted format for string constants
+      std::string quoted_start = "\"" + std::string(1, rs) + "\"";
+      std::string quoted_end = "\"" + std::string(1, re) + "\"";
+      auto start_node = std::make_shared<DAGNode>(quoted_start);
+      auto end_node = std::make_shared<DAGNode>(quoted_end);
       union_children.push_back(std::make_shared<DAGNode>(
-          nullptr, NODE_KIND::NT_REG_RANGE, "re.range",
+          sort, NODE_KIND::NT_REG_RANGE, "re.range",
           std::vector<NodeRef>{start_node, end_node}));
     }
   }
@@ -273,7 +285,7 @@ NodeRef CharSimplifier::optimizeRange(char start, char end,
   if (union_children.size() == 1)
     return union_children[0];
 
-  return std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_REG_UNION, "re.union",
+  return std::make_shared<DAGNode>(sort, NODE_KIND::NT_REG_UNION, "re.union",
                                    union_children);
 }
 

@@ -8,8 +8,8 @@
 ; x in [""a""]* and y not in ""b"" + ""c"" and [y + z] = x and len(x) >= 5 and len(y) <= 10 and z in [[""a""]* | [""b""]+]
 (assert (and (str.in_re x (re.* (str.to_re "a"))) (not (str.in_re y (re.++ (str.to_re "b") (str.to_re "c")))) (= (str.++ y z) x) (>= (str.len x) 5) (<= (str.len y) 10) (str.in_re z (re.union (re.* (str.to_re "a")) (re.+ (str.to_re "b"))))))
 ; length constraint: >=
-; len(x)
-(assert (str.len x))
+; len(x) >= 0
+(assert (>= (str.len x) 0))
 
 (check-sat)
 (exit)

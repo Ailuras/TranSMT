@@ -24,6 +24,8 @@ LengthProcessor::LengthProcessor(InfoManager &info, SMTParser::Parser &parser)
 size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
   lemmas_generated_ = 0;
 
+  using namespace SMTParser;
+
   for (LitId atom_id : true_atoms) {
     NodeRef node = info_.getAtom(atom_id);
     if (!node) {
@@ -34,8 +36,25 @@ size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
     for (const auto &constraint : constraints) {
       if (!constraint.left_expr)
         continue;
+
+      // Build proper Boolean constraint: (op left_expr right_val)
+      NodeRef right_node = parser_.mkConstInt(std::stoi(constraint.right_val));
+      NODE_KIND cmp_kind;
+      if (constraint.op == "=") {
+        cmp_kind = NODE_KIND::NT_EQ;
+      } else if (constraint.op == ">=") {
+        cmp_kind = NODE_KIND::NT_GE;
+      } else if (constraint.op == "<=") {
+        cmp_kind = NODE_KIND::NT_LE;
+      } else {
+        continue; // Unknown operator
+      }
+
+      NodeRef bool_constraint = parser_.mkOper(
+          SortManager::BOOL_SORT, cmp_kind, constraint.left_expr, right_node);
+
       std::string comment = "length constraint: " + constraint.op;
-      info_.addLemma(constraint.left_expr, "length", comment);
+      info_.addLemma(bool_constraint, "length", comment);
       lemmas_generated_++;
     }
   }
@@ -106,10 +125,12 @@ LengthProcessor::getLengthConstraints(NodeRef node) {
 
   // Case 3: If base > 1, add modular constraint
   if (base > 1) {
-    // Use Parser factory methods for proper node creation
+    // Create mod node with explicit "mod" name (SMTParser uses "%" which is
+    // wrong)
     NodeRef base_node = parser_.mkConstInt(base);
-    NodeRef mod_expr = parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_MOD,
-                                      simplified, base_node);
+    NodeRef mod_expr = std::make_shared<DAGNode>(
+        SortManager::INT_SORT, NODE_KIND::NT_MOD, "mod",
+        std::vector<NodeRef>{simplified, base_node});
 
     LengthConstraint mod_constraint;
     mod_constraint.op = "=";

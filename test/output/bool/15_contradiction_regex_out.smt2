@@ -6,8 +6,8 @@
 ; x in [""a""]* and x not in [""a""]*
 (assert (and (str.in_re x (re.* (str.to_re "a"))) (not (str.in_re x (re.* (str.to_re "a"))))))
 ; length constraint: >=
-; len(x)
-(assert (str.len x))
+; len(x) >= 0
+(assert (>= (str.len x) 0))
 
 (check-sat)
 (exit)

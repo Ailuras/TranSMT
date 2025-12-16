@@ -7,8 +7,8 @@
 ; n >= 0 and n <= 100 and n = len(x) and x in ""abc""
 (assert (and (>= n 0) (<= n 100) (= n (str.len x)) (str.in_re x (str.to_re "abc"))))
 ; length constraint: =
-; len(x) - 3
-(assert (- (str.len x) 3))
+; 0 = len(x) - 3
+(assert (= 0 (- (str.len x) 3)))
 
 (check-sat)
 (exit)

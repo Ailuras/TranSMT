@@ -425,8 +425,9 @@ std::pair<NodeRef, NodeRef> SplitProcessor::splitConcat(NodeRef concat,
     } else if (left_parts.size() == 1) {
       left = left_parts[0];
     } else {
-      left = std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_STR_CONCAT,
-                                       "str.++", left_parts);
+      left = std::make_shared<DAGNode>(SortManager::STR_SORT,
+                                       NODE_KIND::NT_STR_CONCAT, "str.++",
+                                       left_parts);
     }
 
     if (right_parts.empty()) {
@@ -434,8 +435,9 @@ std::pair<NodeRef, NodeRef> SplitProcessor::splitConcat(NodeRef concat,
     } else if (right_parts.size() == 1) {
       right = right_parts[0];
     } else {
-      right = std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_STR_CONCAT,
-                                        "str.++", right_parts);
+      right = std::make_shared<DAGNode>(SortManager::STR_SORT,
+                                        NODE_KIND::NT_STR_CONCAT, "str.++",
+                                        right_parts);
     }
 
     return {left, right};
@@ -456,7 +458,7 @@ std::pair<NodeRef, NodeRef> SplitProcessor::splitConcat(NodeRef concat,
     NodeRef left = nullptr, right = nullptr;
 
     auto empty_regex = std::make_shared<DAGNode>(
-        nullptr, NODE_KIND::NT_STR_TO_REG, "str.to_re",
+        SortManager::REG_SORT, NODE_KIND::NT_STR_TO_REG, "str.to_re",
         std::vector<NodeRef>{std::make_shared<DAGNode>("")});
 
     if (left_parts.empty()) {
@@ -464,8 +466,8 @@ std::pair<NodeRef, NodeRef> SplitProcessor::splitConcat(NodeRef concat,
     } else if (left_parts.size() == 1) {
       left = left_parts[0];
     } else {
-      left = std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_REG_CONCAT,
-                                       "re.++", left_parts);
+      left = std::make_shared<DAGNode>(
+          SortManager::REG_SORT, NODE_KIND::NT_REG_CONCAT, "re.++", left_parts);
     }
 
     if (right_parts.empty()) {
@@ -473,8 +475,9 @@ std::pair<NodeRef, NodeRef> SplitProcessor::splitConcat(NodeRef concat,
     } else if (right_parts.size() == 1) {
       right = right_parts[0];
     } else {
-      right = std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_REG_CONCAT,
-                                        "re.++", right_parts);
+      right = std::make_shared<DAGNode>(SortManager::REG_SORT,
+                                        NODE_KIND::NT_REG_CONCAT, "re.++",
+                                        right_parts);
     }
 
     return {left, right};
@@ -553,16 +556,18 @@ bool SplitProcessor::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
           NodeRef new_lhs =
               rest_lhs_parts.size() == 1
                   ? rest_lhs_parts[0]
-                  : std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_STR_CONCAT,
+                  : std::make_shared<DAGNode>(SortManager::STR_SORT,
+                                              NODE_KIND::NT_STR_CONCAT,
                                               "str.++", rest_lhs_parts);
           NodeRef new_rhs =
               rest_rhs_parts.size() == 1
                   ? rest_rhs_parts[0]
-                  : std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_REG_CONCAT,
-                                              "re.++", rest_rhs_parts);
+                  : std::make_shared<DAGNode>(SortManager::REG_SORT,
+                                              NODE_KIND::NT_REG_CONCAT, "re.++",
+                                              rest_rhs_parts);
 
           NodeRef simplified = std::make_shared<DAGNode>(
-              nullptr, NODE_KIND::NT_STR_IN_REG, "str.in_re",
+              SortManager::BOOL_SORT, NODE_KIND::NT_STR_IN_REG, "str.in_re",
               std::vector<NodeRef>{new_lhs, new_rhs});
 
           info_.addLemma(simplified, "split", "Prefix stripped");
@@ -617,16 +622,18 @@ bool SplitProcessor::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
           NodeRef new_lhs =
               rest_lhs_parts.size() == 1
                   ? rest_lhs_parts[0]
-                  : std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_STR_CONCAT,
+                  : std::make_shared<DAGNode>(SortManager::STR_SORT,
+                                              NODE_KIND::NT_STR_CONCAT,
                                               "str.++", rest_lhs_parts);
           NodeRef new_rhs =
               rest_rhs_parts.size() == 1
                   ? rest_rhs_parts[0]
-                  : std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_REG_CONCAT,
-                                              "re.++", rest_rhs_parts);
+                  : std::make_shared<DAGNode>(SortManager::REG_SORT,
+                                              NODE_KIND::NT_REG_CONCAT, "re.++",
+                                              rest_rhs_parts);
 
           NodeRef simplified = std::make_shared<DAGNode>(
-              nullptr, NODE_KIND::NT_STR_IN_REG, "str.in_re",
+              SortManager::BOOL_SORT, NODE_KIND::NT_STR_IN_REG, "str.in_re",
               std::vector<NodeRef>{new_lhs, new_rhs});
 
           info_.addLemma(simplified, "split", "Suffix stripped");
@@ -951,25 +958,26 @@ std::vector<NodeRef> SplitProcessor::removeMatchedConstant(NodeRef lhs,
   }
 
   // Create new constraint
-  NodeRef new_lhs =
-      new_lhs_parts.size() == 1
-          ? new_lhs_parts[0]
-          : std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_STR_CONCAT,
-                                      "str.++", new_lhs_parts);
+  NodeRef new_lhs = new_lhs_parts.size() == 1
+                        ? new_lhs_parts[0]
+                        : std::make_shared<DAGNode>(SortManager::STR_SORT,
+                                                    NODE_KIND::NT_STR_CONCAT,
+                                                    "str.++", new_lhs_parts);
 
   NodeRef new_rhs =
       new_rhs_parts.empty()
           ? std::make_shared<DAGNode>(
-                nullptr, NODE_KIND::NT_STR_TO_REG, "str.to_re",
+                SortManager::REG_SORT, NODE_KIND::NT_STR_TO_REG, "str.to_re",
                 std::vector<NodeRef>{std::make_shared<DAGNode>("")})
           : (new_rhs_parts.size() == 1
                  ? new_rhs_parts[0]
-                 : std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_REG_CONCAT,
-                                             "re.++", new_rhs_parts));
+                 : std::make_shared<DAGNode>(SortManager::REG_SORT,
+                                             NODE_KIND::NT_REG_CONCAT, "re.++",
+                                             new_rhs_parts));
 
-  NodeRef new_constraint =
-      std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_STR_IN_REG, "str.in_re",
-                                std::vector<NodeRef>{new_lhs, new_rhs});
+  NodeRef new_constraint = std::make_shared<DAGNode>(
+      SortManager::BOOL_SORT, NODE_KIND::NT_STR_IN_REG, "str.in_re",
+      std::vector<NodeRef>{new_lhs, new_rhs});
 
   result.push_back(new_constraint);
   return result;

@@ -14,11 +14,11 @@
 ; y in [""e""]*
 (assert (str.in_re y (re.* (str.to_re "e"))))
 ; length constraint: >=
-; 1 + len(y) + len(x) - 1
-(assert (- (+ 1 (str.len y) (str.len x)) 1))
+; 1 + len(y) + len(x) - 1 >= 0
+(assert (>= (- (+ 1 (str.len y) (str.len x)) 1) 0))
 ; length constraint: >=
-; len(z) - 2
-(assert (- (str.len z) 2))
+; len(z) - 2 >= 0
+(assert (>= (- (str.len z) 2) 0))
 
 (check-sat)
 (exit)

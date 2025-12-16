@@ -15,6 +15,7 @@
 // Forward declarations from SMTParser
 namespace SMTParser {
 class DAGNode;
+class Sort;
 class Parser;
 } // namespace SMTParser
 
@@ -22,6 +23,7 @@ namespace REGSplit {
 
 // Type aliases for SMTParser integration
 using NodeRef = std::shared_ptr<SMTParser::DAGNode>;
+using SortRef = std::shared_ptr<SMTParser::Sort>;
 
 // ID types for internal solver logic
 using LitId = int32_t; // Positive = positive polarity, negative = negated

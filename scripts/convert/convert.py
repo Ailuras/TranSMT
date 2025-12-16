@@ -52,8 +52,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--log-level",
         type=int,
-        default=None,
-        help="传递 -l/--level 给 regsplit，用于调节日志级别。",
+        default=4,  # Silent mode (NONE) for batch processing
+        help="传递 -l/--level 给 regsplit，用于调节日志级别。0=DEBUG, 1=INFO, 2=WARN, 3=ERROR, 4=NONE",
     )
     parser.add_argument(
         "--verbose",

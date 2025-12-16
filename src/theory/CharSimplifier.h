@@ -55,8 +55,10 @@ private:
 
   /**
    * @brief Optimize a re.range based on allowed chars
+   * @param sort The sort to use for created nodes
    */
-  NodeRef optimizeRange(char start, char end, const std::set<char> &allowed);
+  NodeRef optimizeRange(char start, char end, const std::set<char> &allowed,
+                        SortRef sort);
 
   /**
    * @brief Check if a string constant contains only allowed chars

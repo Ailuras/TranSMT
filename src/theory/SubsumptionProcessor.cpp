@@ -15,15 +15,20 @@ SubsumptionProcessor::SubsumptionProcessor(InfoManager &info) : info_(info) {}
 
 size_t
 SubsumptionProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
+  LOG_DEBUG("SubsumptionProcessor::generateLemmas START");
   lemmas_generated_ = 0;
 
   // Collect all atoms that are Kleene star over union
   std::vector<std::pair<LitId, NodeRef>> kleene_atoms;
 
+  LOG_DEBUG("SubsumptionProcessor: Checking ", true_atoms.size(), " atoms");
   for (LitId atom_id : true_atoms) {
+    LOG_DEBUG("SubsumptionProcessor: Processing atom ", atom_id);
     NodeRef node = info_.getAtom(atom_id);
-    if (!node)
+    if (!node) {
+      LOG_DEBUG("SubsumptionProcessor: Atom ", atom_id, " has null node");
       continue;
+    }
 
     using namespace SMTParser;
     if (node->getKind() != NODE_KIND::NT_STR_IN_REG ||
@@ -32,16 +37,27 @@ SubsumptionProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
     }
 
     NodeRef rhs = node->getChild(1);
+    LOG_DEBUG("SubsumptionProcessor: Checking if atom ", atom_id,
+              " is union kleene star");
     if (isUnionKleeneStar(rhs)) {
+      LOG_DEBUG("SubsumptionProcessor: Atom ", atom_id,
+                " is union kleene star");
       kleene_atoms.emplace_back(atom_id, rhs);
     }
   }
 
+  LOG_DEBUG("SubsumptionProcessor: Found ", kleene_atoms.size(),
+            " Kleene atoms");
+
   // Check pairwise containment
   for (size_t i = 0; i < kleene_atoms.size(); ++i) {
     for (size_t j = i + 1; j < kleene_atoms.size(); ++j) {
+      LOG_DEBUG("SubsumptionProcessor: Checking containment between atoms ",
+                kleene_atoms[i].first, " and ", kleene_atoms[j].first);
       auto [contained, direction] =
           checkContainment(kleene_atoms[i].second, kleene_atoms[j].second);
+      LOG_DEBUG("SubsumptionProcessor: Containment result: contained=",
+                contained);
 
       if (contained) {
         LitId smaller_id, larger_id;
@@ -55,22 +71,36 @@ SubsumptionProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
           larger_id = kleene_atoms[i].first;
         }
 
+        LOG_DEBUG("SubsumptionProcessor: smaller_id=", smaller_id,
+                  " larger_id=", larger_id);
+
         // Generate implication: if x in R_smaller, then x in R_larger
         // As clause: ¬(x in R_smaller) ∨ (x in R_larger)
         using namespace SMTParser;
+        LOG_DEBUG("SubsumptionProcessor: Getting smaller atom");
         NodeRef smaller_lit = info_.getAtom(smaller_id);
+        LOG_DEBUG("SubsumptionProcessor: Getting larger atom");
         NodeRef larger_lit = info_.getAtom(larger_id);
 
+        LOG_DEBUG("SubsumptionProcessor: smaller_lit=",
+                  (smaller_lit ? "valid" : "null"),
+                  " larger_lit=", (larger_lit ? "valid" : "null"));
+
         if (smaller_lit && larger_lit) {
+          LOG_DEBUG("SubsumptionProcessor: Creating NOT node");
           // Create: (or (not smaller_lit) larger_lit)
+          // Use Boolean sort from the atom (str.in_re returns Bool)
+          auto bool_sort = smaller_lit->getSort();
           NodeRef not_smaller =
-              std::make_shared<DAGNode>(nullptr, NODE_KIND::NT_NOT, "not",
+              std::make_shared<DAGNode>(bool_sort, NODE_KIND::NT_NOT, "not",
                                         std::vector<NodeRef>{smaller_lit});
 
+          LOG_DEBUG("SubsumptionProcessor: Creating OR node");
           NodeRef implication = std::make_shared<DAGNode>(
-              nullptr, NODE_KIND::NT_OR, "or",
+              bool_sort, NODE_KIND::NT_OR, "or",
               std::vector<NodeRef>{not_smaller, larger_lit});
 
+          LOG_DEBUG("SubsumptionProcessor: Adding lemma");
           info_.addLemma(implication, "subsumption", "Kleene star containment");
           lemmas_generated_++;
 
@@ -87,6 +117,7 @@ SubsumptionProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
              " subsumption lemmas");
   }
 
+  LOG_DEBUG("SubsumptionProcessor::generateLemmas END");
   return lemmas_generated_;
 }
 
@@ -99,6 +130,14 @@ static bool isSafeStringConstant(NodeRef node) {
   if (!sort)
     return false;
   return node->isCStr();
+}
+
+// Helper to strip quotes from string constant name
+static std::string stripQuotes(const std::string &str) {
+  if (str.size() >= 2 && str.front() == '"' && str.back() == '"') {
+    return str.substr(1, str.size() - 2);
+  }
+  return str;
 }
 
 bool SubsumptionProcessor::isUnionKleeneStar(NodeRef regex) {
@@ -116,7 +155,8 @@ bool SubsumptionProcessor::isUnionKleeneStar(NodeRef regex) {
 
   NodeRef inner = regex->getChild(0);
 
-  // Check if inner is re.union
+  // Only accept re.union or str.to_re (degenerate case)
+  // Do NOT accept re.range, re.++, etc. as they use different semantics
   if (inner->getKind() == NODE_KIND::NT_REG_UNION) {
     return true;
   }
@@ -126,6 +166,7 @@ bool SubsumptionProcessor::isUnionKleeneStar(NodeRef regex) {
     return true;
   }
 
+  // Reject all other patterns (re.range, re.++, etc.)
   return false;
 }
 
@@ -153,10 +194,9 @@ std::set<char> SubsumptionProcessor::getUnionChars(NodeRef regex) {
           child->getChildrenSize() > 0) {
         NodeRef str_child = child->getChild(0);
         if (isSafeStringConstant(str_child)) {
-          for (char c : str_child->getName()) {
-            if (c != '"') {
-              result.insert(c);
-            }
+          std::string clean = stripQuotes(str_child->getName());
+          for (char c : clean) {
+            result.insert(c);
           }
         }
       }
@@ -169,10 +209,9 @@ std::set<char> SubsumptionProcessor::getUnionChars(NodeRef regex) {
       regex->getChildrenSize() > 0) {
     NodeRef str_child = regex->getChild(0);
     if (isSafeStringConstant(str_child)) {
-      for (char c : str_child->getName()) {
-        if (c != '"') {
-          result.insert(c);
-        }
+      std::string clean = stripQuotes(str_child->getName());
+      for (char c : clean) {
+        result.insert(c);
       }
     }
     return result;

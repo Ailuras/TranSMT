@@ -157,6 +157,14 @@ void RegexInfo::clear() {
   var_info_.clear();
 }
 
+// Helper to strip quotes from string constant name
+static std::string stripQuotes(const std::string &str) {
+  if (str.size() >= 2 && str.front() == '"' && str.back() == '"') {
+    return str.substr(1, str.size() - 2);
+  }
+  return str;
+}
+
 std::set<char> RegexInfo::extractChars(NodeRef regex) {
   std::set<char> result;
   if (!regex)
@@ -167,11 +175,9 @@ std::set<char> RegexInfo::extractChars(NodeRef regex) {
 
   // String constant: "abc" -> {'a', 'b', 'c'} (skip quote chars)
   if (regex->isCStr()) {
-    for (char c : regex->getName()) {
-      // Skip quote characters that may be included in the name
-      if (c != '"') {
-        result.insert(c);
-      }
+    std::string clean = stripQuotes(regex->getName());
+    for (char c : clean) {
+      result.insert(c);
     }
     return result;
   }
@@ -183,8 +189,8 @@ std::set<char> RegexInfo::extractChars(NodeRef regex) {
 
   // re.range "a" "z" -> {'a', 'b', ..., 'z'}
   if (kind == NODE_KIND::NT_REG_RANGE && regex->getChildrenSize() >= 2) {
-    std::string start_str = regex->getChild(0)->getName();
-    std::string end_str = regex->getChild(1)->getName();
+    std::string start_str = stripQuotes(regex->getChild(0)->getName());
+    std::string end_str = stripQuotes(regex->getChild(1)->getName());
     if (!start_str.empty() && !end_str.empty()) {
       char start = start_str[0];
       char end = end_str[0];

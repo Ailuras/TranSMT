@@ -6,8 +6,8 @@
 ; x in ""a""
 (assert (str.in_re x (str.to_re "a")))
 ; length constraint: =
-; len(x) - 1
-(assert (- (str.len x) 1))
+; 0 = len(x) - 1
+(assert (= 0 (- (str.len x) 1)))
 
 (check-sat)
 (exit)
