@@ -5,6 +5,12 @@
 
 ; x in [""a"" | ""b""]* and x in [""a"" | ""b""]
 (assert (and (str.in_re x (re.* (re.union (str.to_re "a") (str.to_re "b")))) (str.in_re x (re.union (str.to_re "a") (str.to_re "b")))))
+; length constraint: >=
+; len(x)
+(assert (str.len x))
+; length constraint: =
+; len(x) - 1
+(assert (- (str.len x) 1))
 
 (check-sat)
 (exit)

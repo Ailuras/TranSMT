@@ -5,6 +5,18 @@
 
 ; x in ""a"" + ""b"" + ""c"" and x in [""d"" | ""e"" | ""f""] and x in """" + ""g"" + """" and x in [""h""]*
 (assert (and (str.in_re x (re.++ (str.to_re "a") (str.to_re "b") (str.to_re "c"))) (str.in_re x (re.union (str.to_re "d") (str.to_re "e") (str.to_re "f"))) (str.in_re x (re.++ (str.to_re "") (str.to_re "g") (str.to_re ""))) (str.in_re x (re.* (str.to_re "h")))))
+; length constraint: =
+; len(x) - 3
+(assert (- (str.len x) 3))
+; length constraint: =
+; len(x) - 1
+(assert (- (str.len x) 1))
+; length constraint: =
+; len(x) - 1
+(assert (- (str.len x) 1))
+; length constraint: >=
+; len(x)
+(assert (str.len x))
 
 (check-sat)
 (exit)

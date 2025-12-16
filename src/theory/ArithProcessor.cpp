@@ -1,0 +1,351 @@
+/**
+ * @file ArithProcessor.cpp
+ * @brief Implementation of length constraint generation using Parser factory
+ * methods
+ */
+
+#include "theory/ArithProcessor.h"
+#include "InfoManager.h"
+#include "common/Logger.h"
+#include <sstream>
+
+namespace REGSplit {
+
+std::string LengthConstraint::toSMTLIB2() const {
+  std::ostringstream oss;
+  oss << "(" << op << " " << SMTParser::dumpSMTLIB2(left_expr) << " "
+      << right_val << ")";
+  return oss.str();
+}
+
+ArithProcessor::ArithProcessor(InfoManager &info, SMTParser::Parser &parser)
+    : info_(info), parser_(parser) {}
+
+size_t ArithProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
+  lemmas_generated_ = 0;
+
+  for (LitId atom_id : true_atoms) {
+    NodeRef node = info_.getAtom(atom_id);
+    if (!node) {
+      continue;
+    }
+    auto constraints = getLengthConstraints(node);
+
+    for (const auto &constraint : constraints) {
+      if (!constraint.left_expr)
+        continue;
+      std::string comment = "length constraint: " + constraint.op;
+      info_.addLemma(constraint.left_expr, "length", comment);
+      lemmas_generated_++;
+    }
+  }
+
+  LOG_INFO("ArithProcessor: Generated ", lemmas_generated_, " length lemmas");
+  return lemmas_generated_;
+}
+
+std::vector<LengthConstraint>
+ArithProcessor::getLengthConstraints(NodeRef node) {
+  std::vector<LengthConstraint> result;
+
+  using namespace SMTParser;
+
+  // Only process str.in_re atoms
+  if (!node || node->getKind() != NODE_KIND::NT_STR_IN_REG ||
+      node->getChildrenSize() < 2) {
+    return result;
+  }
+
+  NodeRef lhs = node->getChild(0);
+  NodeRef rhs = node->getChild(1);
+
+  if (!lhs || !rhs) {
+    return result;
+  }
+
+  // Get length expression for LHS
+  NodeRef str_len_expr = getStrLengthExpr(lhs);
+  if (!str_len_expr) {
+    return result;
+  }
+
+  // Get bias (fixed parts length)
+  int bias = getBiasLengthExpr(rhs);
+  if (bias < 0) {
+    return result;
+  }
+
+  // Get base (GCD of repeating parts)
+  int base = getBaseLengthExpr(rhs);
+  if (base < 0) {
+    return result;
+  }
+
+  // Simplify: len(x) - bias
+  NodeRef simplified = simplifyArithmetic(str_len_expr, bias);
+  if (!simplified) {
+    return result;
+  }
+
+  // Case 1: base == 0 means only fixed parts, length must equal bias
+  if (base == 0) {
+    LengthConstraint eq_constraint;
+    eq_constraint.op = "=";
+    eq_constraint.left_expr = simplified;
+    eq_constraint.right_val = "0";
+    result.push_back(eq_constraint);
+    return result;
+  }
+
+  // Case 2: Add >= 0 constraint
+  LengthConstraint ge_constraint;
+  ge_constraint.op = ">=";
+  ge_constraint.left_expr = simplified;
+  ge_constraint.right_val = "0";
+  result.push_back(ge_constraint);
+
+  // Case 3: If base > 1, add modular constraint
+  if (base > 1) {
+    // Use Parser factory methods for proper node creation
+    NodeRef base_node = parser_.mkConstInt(base);
+    NodeRef mod_expr = parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_MOD,
+                                      simplified, base_node);
+
+    LengthConstraint mod_constraint;
+    mod_constraint.op = "=";
+    mod_constraint.left_expr = mod_expr;
+    mod_constraint.right_val = "0";
+    result.push_back(mod_constraint);
+  }
+
+  return result;
+}
+
+// Helper to safely check if node is a string constant
+// Guards against null sort which would crash isCStr()
+static bool isSafeStringConstant(NodeRef node) {
+  if (!node)
+    return false;
+  auto sort = node->getSort();
+  if (!sort)
+    return false;
+  return node->isCStr();
+}
+
+// Helper to safely check if node is a string variable
+// Guards against null sort which would crash isVStr()
+static bool isSafeStringVar(NodeRef node) {
+  if (!node)
+    return false;
+  auto sort = node->getSort();
+  if (!sort)
+    return false;
+  return node->isVStr();
+}
+
+NodeRef ArithProcessor::getStrLengthExpr(NodeRef str_expr) {
+  using namespace SMTParser;
+
+  if (!str_expr)
+    return nullptr;
+
+  // String constant: return its length as proper integer constant
+  if (isSafeStringConstant(str_expr)) {
+    int len = 0;
+    for (char c : str_expr->getName()) {
+      if (c != '"')
+        len++;
+    }
+    // Use Parser factory method for integer constant
+    return parser_.mkConstInt(len);
+  }
+
+  // String variable: return str.len(var)
+  if (isSafeStringVar(str_expr)) {
+    return createStrLen(str_expr);
+  }
+
+  // str.++: sum of children lengths
+  if (str_expr->getKind() == NODE_KIND::NT_STR_CONCAT) {
+    std::vector<NodeRef> length_parts;
+
+    for (size_t i = 0; i < str_expr->getChildrenSize(); ++i) {
+      NodeRef child = str_expr->getChild(i);
+      NodeRef child_len = getStrLengthExpr(child);
+      if (!child_len)
+        return nullptr;
+      length_parts.push_back(child_len);
+    }
+
+    if (length_parts.empty()) {
+      return nullptr;
+    }
+
+    if (length_parts.size() == 1) {
+      return length_parts[0];
+    }
+
+    // Use Parser factory method for addition
+    return parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_ADD,
+                          length_parts);
+  }
+
+  return nullptr;
+}
+
+int ArithProcessor::getBiasLengthExpr(NodeRef regex) {
+  using namespace SMTParser;
+
+  if (!regex)
+    return 0;
+
+  // String constant in str.to_re
+  if (regex->getKind() == NODE_KIND::NT_STR_TO_REG &&
+      regex->getChildrenSize() > 0) {
+    NodeRef child = regex->getChild(0);
+    if (isSafeStringConstant(child)) {
+      int len = 0;
+      for (char c : child->getName()) {
+        if (c != '"')
+          len++;
+      }
+      return len;
+    }
+    return -1;
+  }
+
+  // re.* contributes 0 to bias
+  if (regex->getKind() == NODE_KIND::NT_REG_STAR) {
+    return 0;
+  }
+
+  // re.+ contributes the length of one iteration
+  if (regex->getKind() == NODE_KIND::NT_REG_PLUS) {
+    if (regex->getChildrenSize() == 0)
+      return -1;
+    return getBiasLengthExpr(regex->getChild(0));
+  }
+
+  // re.++: sum of all children's bias
+  if (regex->getKind() == NODE_KIND::NT_REG_CONCAT) {
+    int total = 0;
+    for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
+      int child_bias = getBiasLengthExpr(regex->getChild(i));
+      if (child_bias < 0)
+        return -1;
+      total += child_bias;
+    }
+    return total;
+  }
+
+  // re.union: all branches must have same bias
+  if (regex->getKind() == NODE_KIND::NT_REG_UNION) {
+    if (regex->getChildrenSize() == 0)
+      return 0;
+
+    int first_bias = getBiasLengthExpr(regex->getChild(0));
+    if (first_bias < 0)
+      return -1;
+
+    for (size_t i = 1; i < regex->getChildrenSize(); ++i) {
+      int child_bias = getBiasLengthExpr(regex->getChild(i));
+      if (child_bias != first_bias) {
+        return -1;
+      }
+    }
+    return first_bias;
+  }
+
+  return 0;
+}
+
+int ArithProcessor::getBaseLengthExpr(NodeRef regex) {
+  std::vector<int> base_set = getBaseSet(regex);
+  if (base_set.empty()) {
+    return 0;
+  }
+  return gcdOfList(base_set);
+}
+
+std::vector<int> ArithProcessor::getBaseSet(NodeRef regex) {
+  std::vector<int> result;
+
+  using namespace SMTParser;
+
+  if (!regex)
+    return result;
+
+  // re.* or re.+ contributes the inner length
+  if (regex->getKind() == NODE_KIND::NT_REG_STAR ||
+      regex->getKind() == NODE_KIND::NT_REG_PLUS) {
+    if (regex->getChildrenSize() == 0)
+      return result;
+    int inner_bias = getBiasLengthExpr(regex->getChild(0));
+    if (inner_bias > 0) {
+      result.push_back(inner_bias);
+    }
+    return result;
+  }
+
+  // re.++: collect from all children
+  if (regex->getKind() == NODE_KIND::NT_REG_CONCAT) {
+    for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
+      auto child_set = getBaseSet(regex->getChild(i));
+      result.insert(result.end(), child_set.begin(), child_set.end());
+    }
+    return result;
+  }
+
+  // re.union: collect from all branches
+  if (regex->getKind() == NODE_KIND::NT_REG_UNION) {
+    for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
+      auto child_set = getBaseSet(regex->getChild(i));
+      result.insert(result.end(), child_set.begin(), child_set.end());
+    }
+    return result;
+  }
+
+  return result;
+}
+
+int ArithProcessor::gcd(int a, int b) {
+  while (b != 0) {
+    int t = b;
+    b = a % b;
+    a = t;
+  }
+  return a;
+}
+
+int ArithProcessor::gcdOfList(const std::vector<int> &nums) {
+  if (nums.empty())
+    return 1;
+  int result = nums[0];
+  for (size_t i = 1; i < nums.size(); ++i) {
+    result = gcd(result, nums[i]);
+    if (result == 1)
+      break;
+  }
+  return result;
+}
+
+NodeRef ArithProcessor::simplifyArithmetic(NodeRef len_expr, int bias) {
+  using namespace SMTParser;
+
+  if (bias == 0) {
+    return len_expr;
+  }
+
+  // Use Parser factory methods for proper node creation
+  NodeRef bias_node = parser_.mkConstInt(bias);
+  return parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_SUB, len_expr,
+                        bias_node);
+}
+
+NodeRef ArithProcessor::createStrLen(NodeRef var) {
+  using namespace SMTParser;
+  // Use Parser factory method for str.len operation
+  return parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_STR_LEN, var);
+}
+
+} // namespace REGSplit

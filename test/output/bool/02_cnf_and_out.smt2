@@ -6,6 +6,9 @@
 
 ; 5 = len(x) and x in ""a"" + [[""b""]*] and 3 = len(y)
 (assert (and (= 5 (str.len x)) (str.in_re x (re.++ (str.to_re "a") (re.* (str.to_re "b")))) (= 3 (str.len y))))
+; length constraint: >=
+; len(x) - 1
+(assert (- (str.len x) 1))
 
 (check-sat)
 (exit)

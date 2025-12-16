@@ -6,6 +6,18 @@
 
 ; x in [[""ab""]*] + ""c"" and y in ""prefix"" + [[""xyz""]*]
 (assert (and (str.in_re x (re.++ (re.* (str.to_re "ab")) (str.to_re "c"))) (str.in_re y (re.++ (str.to_re "prefix") (re.* (str.to_re "xyz"))))))
+; length constraint: >=
+; len(x) - 1
+(assert (- (str.len x) 1))
+; length constraint: =
+; (len(x) - 1) mod 2
+(assert (% (- (str.len x) 1) 2))
+; length constraint: >=
+; len(y) - 6
+(assert (- (str.len y) 6))
+; length constraint: =
+; (len(y) - 6) mod 3
+(assert (% (- (str.len y) 6) 3))
 
 (check-sat)
 (exit)

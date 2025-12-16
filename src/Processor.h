@@ -8,8 +8,10 @@
 
 #include "InfoManager.h"
 #include "bool/BoolProcessor.h"
+#include "theory/ArithProcessor.h"
 #include "theory/CharSimplifier.h"
 #include "theory/RegexInfo.h"
+#include "theory/SplitLemmaGenerator.h"
 #include <memory>
 #include <string>
 
@@ -48,6 +50,8 @@ private:
   std::unique_ptr<BoolProcessor> bool_processor_;
   std::unique_ptr<RegexInfo> regex_info_;
   std::unique_ptr<CharSimplifier> char_simplifier_;
+  std::unique_ptr<SplitLemmaGenerator> split_generator_;
+  std::unique_ptr<ArithProcessor> arith_processor_;
 
   // Internal methods
   void generateLemmas();

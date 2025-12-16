@@ -46,6 +46,9 @@ void Processor::process() {
   // Initialize regex info and char simplifier
   regex_info_ = std::make_unique<RegexInfo>();
   char_simplifier_ = std::make_unique<CharSimplifier>(*regex_info_, *info_);
+  split_generator_ =
+      std::make_unique<SplitLemmaGenerator>(*regex_info_, *info_);
+  arith_processor_ = std::make_unique<ArithProcessor>(*info_, *parser_);
 
   // Main processing loop (iterate until fixpoint or max iterations)
   for (int iteration = 0; iteration < MAX_ITERATIONS; ++iteration) {
@@ -106,11 +109,23 @@ void Processor::registerRegexAtoms() {
 }
 
 void Processor::generateLemmas() {
-  // Placeholder for future logic:
-  // 1. Get active atoms from boolean assignment
-  // 2. Check regex constraints
-  // 3. Generate split lemmas
-  LOG_INFO("Generated 0 lemmas (Not implemented)");
+  // Get TRUE atoms from bool processor
+  auto atom_status = bool_processor_->getAtomStatusMap();
+
+  std::vector<LitId> true_atoms;
+  for (const auto &[id, status] : atom_status) {
+    if (status == BoolProcessor::AtomStatus::TRUE) {
+      true_atoms.push_back(id);
+    }
+  }
+
+  // Generate split lemmas
+  size_t split_count = split_generator_->generateLemmas(true_atoms);
+  LOG_INFO("Generated ", split_count, " split lemmas");
+
+  // Generate length constraint lemmas (after split)
+  size_t length_count = arith_processor_->generateLemmas(true_atoms);
+  LOG_INFO("Generated ", length_count, " length lemmas");
 }
 
 void Processor::writeOutput(const std::string &output_file) {

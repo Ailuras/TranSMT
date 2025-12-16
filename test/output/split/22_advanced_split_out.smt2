@@ -13,6 +13,12 @@
 ; Split right part
 ; y in [""e""]*
 (assert (str.in_re y (re.* (str.to_re "e"))))
+; length constraint: >=
+; 1 + len(y) + len(x) - 1
+(assert (- (+ 1 (str.len y) (str.len x)) 1))
+; length constraint: >=
+; len(z) - 2
+(assert (- (str.len z) 2))
 
 (check-sat)
 (exit)

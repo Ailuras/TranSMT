@@ -82,6 +82,8 @@ set(REGSPLIT_SOURCES
     src/theory/Rewriter.cpp
     src/theory/RegexInfo.cpp
     src/theory/CharSimplifier.cpp
+    src/theory/SplitLemmaGenerator.cpp
+    src/theory/ArithProcessor.cpp
     ${REGSPLIT_HEADERS}
 )
 
