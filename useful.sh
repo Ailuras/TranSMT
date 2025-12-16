@@ -67,9 +67,9 @@ nohup ./scripts/batch/batch.sh -s cvc5 -i benchmarks_REG/2015-Norn -o results/No
 nohup ./scripts/batch/batch.sh -s ostrich -i benchmarks_REG/2015-Norn -o results/Norn-REG-C++/ostrich -g 10 -j 10 &
 nohup ./scripts/batch/batch.sh -s z3-noodler -i benchmarks_REG/2015-Norn -o results/Norn-REG-C++/z3-noodler -g 10 -j 10 &
 
-python3 scripts/report/aggregate.py results/Norn-REG --output charts/Norn-REG.xlsx
-python3 scripts/compare/compare.py charts/Norn.xlsx charts/Norn-REG.xlsx --output charts/Norn-compare.xlsx
-python3 scripts/collect/collect_compare.py charts/Norn-compare.xlsx --output test/Norn --flatten
+python3 scripts/report/aggregate.py results/Norn-REG-C++ --output charts/Norn-REG-C++.xlsx
+python3 scripts/compare/compare.py charts/Norn.xlsx charts/Norn-REG-C++.xlsx --output charts/Norn-compare-C++.xlsx
+python3 scripts/collect/collect_compare.py charts/Norn-compare-C++.xlsx --output test/Norn-REG-C++ --flatten
 
 python3 scripts/check/check.py test/Norn/2015-Norn+ab+norn-benchmark-10.smt2
 
