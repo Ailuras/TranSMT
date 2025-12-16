@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Compare solver outputs before and after REG-Split preprocessing."""
+"""Compare solver outputs before and after REG-Split preprocessing.
+
+Updated to call the C++ binary built at ``build/REG-Split`` instead of the
+old Python script.
+"""
 
 from __future__ import annotations
 
@@ -19,6 +23,7 @@ AVAILABLE_SOLVERS: Tuple[str, ...] = ("z3-noodler", "z3", "cvc5", "ostrich")
 SOLVER_CHOICES: Tuple[str, ...] = AVAILABLE_SOLVERS + ("all",)
 STATUS_PATTERN = re.compile(r"\b(sat|unsat|unknown)\b", re.IGNORECASE)
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
+PREPROCESS_PATH = REPO_ROOT / "build" / "REG-Split"
 
 
 class Colors:
@@ -115,11 +120,6 @@ def parse_args() -> argparse.Namespace:
         "--reg-split-level",
         type=int,
         help="Pass log level to REG-Split (--level/-l).",
-    )
-    parser.add_argument(
-        "--reg-split-tree",
-        action="store_true",
-        help="Pass --tree to REG-Split.",
     )
     parser.add_argument(
         "--details",
@@ -257,14 +257,21 @@ def run_reg_split(
     input_file: pathlib.Path,
     output_file: pathlib.Path,
     log_level: Optional[int],
-    tree: bool,
 ) -> RegSplitResult:
     output_file.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [sys.executable, str(REPO_ROOT / "src/REG-Split.py"), str(input_file), str(output_file)]
+    cmd = [str(PREPROCESS_PATH), str(input_file), str(output_file)]
     if log_level is not None:
         cmd.extend(["-l", str(log_level)])
-    if tree:
-        cmd.append("--tree")
+    if not PREPROCESS_PATH.exists():
+        return RegSplitResult(
+            success=False,
+            output_path=output_file,
+            runtime=0.0,
+            exit_code=None,
+            stdout="",
+            stderr="",
+            error=f"REG-Split binary not found: {PREPROCESS_PATH}",
+        )
     start = time.perf_counter()
     completed = subprocess.run(
         cmd,
@@ -384,7 +391,6 @@ def main() -> int:
             input_file=smt_file,
             output_file=output_path,
             log_level=args.reg_split_level,
-            tree=args.reg_split_tree,
         )
 
         results: List[SolverResult] = []

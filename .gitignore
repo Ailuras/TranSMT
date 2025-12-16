@@ -49,3 +49,5 @@ charts/*.png
 
 # Dependency library
 external/
+test/
+benchmarks_REG/

@@ -106,8 +106,9 @@ LengthProcessor::getLengthConstraints(NodeRef node) {
     return result;
   }
 
-  // Case 1: base == 0 means only fixed parts, length must equal bias
-  if (base == 0) {
+  // Case 1: base == 0 AND no Kleene star means only fixed parts, length must
+  // equal bias If there's a Kleene star, we can't generate equality constraint
+  if (base == 0 && !hasKleeneStar(rhs)) {
     LengthConstraint eq_constraint;
     eq_constraint.op = "=";
     eq_constraint.left_expr = simplified;
@@ -235,6 +236,11 @@ int LengthProcessor::getBiasLengthExpr(NodeRef regex) {
     return -1;
   }
 
+  // re.range matches exactly 1 character
+  if (regex->getKind() == NODE_KIND::NT_REG_RANGE) {
+    return 1;
+  }
+
   // re.* contributes 0 to bias
   if (regex->getKind() == NODE_KIND::NT_REG_STAR) {
     return 0;
@@ -277,7 +283,8 @@ int LengthProcessor::getBiasLengthExpr(NodeRef regex) {
     return first_bias;
   }
 
-  return 0;
+  // Unsupported pattern - return -1 to skip constraint generation
+  return -1;
 }
 
 int LengthProcessor::getBaseLengthExpr(NodeRef regex) {
@@ -367,6 +374,29 @@ NodeRef LengthProcessor::createStrLen(NodeRef var) {
   using namespace SMTParser;
   // Use Parser factory method for str.len operation
   return parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_STR_LEN, var);
+}
+
+bool LengthProcessor::hasKleeneStar(NodeRef regex) {
+  using namespace SMTParser;
+
+  if (!regex)
+    return false;
+
+  NODE_KIND kind = regex->getKind();
+
+  // Direct Kleene star or plus
+  if (kind == NODE_KIND::NT_REG_STAR || kind == NODE_KIND::NT_REG_PLUS) {
+    return true;
+  }
+
+  // Recursively check children
+  for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
+    if (hasKleeneStar(regex->getChild(i))) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 } // namespace REGSplit

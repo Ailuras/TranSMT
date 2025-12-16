@@ -89,6 +89,11 @@ private:
   std::vector<int> getBaseSet(NodeRef regex);
 
   /**
+   * @brief Check if regex contains any Kleene star (re.* or re.+)
+   */
+  bool hasKleeneStar(NodeRef regex);
+
+  /**
    * @brief Compute GCD of a list of integers
    */
   static int gcd(int a, int b);
