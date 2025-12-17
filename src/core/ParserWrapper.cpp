@@ -7,6 +7,7 @@
 #include "dag.h"
 #include "kind.h"
 #include "parser.h"
+#include <unordered_set>
 
 namespace REGSplit {
 
@@ -389,6 +390,23 @@ void ParserWrapper::replaceAssertions(NodeRef node) {
     return;
   parser_->assertions.clear();
   parser_->assertions.push_back(node);
+}
+
+void ParserWrapper::setAssertions(const std::vector<NodeRef> &assertions) {
+  if (!parser_)
+    return;
+  parser_->assertions = assertions;
+}
+
+std::vector<NodeRef> ParserWrapper::collectAtoms() {
+  if (!parser_)
+    return {};
+
+  std::unordered_set<NodeRef> atom_set;
+  parser_->collectAtoms(parser_->getAssertions(), atom_set);
+
+  // Convert set to vector
+  return std::vector<NodeRef>(atom_set.begin(), atom_set.end());
 }
 
 // =============================================================================

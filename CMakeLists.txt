@@ -82,6 +82,8 @@ set(REGSPLIT_SOURCES
     src/utils/Comment.cpp
     src/preprocess/Rewriter.cpp
     src/preprocess/CharSimplifier.cpp
+    src/preprocess/SatProcessor.cpp
+    src/preprocess/PreprocessManager.cpp
     src/bool/BoolProcessor.cpp
     src/lemma/LemmaGenerator.cpp
     src/lemma/LemmaRegistry.cpp

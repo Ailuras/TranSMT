@@ -37,7 +37,13 @@ std::string Comment::processExpr(NodeRef node, const std::string &parent_op) {
     std::string name = node->getName();
     // String constants
     if (node->isCStr()) {
-      return "\"" + name + "\"";
+      // In regex context, strip quotes for readability
+      if (parent_op.find("re.") == 0 || parent_op == "regex") {
+        if (name.length() >= 2 && name[0] == '"' && name.back() == '"') {
+          return name.substr(1, name.length() - 2);
+        }
+      }
+      return name;
     }
     return name;
   }
@@ -96,7 +102,7 @@ std::string Comment::processExpr(NodeRef node, const std::string &parent_op) {
   }
 
   if (kind == NODE_KIND::NT_STR_TO_REG && node->getChildrenSize() >= 1) {
-    return processExpr(node->getChild(0));
+    return processExpr(node->getChild(0), "regex");
   }
 
   if (kind == NODE_KIND::NT_REG_CONCAT && node->getChildrenSize() > 0) {
@@ -129,7 +135,9 @@ std::string Comment::processExpr(NodeRef node, const std::string &parent_op) {
 
   if (kind == NODE_KIND::NT_REG_STAR && node->getChildrenSize() >= 1) {
     std::string inner = processExpr(node->getChild(0), "re.*");
-    if (inner[0] == '[' && inner.back() == ']') {
+    // If it's a simple literal or already has brackets, just append *
+    if (!inner.empty() && (inner[0] == '[' || node->getChild(0)->getKind() ==
+                                                  NODE_KIND::NT_STR_TO_REG)) {
       return inner + "*";
     }
     return "[" + inner + "]*";
@@ -137,7 +145,9 @@ std::string Comment::processExpr(NodeRef node, const std::string &parent_op) {
 
   if (kind == NODE_KIND::NT_REG_PLUS && node->getChildrenSize() >= 1) {
     std::string inner = processExpr(node->getChild(0), "re.+");
-    if (inner[0] == '[' && inner.back() == ']') {
+    // If it's a simple literal or already has brackets, just append +
+    if (!inner.empty() && (inner[0] == '[' || node->getChild(0)->getKind() ==
+                                                  NODE_KIND::NT_STR_TO_REG)) {
       return inner + "+";
     }
     return "[" + inner + "]+";
@@ -254,9 +264,7 @@ bool Comment::needsBrackets(NodeRef node, const std::string &parent_op) {
   using namespace SMTParser;
   NODE_KIND kind = node->getKind();
 
-  if (parent_op == "re.++" &&
-      (kind == NODE_KIND::NT_REG_UNION || kind == NODE_KIND::NT_REG_STAR ||
-       kind == NODE_KIND::NT_REG_PLUS)) {
+  if (parent_op == "re.++" && (kind == NODE_KIND::NT_REG_UNION)) {
     return true;
   }
 

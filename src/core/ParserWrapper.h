@@ -220,6 +220,18 @@ public:
    */
   void replaceAssertions(NodeRef node);
 
+  /**
+   * @brief Set all assertions (replaces existing ones)
+   * @param assertions New assertion nodes
+   */
+  void setAssertions(const std::vector<NodeRef> &assertions);
+
+  /**
+   * @brief Collect all atoms from assertions
+   * @return Vector of unique atoms
+   */
+  std::vector<NodeRef> collectAtoms();
+
   // ==========================================================================
   // 4. Node Inspection Interface (节点检查接口)
   // ==========================================================================

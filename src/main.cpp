@@ -58,9 +58,11 @@ int main(int argc, char **argv) {
     REGSplit::Processor processor;
     if (processor.loadFile(input_file)) {
       processor.process();
-      if (!output_file.empty()) {
-        processor.writeOutput(output_file);
-      }
+
+      // Use input filename with .out suffix if no output specified
+      std::string final_output =
+          output_file.empty() ? input_file + ".out" : output_file;
+      processor.writeOutput(final_output);
     }
   } catch (const std::exception &e) {
     std::cerr << "Error: " << e.what() << std::endl;

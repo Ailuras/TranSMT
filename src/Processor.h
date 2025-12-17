@@ -2,19 +2,17 @@
  * @file Processor.h
  * @brief Main processor header
  *
- * Main processing loop with three phases:
- * 1. Preprocess: Atom recognition, rewriting, simplification
- * 2. Boolean: CNF conversion, propagation, true literal identification
- * 3. Theory: Lemma generation via LemmaRegistry
+ * Two-phase processing loop:
+ * 1. Preprocess: Atom collection, rewriting, CNF, SAT processing, rebuild
+ * 2. Theory: Lemma generation and assertion
  */
 
 #ifndef REGSPLIT_PROCESSOR_H
 #define REGSPLIT_PROCESSOR_H
 
 #include "Context.h"
-#include "bool/BoolProcessor.h"
 #include "lemma/LemmaRegistry.h"
-#include "preprocess/CharSimplifier.h"
+#include "preprocess/PreprocessManager.h"
 #include <memory>
 #include <string>
 #include <vector>
@@ -24,10 +22,9 @@ namespace REGSplit {
 /**
  * @brief Main class for processing SMT files
  *
- * Three-phase processing:
- * - Preprocess: atom recognition, rewriting, character simplification
- * - Bool Process: CNF conversion, propagation, true literal identification
- * - Theory Process: lemma generation via registry
+ * Two-phase processing:
+ * - Preprocess: atom collection, rewriting, CNF conversion, SAT processing
+ * - Theory Process: lemma generation and direct assertion to formula
  */
 class Processor {
 public:
@@ -42,24 +39,17 @@ private:
   std::string input_file_;
   std::unique_ptr<Context> ctx_;
 
-  // Processors
-  std::unique_ptr<BoolProcessor> bool_processor_;
-  std::unique_ptr<CharSimplifier> char_simplifier_;
+  // Unified preprocessor
+  std::unique_ptr<PreprocessManager> preprocess_manager_;
 
   // Lemma generators via registry
   LemmaRegistry lemma_registry_;
 
-  // Current iteration state
-  std::vector<LitId> true_atoms_;
-  std::vector<bool> atom_status_vec_;
-
   // ==========================================================================
-  // Three-Phase Processing
+  // Two-Phase Processing
   // ==========================================================================
 
-  bool preprocess();
-  bool boolProcess();
-  size_t theoryProcess();
+  size_t theoryProcess(const std::vector<LitId> &true_atoms);
 
   // ==========================================================================
   // Helpers
@@ -67,7 +57,6 @@ private:
 
   void initProcessors();
   void registerRegexAtoms();
-  void updateTrueAtoms();
 
   static constexpr int MAX_ITERATIONS = 4;
 };
