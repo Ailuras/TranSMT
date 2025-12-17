@@ -20,16 +20,22 @@ std::string LengthConstraint::toSMTLIB2() const {
 }
 
 LengthProcessor::LengthProcessor(Context &ctx)
-    : ctx_(ctx) {}
+    : LemmaGenerator(ctx, "Length") {}
 
-size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
-  lemmas_generated_ = 0;
+bool LengthProcessor::shouldProcess(LitId id, NodeRef node) const {
+  return isStrInRe(node);
+}
+
+std::vector<NodeRef>
+LengthProcessor::generate(const std::vector<LitId> &true_atoms) {
+  std::vector<NodeRef> lemmas;
+  lemma_count_ = 0;
 
   using namespace SMTParser;
 
   for (LitId atom_id : true_atoms) {
-    NodeRef node = ctx_.info().getAtom(atom_id);
-    if (!node) {
+    NodeRef node = getAtom(atom_id);
+    if (!node || !shouldProcess(atom_id, node)) {
       continue;
     }
     auto constraints = getLengthConstraints(node);
@@ -39,7 +45,8 @@ size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
         continue;
 
       // Build proper Boolean constraint: (op left_expr right_val)
-      NodeRef right_node = ctx_.parser().mkConstInt(std::stoi(constraint.right_val));
+      NodeRef right_node =
+          ctx_.parser().mkConstInt(std::stoi(constraint.right_val));
       NODE_KIND cmp_kind;
       if (constraint.op == "=") {
         cmp_kind = NODE_KIND::NT_EQ;
@@ -51,17 +58,15 @@ size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
         continue; // Unknown operator
       }
 
-      NodeRef bool_constraint = ctx_.parser().getParser()->mkOper(
-          SortManager::BOOL_SORT, cmp_kind, constraint.left_expr, right_node);
+      NodeRef bool_constraint = ctx_.parser().mkComparison(
+          static_cast<int>(cmp_kind), constraint.left_expr, right_node);
 
-      std::string comment = "length constraint: " + constraint.op;
-      ctx_.info().addLemma(bool_constraint, "length", comment);
-      lemmas_generated_++;
+      lemmas.push_back(bool_constraint);
+      lemma_count_++;
     }
   }
 
-  LOG_INFO("LengthProcessor: Generated ", lemmas_generated_, " length lemmas");
-  return lemmas_generated_;
+  return lemmas;
 }
 
 std::vector<LengthConstraint>
@@ -216,8 +221,8 @@ NodeRef LengthProcessor::getStrLengthExpr(NodeRef str_expr) {
     }
 
     // Use Parser factory method for addition
-    return ctx_.parser().getParser()->mkOper(SortManager::getInt(), NODE_KIND::NT_ADD,
-                          length_parts);
+    return ctx_.parser().mkArithOp(static_cast<int>(NODE_KIND::NT_ADD),
+                                   length_parts);
   }
 
   return nullptr;
@@ -374,14 +379,14 @@ NodeRef LengthProcessor::simplifyArithmetic(NodeRef len_expr, int bias) {
 
   // Use Parser factory methods for proper node creation
   NodeRef bias_node = ctx_.parser().mkConstInt(bias);
-  return ctx_.parser().getParser()->mkOper(SortManager::getInt(), NODE_KIND::NT_SUB, len_expr,
-                        bias_node);
+  return ctx_.parser().mkArithOp(static_cast<int>(NODE_KIND::NT_SUB),
+                                 std::vector<NodeRef>{len_expr, bias_node});
 }
 
 NodeRef LengthProcessor::createStrLen(NodeRef var) {
   using namespace SMTParser;
   // Use Parser factory method for str.len operation
-  return ctx_.parser().getParser()->mkOper(SortManager::getInt(), NODE_KIND::NT_STR_LEN, var);
+  return ctx_.parser().mkStrLen(var);
 }
 
 bool LengthProcessor::hasKleeneStar(NodeRef regex) {

@@ -4,10 +4,11 @@
  */
 
 #include "core/InfoManager.h"
-#include "ast/Comment.h"
-#include "utils/Logger.h"
-#include "ast/Rewriter.h"
+#include "core/ParserWrapper.h"
 #include "kind.h"
+#include "preprocess/Rewriter.h"
+#include "utils/Comment.h"
+#include "utils/Logger.h"
 
 namespace REGSplit {
 
@@ -19,15 +20,20 @@ static std::string stripQuotes(const std::string &str) {
   return str;
 }
 
-InfoManager::InfoManager(SMTParser::Parser &parser) : parser_(parser) {}
+InfoManager::InfoManager(ParserWrapper &parser) : parser_(parser) {}
 
 void InfoManager::loadAssertions() {
-  assertions_ = parser_.getAssertions();
-  LOG_INFO("Loaded ", assertions_.size(), " assertions from parser");
+  // No copy needed - assertions are stored in parser
+  LOG_INFO("Loaded ", parser_.getAssertions().size(),
+           " assertions from parser");
+}
+
+std::vector<NodeRef> InfoManager::getAssertions() const {
+  return parser_.getAssertions();
 }
 
 void InfoManager::loadscanVariables() {
-  auto vars = parser_.getDeclaredVariables();
+  auto vars = parser_.getVariables();
   variables_.reserve(vars.size());
 
   for (auto &var : vars) {
@@ -79,10 +85,16 @@ NodeRef InfoManager::getAtom(LitId id) const {
 }
 
 void InfoManager::replaceAtom(LitId id, NodeRef new_node) {
+  if (id == 0 || !new_node)
+    return;
+
+  // Normalize the new atom (e.g. flatten concats)
+  NodeRef rewritten = Rewriter::rewrite(new_node);
+
   auto it = id_to_atom_.find(id);
   if (it != id_to_atom_.end()) {
-    it->second = new_node;
-    LOG_DEBUG("Replaced Atom(", id, "): ", Comment::toReadable(new_node));
+    it->second = rewritten;
+    LOG_DEBUG("Replaced Atom(", id, "): ", Comment::toReadable(rewritten));
   }
 }
 
@@ -160,7 +172,6 @@ void InfoManager::registerRegexAtom(LitId id, NodeRef node) {
 
   AtomInfo info;
   info.atom_id = id;
-  info.node = node;
   info.vars = extractVars(lhs);
   info.possible_chars = extractChars(rhs);
   info.single_var = (info.vars.size() == 1);

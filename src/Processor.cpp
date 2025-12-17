@@ -1,10 +1,13 @@
 /**
  * @file Processor.cpp
- * @brief Main processor implementation
+ * @brief Main processor implementation with three-phase processing
  */
 
 #include "Processor.h"
-#include "ast/Comment.h"
+#include "lemma/LengthProcessor.h"
+#include "lemma/SplitProcessor.h"
+#include "lemma/SubsumptionProcessor.h"
+#include "utils/Comment.h"
 #include "utils/Logger.h"
 #include <fstream>
 #include <iostream>
@@ -12,7 +15,6 @@
 namespace REGSplit {
 
 Processor::Processor() = default;
-
 Processor::~Processor() = default;
 
 bool Processor::loadFile(const std::string &input_file) {
@@ -33,91 +35,143 @@ bool Processor::loadFile(const std::string &input_file) {
   }
 }
 
+void Processor::initProcessors() {
+  // Boolean and preprocess processors
+  bool_processor_ = std::make_unique<BoolProcessor>(*ctx_);
+  char_simplifier_ = std::make_unique<CharSimplifier>(*ctx_);
+
+  // Register lemma generators
+  lemma_registry_.registerGenerator(std::make_unique<SplitProcessor>(*ctx_));
+  lemma_registry_.registerGenerator(std::make_unique<LengthProcessor>(*ctx_));
+  lemma_registry_.registerGenerator(
+      std::make_unique<SubsumptionProcessor>(*ctx_));
+
+  LOG_INFO("Registered ", lemma_registry_.size(), " lemma generators");
+}
+
 void Processor::process() {
   if (!ctx_ || !ctx_->isValid())
     return;
 
-  // 1. Load data
-  LOG_INFO("Collecting atoms from assertions...");
+  // Initialize data
+  LOG_INFO("Loading data...");
   ctx_->info().loadscanVariables();
   ctx_->info().loadAssertions();
 
-  // Initialize processors with context
-  bool_processor_ = std::make_unique<BoolProcessor>(*ctx_);
-  char_simplifier_ = std::make_unique<CharSimplifier>(*ctx_);
-  split_generator_ = std::make_unique<SplitProcessor>(*ctx_);
-  length_processor_ = std::make_unique<LengthProcessor>(*ctx_);
-  subsumption_processor_ = std::make_unique<SubsumptionProcessor>(*ctx_);
+  // Initialize processors
+  initProcessors();
 
-  // 2. Process initial boolean logic
-  LOG_INFO("Processing boolean logic...");
+  // Initial boolean processing to build CNF structure
+  LOG_INFO("Building CNF structure...");
   bool_processor_->process(ctx_->info().getAssertions());
 
-  // 3. Register regex atoms and collect char info
+  // Register regex atoms for character analysis
   registerRegexAtoms();
 
-  // 4. Main Processing Loop (Simplification only)
+  // ==========================================================================
+  // Main Processing Loop
+  // ==========================================================================
   for (int iteration = 0; iteration < MAX_ITERATIONS; ++iteration) {
     LOG_INFO("=== Iteration ", iteration + 1, " ===");
 
-    // Propagate boolean constraints
-    bool consistent = bool_processor_->propagate();
+    // Phase 1: Preprocessing (atom rewriting, simplification)
+    bool preprocess_changed = preprocess();
+
+    // Phase 2: Boolean processing (propagation, true literal identification)
+    bool consistent = boolProcess();
     if (!consistent) {
-      LOG_INFO("Boolean solver returned UNSAT (conflict)");
+      LOG_INFO("UNSAT detected");
       writeOutput("unsat");
       return;
     }
 
-    // Get current assignment status
-    auto atom_status = bool_processor_->getAtomStatusMap();
-
-    // Prepare optimized data structures
-    size_t max_atom_id = ctx_->info().getAtomCount();
-    std::vector<bool> atom_status_vec(max_atom_id + 2, false);
-
-    for (const auto &[lit, status] : atom_status) {
-      if (status == BoolProcessor::AtomStatus::TRUE) {
-        if (static_cast<size_t>(lit) < atom_status_vec.size()) {
-          atom_status_vec[lit] = true;
-        }
-      }
-    }
-
-    // Character Simplification
-    bool changed = char_simplifier_->simplify(atom_status_vec);
-
-    if (!changed) {
-      LOG_INFO("No changes in iteration ", iteration + 1, ", reached fixpoint");
+    // Check for fixpoint
+    if (!preprocess_changed) {
+      LOG_INFO("Fixpoint reached at iteration ", iteration + 1);
       break;
     }
+  }
 
+  // Sync simplified formula back to parser
+  bool_processor_->syncToParser();
+
+  // Phase 3: Theory processing (lemma generation)
+  LOG_INFO("=== Theory Processing ===");
+  updateTrueAtoms();
+  size_t lemma_count = theoryProcess();
+  LOG_INFO("Generated ", lemma_count, " lemmas total");
+
+  LOG_INFO("Processing complete");
+  writeOutput("unknown");
+}
+
+// =============================================================================
+// Phase 1: Preprocessing
+// =============================================================================
+
+bool Processor::preprocess() {
+  LOG_DEBUG("Phase 1: Preprocessing");
+
+  // Character-based simplification using current atom status
+  bool changed = char_simplifier_->simplify(atom_status_vec_);
+
+  if (changed) {
     LOG_INFO("Simplified ", char_simplifier_->getSimplifiedCount(), " atoms");
   }
 
-  // 5. Sync simplified formula back to Parser
-  bool_processor_->syncToParser();
+  return changed;
+}
 
-  // 6. Generate Lemmas (Once)
-  bool_processor_->propagate();
+// =============================================================================
+// Phase 2: Boolean Processing
+// =============================================================================
+
+bool Processor::boolProcess() {
+  LOG_DEBUG("Phase 2: Boolean Processing");
+
+  // Propagate and check consistency
+  bool consistent = bool_processor_->propagate();
+  if (!consistent) {
+    return false;
+  }
+
+  // Update atom status vector for next iteration
   auto atom_status = bool_processor_->getAtomStatusMap();
-  std::vector<LitId> true_atoms;
+  size_t max_atom_id = ctx_->info().getAtomCount();
+  atom_status_vec_.assign(max_atom_id + 2, false);
+
   for (const auto &[lit, status] : atom_status) {
     if (status == BoolProcessor::AtomStatus::TRUE) {
-      true_atoms.push_back(lit);
+      if (static_cast<size_t>(lit) < atom_status_vec_.size()) {
+        atom_status_vec_[lit] = true;
+      }
     }
   }
 
-  LOG_INFO("Generating lemmas for ", true_atoms.size(), " true atoms");
-  generateLemmas(true_atoms);
+  return true;
+}
 
-  const auto &all_lemmas = ctx_->info().getLemmas();
-  if (!all_lemmas.empty()) {
-    LOG_INFO("Generated ", all_lemmas.size(), " theoretical lemmas");
+// =============================================================================
+// Phase 3: Theory Processing
+// =============================================================================
+
+size_t Processor::theoryProcess() {
+  LOG_DEBUG("Phase 3: Theory Processing");
+
+  // Run all registered lemma generators
+  auto lemmas = lemma_registry_.runAll(true_atoms_);
+
+  // Add all lemmas to InfoManager
+  for (auto &lemma : lemmas) {
+    ctx_->info().addLemma(lemma, "theory");
   }
 
-  LOG_INFO("Processing complete -> SAT (or unknown)");
-  writeOutput("unknown");
+  return lemmas.size();
 }
+
+// =============================================================================
+// Helpers
+// =============================================================================
 
 void Processor::registerRegexAtoms() {
   for (size_t i = 0; i < ctx_->info().getAtomCount(); ++i) {
@@ -129,14 +183,16 @@ void Processor::registerRegexAtoms() {
   }
 }
 
-size_t Processor::generateLemmas(const std::vector<LitId> &true_atoms) {
-  size_t lemma_count = 0;
-
-  lemma_count += split_generator_->generateLemmas(true_atoms);
-  lemma_count += length_processor_->generateLemmas(true_atoms);
-  lemma_count += subsumption_processor_->generateLemmas(true_atoms);
-
-  return lemma_count;
+void Processor::updateTrueAtoms() {
+  true_atoms_.clear();
+  auto atom_status = bool_processor_->getAtomStatusMap();
+  for (const auto &[lit, status] : atom_status) {
+    if (status == BoolProcessor::AtomStatus::TRUE) {
+      true_atoms_.push_back(lit);
+    }
+  }
+  LOG_INFO("Identified ", true_atoms_.size(),
+           " true atoms for theory processing");
 }
 
 void Processor::writeOutput(const std::string &output_file) {
@@ -156,7 +212,7 @@ void Processor::writeOutput(const std::string &output_file) {
   }
   out << "\n";
 
-  for (const auto &assert : ctx_->parser().getParser()->assertions) {
+  for (const auto &assert : ctx_->parser().getAssertions()) {
     out << "; " << Comment::toReadable(assert) << "\n";
     out << "(assert " << SMTParser::dumpSMTLIB2(assert) << ")\n";
   }

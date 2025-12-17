@@ -335,6 +335,33 @@ NodeRef ParserWrapper::mkExpr(const std::string &exprStr) {
   return parser_->mkExpr(exprStr);
 }
 
+NodeRef ParserWrapper::mkComparison(int kind, NodeRef left, NodeRef right) {
+  if (!parser_ || !left || !right)
+    return nullptr;
+
+  using namespace SMTParser;
+
+  // Determine the appropriate sort based on operands
+  SortRef sort = SortManager::BOOL_SORT;
+
+  return parser_->mkOper(sort, static_cast<NODE_KIND>(kind), left, right);
+}
+
+NodeRef ParserWrapper::mkArithOp(int kind, const std::vector<NodeRef> &nodes) {
+  if (!parser_ || nodes.empty())
+    return nullptr;
+
+  if (nodes.size() == 1)
+    return nodes[0];
+
+  using namespace SMTParser;
+
+  // Determine the appropriate sort (INT for arithmetic ops)
+  SortRef sort = SortManager::getInt();
+
+  return parser_->mkOper(sort, static_cast<NODE_KIND>(kind), nodes);
+}
+
 // =============================================================================
 // 3. Assertion Interface
 // =============================================================================
@@ -355,6 +382,13 @@ std::vector<NodeRef> ParserWrapper::getAssertions() const {
   if (!parser_)
     return {};
   return parser_->getAssertions();
+}
+
+void ParserWrapper::replaceAssertions(NodeRef node) {
+  if (!parser_ || !node)
+    return;
+  parser_->assertions.clear();
+  parser_->assertions.push_back(node);
 }
 
 // =============================================================================

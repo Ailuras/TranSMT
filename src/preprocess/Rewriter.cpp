@@ -3,7 +3,7 @@
  * @brief Implementation of expression rewriting/normalization
  */
 
-#include "ast/Rewriter.h"
+#include "preprocess/Rewriter.h"
 #include "utils/Logger.h"
 #include "dag.h"
 #include "kind.h"

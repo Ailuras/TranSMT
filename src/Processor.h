@@ -1,6 +1,11 @@
 /**
  * @file Processor.h
  * @brief Main processor header
+ *
+ * Main processing loop with three phases:
+ * 1. Preprocess: Atom recognition, rewriting, simplification
+ * 2. Boolean: CNF conversion, propagation, true literal identification
+ * 3. Theory: Lemma generation via LemmaRegistry
  */
 
 #ifndef REGSPLIT_PROCESSOR_H
@@ -8,55 +13,61 @@
 
 #include "Context.h"
 #include "bool/BoolProcessor.h"
-#include "lemma/CharSimplifier.h"
-#include "lemma/LengthProcessor.h"
-#include "lemma/SplitProcessor.h"
-#include "lemma/SubsumptionProcessor.h"
+#include "lemma/LemmaRegistry.h"
+#include "preprocess/CharSimplifier.h"
 #include <memory>
 #include <string>
+#include <vector>
 
 namespace REGSplit {
 
 /**
  * @brief Main class for processing SMT files
+ *
+ * Three-phase processing:
+ * - Preprocess: atom recognition, rewriting, character simplification
+ * - Bool Process: CNF conversion, propagation, true literal identification
+ * - Theory Process: lemma generation via registry
  */
 class Processor {
 public:
   Processor();
   ~Processor();
 
-  /**
-   * @brief Load and parse the input SMT file
-   * @return true on success, false on failure
-   */
   bool loadFile(const std::string &input_file);
-
-  /**
-   * @brief Execute the processing pipeline
-   */
   void process();
-
-  /**
-   * @brief Write output SMT file
-   */
   void writeOutput(const std::string &output_file);
 
 private:
   std::string input_file_;
-
-  // Unified context
   std::unique_ptr<Context> ctx_;
 
-  // Processors (initialized after context)
+  // Processors
   std::unique_ptr<BoolProcessor> bool_processor_;
   std::unique_ptr<CharSimplifier> char_simplifier_;
-  std::unique_ptr<SplitProcessor> split_generator_;
-  std::unique_ptr<LengthProcessor> length_processor_;
-  std::unique_ptr<SubsumptionProcessor> subsumption_processor_;
 
-  // Internal methods
-  size_t generateLemmas(const std::vector<LitId> &true_atoms);
+  // Lemma generators via registry
+  LemmaRegistry lemma_registry_;
+
+  // Current iteration state
+  std::vector<LitId> true_atoms_;
+  std::vector<bool> atom_status_vec_;
+
+  // ==========================================================================
+  // Three-Phase Processing
+  // ==========================================================================
+
+  bool preprocess();
+  bool boolProcess();
+  size_t theoryProcess();
+
+  // ==========================================================================
+  // Helpers
+  // ==========================================================================
+
+  void initProcessors();
   void registerRegexAtoms();
+  void updateTrueAtoms();
 
   static constexpr int MAX_ITERATIONS = 4;
 };

@@ -5,13 +5,24 @@
 
 #include "lemma/SplitProcessor.h"
 #include "Context.h"
-#include "utils/Logger.h"
 #include "dag.h"
 #include "kind.h"
+#include "utils/Logger.h"
 
 namespace REGSplit {
 
-SplitProcessor::SplitProcessor(Context &ctx) : ctx_(ctx) {}
+SplitProcessor::SplitProcessor(Context &ctx) : LemmaGenerator(ctx, "Split") {}
+
+bool SplitProcessor::shouldProcess(LitId id, NodeRef node) const {
+  return isStrInRe(node);
+}
+
+void SplitProcessor::addPendingLemma(NodeRef lemma) {
+  if (lemma) {
+    pending_lemmas_.push_back(lemma);
+    lemma_count_++;
+  }
+}
 
 // === Safeguard Function Implementations ===
 
@@ -70,22 +81,20 @@ static bool isSafeStringVar(NodeRef node) {
   return node->isVStr();
 }
 
-size_t SplitProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
-  lemmas_generated_ = 0;
+std::vector<NodeRef>
+SplitProcessor::generate(const std::vector<LitId> &true_atoms) {
+  pending_lemmas_.clear();
+  lemma_count_ = 0;
 
   for (LitId atom_id : true_atoms) {
-    NodeRef node = ctx_.info().getAtom(atom_id);
-    if (!node)
+    NodeRef node = getAtom(atom_id);
+    if (!node || !shouldProcess(atom_id, node))
       continue;
 
     processAtom(atom_id, node);
   }
 
-  if (lemmas_generated_ > 0) {
-    LOG_INFO("SplitProcessor: Generated ", lemmas_generated_, " lemmas");
-  }
-
-  return lemmas_generated_;
+  return pending_lemmas_;
 }
 
 bool SplitProcessor::processAtom(LitId atom_id, NodeRef node) {
@@ -127,9 +136,9 @@ bool SplitProcessor::processAtom(LitId atom_id, NodeRef node) {
   // Generate lemmas for each split
   for (const auto &[left_constraint, right_constraint] : splits) {
     // Add as lemmas: original => (left AND right)
-    ctx_.info().addLemma(left_constraint, "split", "Split left part");
-    ctx_.info().addLemma(right_constraint, "split", "Split right part");
-    lemmas_generated_ += 2;
+    addPendingLemma(left_constraint);
+    addPendingLemma(right_constraint);
+    lemma_count_ += 2;
     LOG_DEBUG("SplitProcessor: Generated split lemma for atom ", atom_id);
   }
 
@@ -149,9 +158,9 @@ bool SplitProcessor::handleUnionDispatch(NodeRef lhs, NodeRef rhs_union) {
 
     if (!splits.empty()) {
       for (const auto &[left, right] : splits) {
-        ctx_.info().addLemma(left, "split", "Union branch split left");
-        ctx_.info().addLemma(right, "split", "Union branch split right");
-        lemmas_generated_ += 2;
+        addPendingLemma(left);
+        addPendingLemma(right);
+        lemma_count_ += 2;
         generated = true;
       }
     }
@@ -571,8 +580,8 @@ bool SplitProcessor::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
               SortManager::BOOL_SORT, NODE_KIND::NT_STR_IN_REG, "str.in_re",
               std::vector<NodeRef>{new_lhs, new_rhs});
 
-          ctx_.info().addLemma(simplified, "split", "Prefix stripped");
-          lemmas_generated_++;
+          addPendingLemma(simplified);
+          lemma_count_++;
           LOG_DEBUG("SplitProcessor: Stripped prefix '", clean_prefix, "'");
           return true;
         } else if (!rhs_prefix.empty() && rhs_prefix != clean_prefix) {
@@ -637,8 +646,8 @@ bool SplitProcessor::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
               SortManager::BOOL_SORT, NODE_KIND::NT_STR_IN_REG, "str.in_re",
               std::vector<NodeRef>{new_lhs, new_rhs});
 
-          ctx_.info().addLemma(simplified, "split", "Suffix stripped");
-          lemmas_generated_++;
+          addPendingLemma(simplified);
+          lemma_count_++;
           LOG_DEBUG("SplitProcessor: Stripped suffix '", clean_suffix, "'");
           return true;
         }
@@ -667,8 +676,9 @@ bool SplitProcessor::detectConflict(NodeRef lhs, NodeRef rhs) {
 
         // Generate false lemma
         auto false_node = std::make_shared<DAGNode>("false");
-        ctx_.info().addLemma(false_node, "conflict", "Character mismatch conflict");
-        lemmas_generated_++;
+        ctx_.info().addLemma(false_node, "conflict",
+                             "Character mismatch conflict");
+        lemma_count_++;
         return true;
       }
     }

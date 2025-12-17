@@ -3,18 +3,16 @@
  * @brief Generates split lemmas based on unique character split points
  */
 
-#ifndef REGSPLIT_THEORY_SPLITPROCESSOR_H
-#define REGSPLIT_THEORY_SPLITPROCESSOR_H
+#ifndef REGSPLIT_LEMMA_SPLITPROCESSOR_H
+#define REGSPLIT_LEMMA_SPLITPROCESSOR_H
 
+#include "lemma/LemmaGenerator.h"
 #include "utils/CharBitSet.h"
-#include "utils/Types.h"
 #include <map>
 #include <optional>
 #include <vector>
 
 namespace REGSplit {
-
-class Context; // Forward declaration
 
 /**
  * @brief Generates split lemmas for regex constraints
@@ -22,25 +20,22 @@ class Context; // Forward declaration
  * For a constraint like: x ++ "a" ++ y in R1 ++ "a" ++ R2
  * where "a" is unique, generates: (x in R1) AND (y in R2)
  */
-class SplitProcessor {
+class SplitProcessor : public LemmaGenerator {
 public:
   explicit SplitProcessor(Context &ctx);
-  ~SplitProcessor() = default;
+  ~SplitProcessor() override = default;
 
-  /**
-   * @brief Generate split lemmas for all TRUE atoms
-   * @param true_atoms Vector of atom IDs assigned TRUE
-   * @return Number of lemmas generated
-   */
-  size_t generateLemmas(const std::vector<LitId> &true_atoms);
+  // LemmaGenerator interface
+  std::vector<NodeRef> generate(const std::vector<LitId> &true_atoms) override;
+  bool shouldProcess(LitId id, NodeRef node) const override;
 
 private:
-  Context &ctx_;
-  size_t lemmas_generated_ = 0;
-
   // Split depth tracking to prevent infinite splitting
   std::map<std::string, int> split_depth_;
   static constexpr int MAX_SPLIT_DEPTH = 2;
+
+  // Internal lemma collection (used during generate())
+  std::vector<NodeRef> pending_lemmas_;
 
   // === Safeguard Functions ===
   bool isOriginalVariable(const std::string &var_name);
@@ -75,8 +70,11 @@ private:
   NodeRef reversePattern(NodeRef expr);
   std::vector<NodeRef> removeMatchedConstant(NodeRef lhs, NodeRef rhs,
                                              int constant_idx);
+
+  // Helper to add lemma to pending list
+  void addPendingLemma(NodeRef lemma);
 };
 
 } // namespace REGSplit
 
-#endif // REGSPLIT_THEORY_SPLITPROCESSOR_H
+#endif // REGSPLIT_LEMMA_SPLITPROCESSOR_H

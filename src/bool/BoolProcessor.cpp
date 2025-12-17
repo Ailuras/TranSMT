@@ -5,9 +5,9 @@
 
 #include "bool/BoolProcessor.h"
 #include "Context.h"
-#include "utils/Logger.h"
 #include "dag.h"
 #include "kind.h"
+#include "utils/Logger.h"
 #include <algorithm>
 
 namespace REGSplit {
@@ -498,14 +498,10 @@ void BoolProcessor::syncToParser() {
 
   NodeRef rebuilt = rebuildFormula();
 
-  // Access parser through InfoManager
-  auto &parser = ctx_.info().getParser();
+  // Replace assertions through ParserWrapper
+  ctx_.parser().replaceAssertions(rebuilt);
 
-  // Clear existing assertions and replace with rebuilt formula
-  parser.assertions.clear();
-  parser.assertions.push_back(rebuilt);
-
-  LOG_INFO("Parser synchronized with ", parser.assertions.size(),
+  LOG_INFO("Parser synchronized with ", ctx_.parser().getAssertions().size(),
            " assertion(s)");
 }
 

@@ -12,10 +12,9 @@
 #ifndef REGSPLIT_INFOMANAGER_H
 #define REGSPLIT_INFOMANAGER_H
 
+#include "dag.h"
 #include "utils/CharBitSet.h"
 #include "utils/Types.h"
-#include "dag.h"
-#include "parser.h"
 #include <memory>
 #include <optional>
 #include <set>
@@ -24,6 +23,8 @@
 #include <vector>
 
 namespace REGSplit {
+
+class ParserWrapper; // Forward declaration
 
 /**
  * @brief Lemma structure
@@ -41,7 +42,6 @@ struct Lemma {
  */
 struct AtomInfo {
   LitId atom_id = 0;
-  NodeRef node;                // The atom node
   std::set<std::string> vars;  // Variables in LHS
   CharBitSet possible_chars;   // Characters possible in RHS regex
   bool single_var = false;     // True if LHS contains exactly one variable
@@ -68,15 +68,15 @@ struct VarCharInfo {
  */
 class InfoManager {
 public:
-  explicit InfoManager(SMTParser::Parser &parser);
+  explicit InfoManager(ParserWrapper &parser);
   ~InfoManager() = default;
 
   // ==========================================================================
   // Parser Access
   // ==========================================================================
 
-  SMTParser::Parser &getParser() { return parser_; }
-  const SMTParser::Parser &getParser() const { return parser_; }
+  ParserWrapper &getParser() { return parser_; }
+  const ParserWrapper &getParser() const { return parser_; }
 
   // ==========================================================================
   // Assertion/Clause Management
@@ -90,7 +90,7 @@ public:
   /**
    * @brief Get all original assertions
    */
-  const std::vector<NodeRef> &getAssertions() const { return assertions_; }
+  std::vector<NodeRef> getAssertions() const;
 
   /**
    * @brief Check if a node is boolean structured (AND/OR/NOT/IMPLIES/etc)
@@ -196,10 +196,9 @@ public:
   void printRegexStatus() const;
 
 private:
-  SMTParser::Parser &parser_;
+  ParserWrapper &parser_;
 
-  // Assertions and lemmas
-  std::vector<NodeRef> assertions_;
+  // Lemmas (assertions stored in parser, no copy needed)
   std::vector<Lemma> lemmas_;
 
   // Variable info

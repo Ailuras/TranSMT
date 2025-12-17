@@ -173,6 +173,23 @@ public:
    */
   NodeRef mkExpr(const std::string &exprStr);
 
+  /**
+   * @brief Create a comparison node (=, <=, <, >=, >)
+   * @param kind Comparison kind (NT_EQ, NT_LE, NT_LT, NT_GE, NT_GT)
+   * @param left Left operand
+   * @param right Right operand
+   * @return Comparison node
+   */
+  NodeRef mkComparison(int kind, NodeRef left, NodeRef right);
+
+  /**
+   * @brief Create an arithmetic operation node (+, -, *, mod, etc.)
+   * @param kind Operation kind (NT_ADD, NT_SUB, NT_MUL, etc.)
+   * @param nodes Operands
+   * @return Arithmetic operation node
+   */
+  NodeRef mkArithOp(int kind, const std::vector<NodeRef> &nodes);
+
   // ==========================================================================
   // 3. Assertion Interface (断言声明接口)
   // ==========================================================================
@@ -196,6 +213,12 @@ public:
    * @return Vector of assertion nodes
    */
   std::vector<NodeRef> getAssertions() const;
+
+  /**
+   * @brief Replace all assertions with a single node
+   * @param node New assertion to replace all existing ones
+   */
+  void replaceAssertions(NodeRef node);
 
   // ==========================================================================
   // 4. Node Inspection Interface (节点检查接口)

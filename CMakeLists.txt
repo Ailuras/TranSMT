@@ -79,10 +79,12 @@ set(REGSPLIT_SOURCES
     src/Processor.cpp
     src/core/InfoManager.cpp
     src/core/ParserWrapper.cpp
-    src/ast/Comment.cpp
-    src/ast/Rewriter.cpp
+    src/utils/Comment.cpp
+    src/preprocess/Rewriter.cpp
+    src/preprocess/CharSimplifier.cpp
     src/bool/BoolProcessor.cpp
-    src/lemma/CharSimplifier.cpp
+    src/lemma/LemmaGenerator.cpp
+    src/lemma/LemmaRegistry.cpp
     src/lemma/SplitProcessor.cpp
     src/lemma/LengthProcessor.cpp
     src/lemma/SubsumptionProcessor.cpp

@@ -3,7 +3,7 @@
  * @brief Implementation of character-based regex simplification
  */
 
-#include "lemma/CharSimplifier.h"
+#include "preprocess/CharSimplifier.h"
 #include "Context.h"
 #include "utils/Logger.h"
 #include "dag.h"

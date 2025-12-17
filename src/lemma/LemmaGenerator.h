@@ -1,0 +1,117 @@
+/**
+ * @file LemmaGenerator.h
+ * @brief Base class for all lemma generators
+ *
+ * Provides unified interface for lemma generation and utility methods
+ * for creating CNF-friendly formulas (e.g., implications as disjunctions).
+ */
+
+#ifndef REGSPLIT_LEMMA_LEMMAGENERATOR_H
+#define REGSPLIT_LEMMA_LEMMAGENERATOR_H
+
+#include "utils/Types.h"
+#include <memory>
+#include <string>
+#include <vector>
+
+namespace REGSplit {
+
+class Context;
+
+/**
+ * @brief Base class for lemma generators
+ *
+ * Subclasses implement generate() to produce lemmas from true atoms.
+ * Utility methods help create CNF-friendly formulas.
+ */
+class LemmaGenerator {
+public:
+  /**
+   * @brief Constructor
+   * @param ctx Reference to Context
+   * @param name Name of the generator (for logging)
+   */
+  explicit LemmaGenerator(Context &ctx, const std::string &name);
+  virtual ~LemmaGenerator() = default;
+
+  // ==========================================================================
+  // Core Interface (must implement)
+  // ==========================================================================
+
+  /**
+   * @brief Generate lemmas for the given true atoms
+   * @param true_atoms Vector of atom IDs currently assigned TRUE
+   * @return Vector of generated lemma formulas
+   */
+  virtual std::vector<NodeRef>
+  generate(const std::vector<LitId> &true_atoms) = 0;
+
+  // ==========================================================================
+  // Optional Overrides
+  // ==========================================================================
+
+  /**
+   * @brief Check if a specific atom should be processed by this generator
+   * @param id Atom ID
+   * @param node The atom node
+   * @return true if this generator should process the atom
+   */
+  virtual bool shouldProcess(LitId id, NodeRef node) const;
+
+  // ==========================================================================
+  // Accessors
+  // ==========================================================================
+
+  const std::string &getName() const { return name_; }
+  size_t getLemmaCount() const { return lemma_count_; }
+
+protected:
+  Context &ctx_;
+  std::string name_;
+  size_t lemma_count_ = 0;
+
+  // ==========================================================================
+  // Utility Methods for Creating Formulas
+  // ==========================================================================
+
+  /**
+   * @brief Create implication as disjunction: premise → conclusion becomes
+   * ¬premise ∨ conclusion This is CNF-friendly and avoids having implications
+   * treated as atoms.
+   */
+  NodeRef mkImplication(NodeRef premise, NodeRef conclusion);
+
+  /**
+   * @brief Create implication from atom IDs: ¬atom1 ∨ atom2
+   */
+  NodeRef mkImplication(LitId premise_id, LitId conclusion_id);
+
+  /**
+   * @brief Create OR of nodes
+   */
+  NodeRef mkOr(const std::vector<NodeRef> &nodes);
+
+  /**
+   * @brief Create AND of nodes
+   */
+  NodeRef mkAnd(const std::vector<NodeRef> &nodes);
+
+  /**
+   * @brief Create NOT of node
+   */
+  NodeRef mkNot(NodeRef node);
+
+  /**
+   * @brief Get atom node by ID
+   */
+  NodeRef getAtom(LitId id) const;
+
+  /**
+   * @brief Check if node is str.in_re atom
+   */
+  bool isStrInRe(NodeRef node) const;
+};
+
+} // namespace REGSplit
+
+#endif // REGSPLIT_LEMMA_LEMMAGENERATOR_H

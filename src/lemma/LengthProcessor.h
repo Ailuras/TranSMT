@@ -6,16 +6,14 @@
  * generates: len(x) >= 4 AND (len(x) - 4) mod 2 == 0
  */
 
-#ifndef REGSPLIT_THEORY_LENGTHPROCESSOR_H
-#define REGSPLIT_THEORY_LENGTHPROCESSOR_H
+#ifndef REGSPLIT_LEMMA_LENGTHPROCESSOR_H
+#define REGSPLIT_LEMMA_LENGTHPROCESSOR_H
 
-#include "utils/Types.h"
+#include "lemma/LemmaGenerator.h"
 #include <string>
 #include <vector>
 
 namespace REGSplit {
-
-class Context; // Forward declaration
 
 /**
  * @brief Represents a length constraint expression
@@ -31,17 +29,14 @@ struct LengthConstraint {
 /**
  * @brief Generates length constraints from regex expressions
  */
-class LengthProcessor {
+class LengthProcessor : public LemmaGenerator {
 public:
   explicit LengthProcessor(Context &ctx);
-  ~LengthProcessor() = default;
+  ~LengthProcessor() override = default;
 
-  /**
-   * @brief Generate length constraint lemmas for all TRUE atoms
-   * @param true_atoms Vector of atom IDs assigned TRUE
-   * @return Number of lemmas generated
-   */
-  size_t generateLemmas(const std::vector<LitId> &true_atoms);
+  // LemmaGenerator interface
+  std::vector<NodeRef> generate(const std::vector<LitId> &true_atoms) override;
+  bool shouldProcess(LitId id, NodeRef node) const override;
 
   /**
    * @brief Get length constraints for a single str.in_re expression
@@ -49,9 +44,6 @@ public:
   std::vector<LengthConstraint> getLengthConstraints(NodeRef node);
 
 private:
-  Context &ctx_;
-  size_t lemmas_generated_ = 0;
-
   NodeRef getStrLengthExpr(NodeRef str_expr);
   int getBiasLengthExpr(NodeRef regex);
   int getBaseLengthExpr(NodeRef regex);
@@ -67,4 +59,4 @@ private:
 
 } // namespace REGSplit
 
-#endif // REGSPLIT_THEORY_LENGTHPROCESSOR_H
+#endif // REGSPLIT_LEMMA_LENGTHPROCESSOR_H

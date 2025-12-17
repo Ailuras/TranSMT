@@ -22,7 +22,7 @@ bool Context::loadFile(const std::string &filename) {
   }
 
   // Initialize InfoManager with parser reference
-  info_ = std::make_unique<InfoManager>(*parser_.getParser());
+  info_ = std::make_unique<InfoManager>(parser_);
 
   LOG_INFO("Context initialized successfully");
   return true;
