@@ -3,8 +3,8 @@
  * @brief Implementation of expression rewriting/normalization
  */
 
-#include "common/Rewriter.h"
-#include "common/Logger.h"
+#include "ast/Rewriter.h"
+#include "utils/Logger.h"
 #include "dag.h"
 #include "kind.h"
 #include <vector>

@@ -3,16 +3,15 @@
  * @brief Implementation of split lemma generation
  */
 
-#include "theory/SplitProcessor.h"
-#include "InfoManager.h"
-#include "common/Logger.h"
+#include "lemma/SplitProcessor.h"
+#include "Context.h"
+#include "utils/Logger.h"
 #include "dag.h"
 #include "kind.h"
 
 namespace REGSplit {
 
-SplitProcessor::SplitProcessor(RegexInfo &regex_info, InfoManager &info)
-    : regex_info_(regex_info), info_(info) {}
+SplitProcessor::SplitProcessor(Context &ctx) : ctx_(ctx) {}
 
 // === Safeguard Function Implementations ===
 
@@ -75,7 +74,7 @@ size_t SplitProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
   lemmas_generated_ = 0;
 
   for (LitId atom_id : true_atoms) {
-    NodeRef node = info_.getAtom(atom_id);
+    NodeRef node = ctx_.info().getAtom(atom_id);
     if (!node)
       continue;
 
@@ -128,8 +127,8 @@ bool SplitProcessor::processAtom(LitId atom_id, NodeRef node) {
   // Generate lemmas for each split
   for (const auto &[left_constraint, right_constraint] : splits) {
     // Add as lemmas: original => (left AND right)
-    info_.addLemma(left_constraint, "split", "Split left part");
-    info_.addLemma(right_constraint, "split", "Split right part");
+    ctx_.info().addLemma(left_constraint, "split", "Split left part");
+    ctx_.info().addLemma(right_constraint, "split", "Split right part");
     lemmas_generated_ += 2;
     LOG_DEBUG("SplitProcessor: Generated split lemma for atom ", atom_id);
   }
@@ -150,8 +149,8 @@ bool SplitProcessor::handleUnionDispatch(NodeRef lhs, NodeRef rhs_union) {
 
     if (!splits.empty()) {
       for (const auto &[left, right] : splits) {
-        info_.addLemma(left, "split", "Union branch split left");
-        info_.addLemma(right, "split", "Union branch split right");
+        ctx_.info().addLemma(left, "split", "Union branch split left");
+        ctx_.info().addLemma(right, "split", "Union branch split right");
         lemmas_generated_ += 2;
         generated = true;
       }
@@ -192,29 +191,33 @@ SplitProcessor::splitConstraint(NodeRef lhs, NodeRef rhs) {
   }
 
   // Find unique characters in LHS
-  std::set<char> unique_chars = getUniqueChars(lhs);
-  if (unique_chars.empty()) {
+  CharBitSet unique_chars = getUniqueChars(lhs);
+  if (unique_chars.none()) {
     return result; // No split possible
   }
 
   // Try each unique char as split point
-  for (char c : unique_chars) {
+  bool split_found = false;
+  unique_chars.forEach([&](char c) {
+    if (split_found)
+      return; // Only need one split point
+
     // Find position in LHS
     int lhs_idx = getUniqueCharIndex(lhs, c);
     if (lhs_idx < 0)
-      continue;
+      return;
 
     // Find corresponding position in RHS
     auto rhs_idx = getRegexSplitPoint(rhs, c);
     if (!rhs_idx)
-      continue; // Can't determine unique position in regex
+      return; // Can't determine unique position in regex
 
     // Split both sides
     auto [lhs_left, lhs_right] = splitConcat(lhs, lhs_idx);
     auto [rhs_left, rhs_right] = splitConcat(rhs, *rhs_idx);
 
     if (!lhs_left || !lhs_right || !rhs_left || !rhs_right)
-      continue;
+      return;
 
     // Create new constraints
     NodeRef left_constraint = std::make_shared<DAGNode>(
@@ -231,18 +234,18 @@ SplitProcessor::splitConstraint(NodeRef lhs, NodeRef rhs) {
     if (!var_name.empty()) {
       incrementSplitDepth(var_name);
     }
-
-    // For now, use first successful split
-    break;
-  }
+    split_found = true;
+  });
 
   return result;
 }
 
-std::map<char, int> SplitProcessor::getParikhImage(NodeRef expr) {
-  std::map<char, int> result;
+// Optimized Parikh Image using stack array
+// Returns false if too many chars to count comfortably (overflow protection not
+// critical for boolean unique check)
+bool SplitProcessor::fillsParikhImage(NodeRef expr, int counts[256]) {
   if (!expr)
-    return result;
+    return true;
 
   using namespace SMTParser;
 
@@ -250,37 +253,35 @@ std::map<char, int> SplitProcessor::getParikhImage(NodeRef expr) {
   if (expr->isCStr()) {
     for (char c : expr->getName()) {
       if (c != '"') { // Skip quotes
-        result[c]++;
+        counts[static_cast<unsigned char>(c)]++;
       }
     }
-    return result;
+    return true;
   }
 
   // str.++ - recurse into children
   if (expr->getKind() == NODE_KIND::NT_STR_CONCAT) {
     for (size_t i = 0; i < expr->getChildrenSize(); ++i) {
-      auto child_counts = getParikhImage(expr->getChild(i));
-      for (const auto &[c, count] : child_counts) {
-        result[c] += count;
-      }
+      if (!fillsParikhImage(expr->getChild(i), counts))
+        return false;
     }
-    return result;
+    return true;
   }
 
-  // Variables contribute nothing to Parikh image (unbounded)
-  // This is where we differ from regex - for strings with variables,
-  // only count the constants
-
-  return result;
+  return true;
 }
 
-std::set<char> SplitProcessor::getUniqueChars(NodeRef lhs) {
-  std::set<char> result;
-  auto parikh = getParikhImage(lhs);
+CharBitSet SplitProcessor::getUniqueChars(NodeRef lhs) {
+  CharBitSet result;
 
-  for (const auto &[c, count] : parikh) {
-    if (count == 1) {
-      result.insert(c);
+  // Use simple int array optimization instead of map
+  int counts[256] = {0};
+
+  if (fillsParikhImage(lhs, counts)) {
+    for (int i = 0; i < 256; ++i) {
+      if (counts[i] == 1) {
+        result.set(static_cast<char>(i));
+      }
     }
   }
 
@@ -570,7 +571,7 @@ bool SplitProcessor::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
               SortManager::BOOL_SORT, NODE_KIND::NT_STR_IN_REG, "str.in_re",
               std::vector<NodeRef>{new_lhs, new_rhs});
 
-          info_.addLemma(simplified, "split", "Prefix stripped");
+          ctx_.info().addLemma(simplified, "split", "Prefix stripped");
           lemmas_generated_++;
           LOG_DEBUG("SplitProcessor: Stripped prefix '", clean_prefix, "'");
           return true;
@@ -636,7 +637,7 @@ bool SplitProcessor::handleConstantPrefix(NodeRef lhs, NodeRef rhs) {
               SortManager::BOOL_SORT, NODE_KIND::NT_STR_IN_REG, "str.in_re",
               std::vector<NodeRef>{new_lhs, new_rhs});
 
-          info_.addLemma(simplified, "split", "Suffix stripped");
+          ctx_.info().addLemma(simplified, "split", "Suffix stripped");
           lemmas_generated_++;
           LOG_DEBUG("SplitProcessor: Stripped suffix '", clean_suffix, "'");
           return true;
@@ -652,19 +653,24 @@ bool SplitProcessor::detectConflict(NodeRef lhs, NodeRef rhs) {
   using namespace SMTParser;
 
   // Detect case where LHS has a constant that cannot appear in RHS
-  auto lhs_parikh = getParikhImage(lhs);
+  int counts[256] = {0};
+  if (!fillsParikhImage(lhs, counts))
+    return false;
 
-  for (const auto &[c, count] : lhs_parikh) {
-    if (count > 0 && !charAppearsInRegex(rhs, c)) {
-      // LHS has char that can't appear in RHS - conflict!
-      LOG_DEBUG("SplitProcessor: Conflict detected - char '", c,
-                "' in LHS but not in RHS");
+  for (int i = 0; i < 256; ++i) {
+    if (counts[i] > 0) {
+      char c = static_cast<char>(i);
+      if (!charAppearsInRegex(rhs, c)) {
+        // LHS has char that can't appear in RHS - conflict!
+        LOG_DEBUG("SplitProcessor: Conflict detected - char '", c,
+                  "' in LHS but not in RHS");
 
-      // Generate false lemma
-      auto false_node = std::make_shared<DAGNode>("false");
-      info_.addLemma(false_node, "conflict", "Character mismatch conflict");
-      lemmas_generated_++;
-      return true;
+        // Generate false lemma
+        auto false_node = std::make_shared<DAGNode>("false");
+        ctx_.info().addLemma(false_node, "conflict", "Character mismatch conflict");
+        lemmas_generated_++;
+        return true;
+      }
     }
   }
 

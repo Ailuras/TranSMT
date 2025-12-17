@@ -6,13 +6,12 @@
 #ifndef REGSPLIT_PROCESSOR_H
 #define REGSPLIT_PROCESSOR_H
 
-#include "InfoManager.h"
+#include "Context.h"
 #include "bool/BoolProcessor.h"
-#include "theory/CharSimplifier.h"
-#include "theory/LengthProcessor.h"
-#include "theory/RegexInfo.h"
-#include "theory/SplitProcessor.h"
-#include "theory/SubsumptionProcessor.h"
+#include "lemma/CharSimplifier.h"
+#include "lemma/LengthProcessor.h"
+#include "lemma/SplitProcessor.h"
+#include "lemma/SubsumptionProcessor.h"
 #include <memory>
 #include <string>
 
@@ -45,24 +44,21 @@ public:
 private:
   std::string input_file_;
 
-  // Components
-  std::unique_ptr<SMTParser::Parser> parser_;
-  std::unique_ptr<InfoManager> info_;
+  // Unified context
+  std::unique_ptr<Context> ctx_;
+
+  // Processors (initialized after context)
   std::unique_ptr<BoolProcessor> bool_processor_;
-  std::unique_ptr<RegexInfo> regex_info_;
   std::unique_ptr<CharSimplifier> char_simplifier_;
   std::unique_ptr<SplitProcessor> split_generator_;
   std::unique_ptr<LengthProcessor> length_processor_;
   std::unique_ptr<SubsumptionProcessor> subsumption_processor_;
 
   // Internal methods
-  void generateLemmas();
-  void registerRegexAtoms(); // Register regex atoms and collect char info
+  size_t generateLemmas(const std::vector<LitId> &true_atoms);
+  void registerRegexAtoms();
 
   static constexpr int MAX_ITERATIONS = 4;
-
-  // Helper to run external solver if needed
-  // bool checkSat();
 };
 
 } // namespace REGSplit

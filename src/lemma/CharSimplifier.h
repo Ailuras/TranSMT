@@ -6,14 +6,13 @@
 #ifndef REGSPLIT_THEORY_CHARSIMPLIFIER_H
 #define REGSPLIT_THEORY_CHARSIMPLIFIER_H
 
-#include "common/Types.h"
-#include "theory/RegexInfo.h"
-#include <set>
-#include <unordered_map>
+#include "utils/CharBitSet.h"
+#include "utils/Types.h"
+#include <vector>
 
 namespace REGSplit {
 
-class InfoManager;
+class Context; // Forward declaration
 
 /**
  * @brief Simplifies regex constraints based on computed allowed characters
@@ -25,15 +24,15 @@ class InfoManager;
  */
 class CharSimplifier {
 public:
-  CharSimplifier(RegexInfo &regex_info, InfoManager &info);
+  explicit CharSimplifier(Context &ctx);
   ~CharSimplifier() = default;
 
   /**
    * @brief Perform character-based simplification
-   * @param atom_status Map of atom ID -> true/false from bool layer
+   * @param atom_status_map Vector mapping atom ID -> status (true/false)
    * @return true if any simplification was made (formula changed)
    */
-  bool simplify(const std::unordered_map<LitId, bool> &atom_status);
+  bool simplify(const std::vector<bool> &atom_status_map);
 
   /**
    * @brief Get the number of atoms simplified in last run
@@ -41,8 +40,7 @@ public:
   size_t getSimplifiedCount() const { return simplified_count_; }
 
 private:
-  RegexInfo &regex_info_;
-  InfoManager &info_;
+  Context &ctx_;
   size_t simplified_count_ = 0;
 
   /**
@@ -51,19 +49,18 @@ private:
    * @param allowed The set of allowed characters
    * @return Simplified regex (may be nullptr if becomes empty/impossible)
    */
-  NodeRef removeTabuChars(NodeRef regex, const std::set<char> &allowed);
+  NodeRef removeTabuChars(NodeRef regex, const CharBitSet &allowed);
 
   /**
    * @brief Optimize a re.range based on allowed chars
-   * @param sort The sort to use for created nodes
    */
-  NodeRef optimizeRange(char start, char end, const std::set<char> &allowed,
+  NodeRef optimizeRange(char start, char end, const CharBitSet &allowed,
                         SortRef sort);
 
   /**
    * @brief Check if a string constant contains only allowed chars
    */
-  bool isAllowed(const std::string &str, const std::set<char> &allowed);
+  bool isAllowed(const std::string &str, const CharBitSet &allowed);
 };
 
 } // namespace REGSplit

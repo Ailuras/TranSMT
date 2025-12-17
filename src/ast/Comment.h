@@ -6,7 +6,7 @@
 #ifndef REGSPLIT_THEORY_COMMENT_H
 #define REGSPLIT_THEORY_COMMENT_H
 
-#include "common/Types.h"
+#include "utils/Types.h"
 #include <string>
 
 namespace REGSplit {

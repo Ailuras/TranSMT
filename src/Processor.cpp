@@ -4,14 +4,14 @@
  */
 
 #include "Processor.h"
-#include "common/Comment.h"
-#include "common/Logger.h"
+#include "ast/Comment.h"
+#include "utils/Logger.h"
 #include <fstream>
 #include <iostream>
 
 namespace REGSplit {
 
-Processor::Processor() { parser_ = std::make_unique<SMTParser::Parser>(); }
+Processor::Processor() = default;
 
 Processor::~Processor() = default;
 
@@ -20,13 +20,12 @@ bool Processor::loadFile(const std::string &input_file) {
   LOG_INFO("Parsing file: ", input_file);
 
   try {
-    parser_->parse(input_file);
+    ctx_ = std::make_unique<Context>();
+    if (!ctx_->loadFile(input_file)) {
+      LOG_ERROR("Failed to load file");
+      return false;
+    }
     LOG_INFO("Parse successful");
-
-    // Initialize managers
-    info_ = std::make_unique<InfoManager>(*parser_);
-    bool_processor_ = std::make_unique<BoolProcessor>(*info_);
-
     return true;
   } catch (const std::exception &e) {
     LOG_ERROR("Parse error: ", e.what());
@@ -35,49 +34,57 @@ bool Processor::loadFile(const std::string &input_file) {
 }
 
 void Processor::process() {
-  if (!info_ || !bool_processor_)
+  if (!ctx_ || !ctx_->isValid())
     return;
 
   // 1. Load data
   LOG_INFO("Collecting atoms from assertions...");
-  info_->loadscanVariables();
-  info_->loadAssertions();
+  ctx_->info().loadscanVariables();
+  ctx_->info().loadAssertions();
 
-  // Initialize regex info and char simplifier
-  regex_info_ = std::make_unique<RegexInfo>();
-  char_simplifier_ = std::make_unique<CharSimplifier>(*regex_info_, *info_);
-  split_generator_ = std::make_unique<SplitProcessor>(*regex_info_, *info_);
-  length_processor_ = std::make_unique<LengthProcessor>(*info_, *parser_);
-  subsumption_processor_ = std::make_unique<SubsumptionProcessor>(*info_);
+  // Initialize processors with context
+  bool_processor_ = std::make_unique<BoolProcessor>(*ctx_);
+  char_simplifier_ = std::make_unique<CharSimplifier>(*ctx_);
+  split_generator_ = std::make_unique<SplitProcessor>(*ctx_);
+  length_processor_ = std::make_unique<LengthProcessor>(*ctx_);
+  subsumption_processor_ = std::make_unique<SubsumptionProcessor>(*ctx_);
 
-  // Main processing loop (iterate until fixpoint or max iterations)
+  // 2. Process initial boolean logic
+  LOG_INFO("Processing boolean logic...");
+  bool_processor_->process(ctx_->info().getAssertions());
+
+  // 3. Register regex atoms and collect char info
+  registerRegexAtoms();
+
+  // 4. Main Processing Loop (Simplification only)
   for (int iteration = 0; iteration < MAX_ITERATIONS; ++iteration) {
     LOG_INFO("=== Iteration ", iteration + 1, " ===");
 
-    // 2. Process boolean logic (this registers atoms in InfoManager)
-    LOG_INFO("Processing boolean logic...");
-    bool_processor_->process(info_->getAssertions());
-
-    // 3. Register regex atoms and collect char info (after atoms are created)
-    registerRegexAtoms();
-
-    // 4. Get atom status map
-    auto atom_status = bool_processor_->getAtomStatusMap();
-    LOG_INFO("Atom status: ", atom_status.size(), " atoms");
-
-    // 5. Character-based simplification
-    // Convert AtomStatus map to bool map
-    std::unordered_map<LitId, bool> status_bool;
-    for (const auto &[id, status] : atom_status) {
-      if (status == BoolProcessor::AtomStatus::TRUE) {
-        status_bool[id] = true;
-      } else if (status == BoolProcessor::AtomStatus::FALSE) {
-        status_bool[id] = false;
-      }
-      // Skip UNKNOWN
+    // Propagate boolean constraints
+    bool consistent = bool_processor_->propagate();
+    if (!consistent) {
+      LOG_INFO("Boolean solver returned UNSAT (conflict)");
+      writeOutput("unsat");
+      return;
     }
 
-    bool changed = char_simplifier_->simplify(status_bool);
+    // Get current assignment status
+    auto atom_status = bool_processor_->getAtomStatusMap();
+
+    // Prepare optimized data structures
+    size_t max_atom_id = ctx_->info().getAtomCount();
+    std::vector<bool> atom_status_vec(max_atom_id + 2, false);
+
+    for (const auto &[lit, status] : atom_status) {
+      if (status == BoolProcessor::AtomStatus::TRUE) {
+        if (static_cast<size_t>(lit) < atom_status_vec.size()) {
+          atom_status_vec[lit] = true;
+        }
+      }
+    }
+
+    // Character Simplification
+    bool changed = char_simplifier_->simplify(atom_status_vec);
 
     if (!changed) {
       LOG_INFO("No changes in iteration ", iteration + 1, ", reached fixpoint");
@@ -87,61 +94,53 @@ void Processor::process() {
     LOG_INFO("Simplified ", char_simplifier_->getSimplifiedCount(), " atoms");
   }
 
-  // 6. Sync simplified formula back to Parser
+  // 5. Sync simplified formula back to Parser
   bool_processor_->syncToParser();
 
-  // 7. Generate Lemmas (Placeholder for now)
-  generateLemmas();
+  // 6. Generate Lemmas (Once)
+  bool_processor_->propagate();
+  auto atom_status = bool_processor_->getAtomStatusMap();
+  std::vector<LitId> true_atoms;
+  for (const auto &[lit, status] : atom_status) {
+    if (status == BoolProcessor::AtomStatus::TRUE) {
+      true_atoms.push_back(lit);
+    }
+  }
 
-  bool_processor_->printStatus();
-  regex_info_->printStatus();
+  LOG_INFO("Generating lemmas for ", true_atoms.size(), " true atoms");
+  generateLemmas(true_atoms);
+
+  const auto &all_lemmas = ctx_->info().getLemmas();
+  if (!all_lemmas.empty()) {
+    LOG_INFO("Generated ", all_lemmas.size(), " theoretical lemmas");
+  }
+
+  LOG_INFO("Processing complete -> SAT (or unknown)");
+  writeOutput("unknown");
 }
 
 void Processor::registerRegexAtoms() {
-  // Register all regex atoms with RegexInfo
-  for (size_t i = 0; i < info_->getAtomCount(); ++i) {
+  for (size_t i = 0; i < ctx_->info().getAtomCount(); ++i) {
     LitId atom_id = static_cast<LitId>(i + 1);
-    NodeRef node = info_->getAtom(atom_id);
+    NodeRef node = ctx_->info().getAtom(atom_id);
     if (node) {
-      regex_info_->registerAtom(atom_id, node);
+      ctx_->info().registerRegexAtom(atom_id, node);
     }
   }
 }
 
-void Processor::generateLemmas() {
-  // Get TRUE atoms from bool processor
-  auto atom_status = bool_processor_->getAtomStatusMap();
+size_t Processor::generateLemmas(const std::vector<LitId> &true_atoms) {
+  size_t lemma_count = 0;
 
-  std::vector<LitId> true_atoms;
-  for (const auto &[id, status] : atom_status) {
-    if (status == BoolProcessor::AtomStatus::TRUE) {
-      true_atoms.push_back(id);
-    }
-  }
+  lemma_count += split_generator_->generateLemmas(true_atoms);
+  lemma_count += length_processor_->generateLemmas(true_atoms);
+  lemma_count += subsumption_processor_->generateLemmas(true_atoms);
 
-  // Generate split lemmas
-  size_t split_count = split_generator_->generateLemmas(true_atoms);
-  LOG_INFO("Generated ", split_count, " split lemmas");
-
-  // Generate length constraint lemmas (after split)
-  size_t length_count = length_processor_->generateLemmas(true_atoms);
-  LOG_INFO("Generated ", length_count, " length lemmas");
-
-  // Generate subsumption lemmas (Kleene star containment)
-  size_t subsumption_count = subsumption_processor_->generateLemmas(true_atoms);
-  LOG_INFO("Generated ", subsumption_count, " subsumption lemmas");
+  return lemma_count;
 }
 
 void Processor::writeOutput(const std::string &output_file) {
   LOG_INFO("Writing output to: ", output_file);
-
-  // For now, just dump the original parser state
-  // In future, we might want to dump assertions + lemmas manually
-
-  // Re-verification of SMT file:
-  // parser_->dumpSMTLIB2(output_file); // This is not available on Parser
-  // directly usually? Let's iterate and write manually or use parser method if
-  // exists.
 
   std::ofstream out(output_file);
   if (!out) {
@@ -149,27 +148,20 @@ void Processor::writeOutput(const std::string &output_file) {
     return;
   }
 
-  // Write header
   out << "; Generated by REG-Split C++\n";
   out << "(set-logic QF_SLIA)\n\n";
 
-  // Write variables
-  for (const auto &var : info_->getVariables()) {
+  for (const auto &var : ctx_->info().getVariables()) {
     out << "(declare-fun " << var.name << " () " << var.sort << ")\n";
   }
   out << "\n";
 
-  // Write simplified assertions from parser (after BoolProcessor sync)
-  for (const auto &assert : parser_->assertions) {
-    // Write readable comment
+  for (const auto &assert : ctx_->parser().getParser()->assertions) {
     out << "; " << Comment::toReadable(assert) << "\n";
     out << "(assert " << SMTParser::dumpSMTLIB2(assert) << ")\n";
   }
 
-  // Write lemmas
-  for (const auto &lemma : info_->getLemmas()) {
-    // Write readable comment (use lemma.comment if provided, otherwise
-    // generate)
+  for (const auto &lemma : ctx_->info().getLemmas()) {
     if (!lemma.comment.empty()) {
       out << "; " << lemma.comment << "\n";
     }

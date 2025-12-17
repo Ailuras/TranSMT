@@ -4,14 +4,15 @@
  */
 
 #include "bool/BoolProcessor.h"
-#include "common/Logger.h"
+#include "Context.h"
+#include "utils/Logger.h"
 #include "dag.h"
 #include "kind.h"
 #include <algorithm>
 
 namespace REGSplit {
 
-BoolProcessor::BoolProcessor(InfoManager &info) : info_(info) {}
+BoolProcessor::BoolProcessor(Context &ctx) : ctx_(ctx) {}
 
 // Helper to check if node is boolean operator
 bool isBoolKind(SMTParser::NODE_KIND k) {
@@ -128,11 +129,11 @@ void BoolProcessor::convertToCNF(NodeRef node,
       if (ck == NODE_KIND::NT_NOT) {
         // NOT atom is allowed
         auto grandchild = child->getChildren()[0];
-        if (info_.isBooleanStruct(grandchild)) {
+        if (ctx_.info().isBooleanStruct(grandchild)) {
           all_literals = false;
           break;
         }
-      } else if (info_.isBooleanStruct(child)) {
+      } else if (ctx_.info().isBooleanStruct(child)) {
         // Nested boolean structure
         all_literals = false;
         break;
@@ -143,10 +144,10 @@ void BoolProcessor::convertToCNF(NodeRef node,
       for (auto &child : node->getChildren()) {
         // Extract literal
         if (child->getKind() == NODE_KIND::NT_NOT) {
-          LitId id = info_.getOrRegisterAtom(child->getChildren()[0]);
+          LitId id = ctx_.info().getOrRegisterAtom(child->getChildren()[0]);
           c.push_back(-id);
         } else {
-          LitId id = info_.getOrRegisterAtom(child);
+          LitId id = ctx_.info().getOrRegisterAtom(child);
           c.push_back(id);
         }
       }
@@ -165,10 +166,10 @@ void BoolProcessor::convertToCNF(NodeRef node,
 
   // Handle negated atom case
   if (kind == NODE_KIND::NT_NOT) {
-    LitId id = info_.getOrRegisterAtom(node->getChildren()[0]);
+    LitId id = ctx_.info().getOrRegisterAtom(node->getChildren()[0]);
     unit.push_back(-id);
   } else {
-    LitId id = info_.getOrRegisterAtom(node);
+    LitId id = ctx_.info().getOrRegisterAtom(node);
     unit.push_back(id);
   }
   out_clauses.push_back(unit);
@@ -196,7 +197,7 @@ void BoolProcessor::addLemma(NodeRef lemma) {
   if (!lemma)
     return;
 
-  info_.addLemma(lemma, "bool-lemma");
+  ctx_.info().addLemma(lemma, "bool-lemma");
 
   // Incremental CNF update: only convert the new lemma
   std::vector<Clause> new_clauses;
@@ -428,7 +429,7 @@ NodeRef BoolProcessor::rebuildFormula() {
       // Unit clause: just the literal (possibly negated atom)
       LitId lit = c[0];
       LitId var = std::abs(lit);
-      NodeRef atom = info_.getAtom(var);
+      NodeRef atom = ctx_.info().getAtom(var);
 
       if (!atom) {
         LOG_WARN("Atom ", var, " not found in InfoManager during rebuild");
@@ -449,7 +450,7 @@ NodeRef BoolProcessor::rebuildFormula() {
       std::vector<NodeRef> literals;
       for (LitId lit : c) {
         LitId var = std::abs(lit);
-        NodeRef atom = info_.getAtom(var);
+        NodeRef atom = ctx_.info().getAtom(var);
 
         if (!atom) {
           LOG_WARN("Atom ", var, " not found during rebuild");
@@ -498,7 +499,7 @@ void BoolProcessor::syncToParser() {
   NodeRef rebuilt = rebuildFormula();
 
   // Access parser through InfoManager
-  auto &parser = info_.getParser();
+  auto &parser = ctx_.info().getParser();
 
   // Clear existing assertions and replace with rebuilt formula
   parser.assertions.clear();
@@ -561,7 +562,7 @@ SatResult BoolProcessor::getValue(NodeRef node) const {
     return SatResult::UNKNOWN;
 
   // Query InfoManager for this atom's ID
-  LitId id = const_cast<InfoManager &>(info_).getOrRegisterAtom(node);
+  LitId id = const_cast<InfoManager &>(ctx_.info()).getOrRegisterAtom(node);
   if (id == 0)
     return SatResult::UNKNOWN;
 

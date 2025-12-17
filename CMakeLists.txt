@@ -75,16 +75,17 @@ file(GLOB_RECURSE REGSPLIT_HEADERS
 # REG-Split sources
 set(REGSPLIT_SOURCES
     src/main.cpp
+    src/Context.cpp
     src/Processor.cpp
-    src/InfoManager.cpp
+    src/core/InfoManager.cpp
+    src/core/ParserWrapper.cpp
+    src/ast/Comment.cpp
+    src/ast/Rewriter.cpp
     src/bool/BoolProcessor.cpp
-    src/common/Comment.cpp
-    src/common/Rewriter.cpp
-    src/theory/RegexInfo.cpp
-    src/theory/CharSimplifier.cpp
-    src/theory/SplitProcessor.cpp
-    src/theory/LengthProcessor.cpp
-    src/theory/SubsumptionProcessor.cpp
+    src/lemma/CharSimplifier.cpp
+    src/lemma/SplitProcessor.cpp
+    src/lemma/LengthProcessor.cpp
+    src/lemma/SubsumptionProcessor.cpp
     ${REGSPLIT_HEADERS}
 )
 

@@ -6,20 +6,21 @@
 #ifndef REGSPLIT_BOOL_BOOLPROCESSOR_H
 #define REGSPLIT_BOOL_BOOLPROCESSOR_H
 
-#include "InfoManager.h"
-#include "common/Types.h"
+#include "utils/Types.h"
 #include <map>
 #include <unordered_map>
 #include <vector>
 
 namespace REGSplit {
 
+class Context; // Forward declaration
+
 /**
  * @brief Manages boolean logic, CNF conversion, and unit propagation
  */
 class BoolProcessor {
 public:
-  explicit BoolProcessor(InfoManager &info);
+  explicit BoolProcessor(Context &ctx);
   ~BoolProcessor() = default;
 
   /**
@@ -46,7 +47,6 @@ public:
 
   /**
    * @brief Remove subsumed clauses
-   * If clause A is subset of clause B, then B is subsumed and can be removed
    * @return number of clauses removed
    */
   size_t removeSubsumed();
@@ -58,37 +58,22 @@ public:
   bool simplify();
 
   /**
-   * @brief Rebuild a DAGNode formula from current CNF clauses and assignments
-   * @return AND of all remaining clauses (after simplification)
+   * @brief Rebuild a DAGNode formula from current CNF clauses
    */
   NodeRef rebuildFormula();
 
   /**
    * @brief Synchronize simplified formula back to Parser
-   * Updates parser.assertions with the rebuilt formula
    */
   void syncToParser();
 
   /**
    * @brief Atom status after boolean processing
    */
-  enum class AtomStatus {
-    TRUE,     // Atom is assigned TRUE
-    FALSE,    // Atom is assigned FALSE (i.e., NOT atom is true)
-    UNKNOWN   // Atom's truth value is undetermined
-  };
+  enum class AtomStatus { TRUE, FALSE, UNKNOWN };
 
   /**
-   * @brief Get the status map of all atoms currently in use
-   * 
-   * Returns a map from LitId to AtomStatus based on:
-   * 1. Current assignment (from unit propagation)
-   * 2. Which atoms still appear in remaining clauses
-   * 
-   * Note: This map is dynamic and should be recomputed after each
-   * process() or addLemma() call.
-   * 
-   * @return Map of LitId -> AtomStatus for all active atoms
+   * @brief Get the status map of all atoms
    */
   std::unordered_map<LitId, AtomStatus> getAtomStatusMap() const;
 
@@ -97,34 +82,17 @@ public:
    */
   SatResult getValue(NodeRef node) const;
 
-  // Debug helper
   void printStatus() const;
 
 private:
-  InfoManager &info_;
+  Context &ctx_;
 
-  // The current set of clauses in the solver
   std::vector<Clause> clauses_;
-
-  // Assignment: LitId -> True/False/Unknown (represented by map presence)
-  // We store assignment for positive literals
   std::unordered_map<LitId, bool> assignment_;
 
-  // Helper methods
-  LitId traverseAndMap(
-      NodeRef node); // Returns LitId for the node (recursively adds clauses via
-                     // Tseitin if needed? Or just Tree traversal?)
-
-  // Since we are doing CDCL-like or just DPLL-like, or just basic CNF.
-  // For simplicity, we assume assertions are already somewhat clause-like or we
-  // do simple recursive conversion. If we want to support arbitrary formulas,
-  // we might need Tseitin transformation. Let's implement a simple recursive
-  // convert-to-CNF.
-
+  LitId traverseAndMap(NodeRef node);
   void convertToCNF(NodeRef node, std::vector<Clause> &out_clauses);
-
-  // For unit prop:
-  std::vector<Clause> watch_list_; // Simplified
+  std::vector<Clause> watch_list_;
 };
 
 } // namespace REGSplit

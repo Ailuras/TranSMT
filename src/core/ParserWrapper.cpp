@@ -1,0 +1,508 @@
+/**
+ * @file ParserWrapper.cpp
+ * @brief Implementation of ParserWrapper class
+ */
+
+#include "core/ParserWrapper.h"
+#include "dag.h"
+#include "kind.h"
+#include "parser.h"
+
+namespace REGSplit {
+
+// =============================================================================
+// Constructors and Destructor
+// =============================================================================
+
+ParserWrapper::ParserWrapper()
+    : parser_(std::make_unique<SMTParser::Parser>()) {}
+
+ParserWrapper::ParserWrapper(const std::string &filename)
+    : parser_(std::make_unique<SMTParser::Parser>()) {
+  parse(filename);
+}
+
+ParserWrapper::ParserWrapper(std::unique_ptr<SMTParser::Parser> parser)
+    : parser_(std::move(parser)) {}
+
+ParserWrapper::~ParserWrapper() = default;
+
+// =============================================================================
+// File Parsing
+// =============================================================================
+
+bool ParserWrapper::parse(const std::string &filename) {
+  if (!parser_)
+    return false;
+  return parser_->parse(filename);
+}
+
+bool ParserWrapper::parseStr(const std::string &constraint) {
+  if (!parser_)
+    return false;
+  return parser_->parseStr(constraint);
+}
+
+// =============================================================================
+// 1. Variable Declaration
+// =============================================================================
+
+NodeRef ParserWrapper::declareStringVar(const std::string &name) {
+  if (!parser_)
+    return nullptr;
+  return parser_->declareVar(name, parser_->mkStrSort());
+}
+
+NodeRef ParserWrapper::declareBoolVar(const std::string &name) {
+  if (!parser_)
+    return nullptr;
+  return parser_->declareVar(name, parser_->mkBoolSort());
+}
+
+NodeRef ParserWrapper::declareIntVar(const std::string &name) {
+  if (!parser_)
+    return nullptr;
+  return parser_->declareVar(name, parser_->mkIntSort());
+}
+
+NodeRef ParserWrapper::declareVar(const std::string &name,
+                                  const std::string &sortStr) {
+  if (!parser_)
+    return nullptr;
+  return parser_->declareVar(name, sortStr);
+}
+
+// =============================================================================
+// 2. Constraint Node Generation
+// =============================================================================
+
+// 2.1 Boolean Constraints
+
+NodeRef ParserWrapper::mkTrue() {
+  if (!parser_)
+    return nullptr;
+  return parser_->mkTrue();
+}
+
+NodeRef ParserWrapper::mkFalse() {
+  if (!parser_)
+    return nullptr;
+  return parser_->mkFalse();
+}
+
+NodeRef ParserWrapper::mkNot(NodeRef node) {
+  if (!parser_ || !node)
+    return nullptr;
+  return parser_->mkNot(node);
+}
+
+NodeRef ParserWrapper::mkAnd(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkAnd(l, r);
+}
+
+NodeRef ParserWrapper::mkAnd(const std::vector<NodeRef> &nodes) {
+  if (!parser_ || nodes.empty())
+    return nullptr;
+  if (nodes.size() == 1)
+    return nodes[0];
+  return parser_->mkAnd(nodes);
+}
+
+NodeRef ParserWrapper::mkOr(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkOr(l, r);
+}
+
+NodeRef ParserWrapper::mkOr(const std::vector<NodeRef> &nodes) {
+  if (!parser_ || nodes.empty())
+    return nullptr;
+  if (nodes.size() == 1)
+    return nodes[0];
+  return parser_->mkOr(nodes);
+}
+
+NodeRef ParserWrapper::mkImplies(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkImplies(l, r);
+}
+
+NodeRef ParserWrapper::mkEq(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkEq(l, r);
+}
+
+NodeRef ParserWrapper::mkDistinct(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkDistinct(l, r);
+}
+
+NodeRef ParserWrapper::mkIte(NodeRef cond, NodeRef thenBranch,
+                             NodeRef elseBranch) {
+  if (!parser_ || !cond || !thenBranch || !elseBranch)
+    return nullptr;
+  return parser_->mkIte(cond, thenBranch, elseBranch);
+}
+
+// 2.2 Regex Constraints
+
+NodeRef ParserWrapper::mkRegStar(NodeRef node) {
+  if (!parser_ || !node)
+    return nullptr;
+  return parser_->mkRegStar(node);
+}
+
+NodeRef ParserWrapper::mkRegPlus(NodeRef node) {
+  if (!parser_ || !node)
+    return nullptr;
+  return parser_->mkRegPlus(node);
+}
+
+NodeRef ParserWrapper::mkRegOpt(NodeRef node) {
+  if (!parser_ || !node)
+    return nullptr;
+  return parser_->mkRegOpt(node);
+}
+
+NodeRef ParserWrapper::mkRegUnion(const std::vector<NodeRef> &nodes) {
+  if (!parser_ || nodes.empty())
+    return nullptr;
+  if (nodes.size() == 1)
+    return nodes[0];
+  return parser_->mkRegUnion(nodes);
+}
+
+NodeRef ParserWrapper::mkRegConcat(const std::vector<NodeRef> &nodes) {
+  if (!parser_ || nodes.empty())
+    return nullptr;
+  if (nodes.size() == 1)
+    return nodes[0];
+  return parser_->mkRegConcat(nodes);
+}
+
+NodeRef ParserWrapper::mkRegRange(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkRegRange(l, r);
+}
+
+NodeRef ParserWrapper::mkStrToReg(NodeRef strNode) {
+  if (!parser_ || !strNode)
+    return nullptr;
+  return parser_->mkStrToReg(strNode);
+}
+
+NodeRef ParserWrapper::mkStrInReg(NodeRef strNode, NodeRef regNode) {
+  if (!parser_ || !strNode || !regNode)
+    return nullptr;
+  return parser_->mkStrInReg(strNode, regNode);
+}
+
+NodeRef ParserWrapper::mkRegAll() {
+  if (!parser_)
+    return nullptr;
+  return parser_->mkRegAll();
+}
+
+NodeRef ParserWrapper::mkRegNone() {
+  if (!parser_)
+    return nullptr;
+  return parser_->mkRegNone();
+}
+
+NodeRef ParserWrapper::mkRegAllChar() {
+  if (!parser_)
+    return nullptr;
+  return parser_->mkRegAllChar();
+}
+
+NodeRef ParserWrapper::mkRegComplement(NodeRef node) {
+  if (!parser_ || !node)
+    return nullptr;
+  return parser_->mkRegComplement(node);
+}
+
+NodeRef ParserWrapper::mkRegInter(const std::vector<NodeRef> &nodes) {
+  if (!parser_ || nodes.empty())
+    return nullptr;
+  if (nodes.size() == 1)
+    return nodes[0];
+  return parser_->mkRegInter(nodes);
+}
+
+// 2.3 String Constraints
+
+NodeRef ParserWrapper::mkStrConcat(const std::vector<NodeRef> &nodes) {
+  if (!parser_ || nodes.empty())
+    return nullptr;
+  if (nodes.size() == 1)
+    return nodes[0];
+  return parser_->mkStrConcat(nodes);
+}
+
+NodeRef ParserWrapper::mkStrLen(NodeRef node) {
+  if (!parser_ || !node)
+    return nullptr;
+  return parser_->mkStrLen(node);
+}
+
+NodeRef ParserWrapper::mkConstStr(const std::string &s) {
+  if (!parser_)
+    return nullptr;
+  return parser_->mkConstStr(s);
+}
+
+// 2.4 Arithmetic Constraints
+
+NodeRef ParserWrapper::mkConstInt(int val) {
+  if (!parser_)
+    return nullptr;
+  return parser_->mkConstInt(val);
+}
+
+NodeRef ParserWrapper::mkConstInt(const std::string &val) {
+  if (!parser_)
+    return nullptr;
+  return parser_->mkConstInt(val);
+}
+
+NodeRef ParserWrapper::mkAdd(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkAdd(l, r);
+}
+
+NodeRef ParserWrapper::mkAdd(const std::vector<NodeRef> &nodes) {
+  if (!parser_ || nodes.empty())
+    return nullptr;
+  if (nodes.size() == 1)
+    return nodes[0];
+  return parser_->mkAdd(nodes);
+}
+
+NodeRef ParserWrapper::mkSub(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkSub(l, r);
+}
+
+NodeRef ParserWrapper::mkMul(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkMul(l, r);
+}
+
+NodeRef ParserWrapper::mkMod(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkMod(l, r);
+}
+
+NodeRef ParserWrapper::mkGt(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkGt(l, r);
+}
+
+NodeRef ParserWrapper::mkGe(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkGe(l, r);
+}
+
+NodeRef ParserWrapper::mkLt(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkLt(l, r);
+}
+
+NodeRef ParserWrapper::mkLe(NodeRef l, NodeRef r) {
+  if (!parser_ || !l || !r)
+    return nullptr;
+  return parser_->mkLe(l, r);
+}
+
+// 2.5 General Interface
+
+NodeRef ParserWrapper::mkExpr(const std::string &exprStr) {
+  if (!parser_)
+    return nullptr;
+  return parser_->mkExpr(exprStr);
+}
+
+// =============================================================================
+// 3. Assertion Interface
+// =============================================================================
+
+bool ParserWrapper::assertNode(NodeRef node) {
+  if (!parser_ || !node)
+    return false;
+  return parser_->assert(node);
+}
+
+bool ParserWrapper::assertStr(const std::string &exprStr) {
+  if (!parser_)
+    return false;
+  return parser_->assert(exprStr);
+}
+
+std::vector<NodeRef> ParserWrapper::getAssertions() const {
+  if (!parser_)
+    return {};
+  return parser_->getAssertions();
+}
+
+// =============================================================================
+// 4. Node Inspection Interface
+// =============================================================================
+
+bool ParserWrapper::isVariable(NodeRef node) const {
+  if (!node)
+    return false;
+  return node->isVar();
+}
+
+bool ParserWrapper::isConstant(NodeRef node) const {
+  if (!node)
+    return false;
+  return node->isConst();
+}
+
+bool ParserWrapper::isAtom(NodeRef node) const {
+  if (!node)
+    return false;
+  // An atom is a theory constraint (not a pure boolean connective)
+  using namespace SMTParser;
+  NODE_KIND kind = node->getKind();
+
+  // Theory atoms include:
+  // - Equality/inequality on non-bool types
+  // - str.in_re
+  // - Arithmetic comparisons
+  // - String operations that return bool
+  switch (kind) {
+  case NODE_KIND::NT_EQ:
+  case NODE_KIND::NT_DISTINCT:
+  case NODE_KIND::NT_LE:
+  case NODE_KIND::NT_LT:
+  case NODE_KIND::NT_GE:
+  case NODE_KIND::NT_GT:
+  case NODE_KIND::NT_STR_IN_REG:
+  case NODE_KIND::NT_STR_CONTAINS:
+  case NODE_KIND::NT_STR_PREFIXOF:
+  case NODE_KIND::NT_STR_SUFFIXOF:
+    return true;
+  default:
+    return false;
+  }
+}
+
+SortRef ParserWrapper::getSort(NodeRef node) const {
+  if (!node)
+    return nullptr;
+  return node->getSort();
+}
+
+std::string ParserWrapper::getSortName(NodeRef node) const {
+  if (!node)
+    return "";
+  auto sort = node->getSort();
+  if (!sort)
+    return "";
+  return sort->toString();
+}
+
+std::string ParserWrapper::toString(NodeRef node) const {
+  if (!node)
+    return "";
+  return SMTParser::dumpSMTLIB2(node);
+}
+
+std::string ParserWrapper::getNodeName(NodeRef node) const {
+  if (!node)
+    return "";
+  return node->getName();
+}
+
+int ParserWrapper::getNodeKind(NodeRef node) const {
+  if (!node)
+    return -1;
+  return static_cast<int>(node->getKind());
+}
+
+std::vector<NodeRef> ParserWrapper::getChildren(NodeRef node) const {
+  if (!node)
+    return {};
+  std::vector<NodeRef> children;
+  for (size_t i = 0; i < node->getChildrenSize(); ++i) {
+    children.push_back(node->getChild(i));
+  }
+  return children;
+}
+
+size_t ParserWrapper::getChildrenCount(NodeRef node) const {
+  if (!node)
+    return 0;
+  return node->getChildrenSize();
+}
+
+NodeRef ParserWrapper::getChild(NodeRef node, size_t index) const {
+  if (!node || index >= node->getChildrenSize())
+    return nullptr;
+  return node->getChild(index);
+}
+
+// =============================================================================
+// 5. Variable Query Interface
+// =============================================================================
+
+NodeRef ParserWrapper::getVariableByName(const std::string &name) {
+  if (!parser_)
+    return nullptr;
+  if (!parser_->isDeclaredVariable(name))
+    return nullptr;
+  return parser_->getVariable(name);
+}
+
+bool ParserWrapper::isDeclaredVariable(const std::string &name) const {
+  if (!parser_)
+    return false;
+  return parser_->isDeclaredVariable(name);
+}
+
+std::vector<NodeRef> ParserWrapper::getVariables() const {
+  if (!parser_)
+    return {};
+  return parser_->getDeclaredVariables();
+}
+
+std::string ParserWrapper::getVariableName(NodeRef node) const {
+  if (!node || !isVariable(node))
+    return "";
+  return node->getName();
+}
+
+std::string ParserWrapper::getVariableSortName(NodeRef node) const {
+  if (!node || !isVariable(node))
+    return "";
+  return getSortName(node);
+}
+
+// =============================================================================
+// 6. Other Utilities
+// =============================================================================
+
+SMTParser::Parser *ParserWrapper::getParser() { return parser_.get(); }
+
+const SMTParser::Parser *ParserWrapper::getParser() const {
+  return parser_.get();
+}
+
+bool ParserWrapper::isValid() const { return parser_ != nullptr; }
+
+} // namespace REGSplit

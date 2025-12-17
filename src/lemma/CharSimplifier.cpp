@@ -3,12 +3,11 @@
  * @brief Implementation of character-based regex simplification
  */
 
-#include "theory/CharSimplifier.h"
-#include "InfoManager.h"
-#include "common/Logger.h"
+#include "lemma/CharSimplifier.h"
+#include "Context.h"
+#include "utils/Logger.h"
 #include "dag.h"
 #include "kind.h"
-#include <algorithm>
 
 namespace REGSplit {
 
@@ -20,46 +19,36 @@ static std::string stripQuotes(const std::string &str) {
   return str;
 }
 
-CharSimplifier::CharSimplifier(RegexInfo &regex_info, InfoManager &info)
-    : regex_info_(regex_info), info_(info) {}
+CharSimplifier::CharSimplifier(Context &ctx) : ctx_(ctx) {}
 
-bool CharSimplifier::simplify(
-    const std::unordered_map<LitId, bool> &atom_status) {
+bool CharSimplifier::simplify(const std::vector<bool> &atom_status_map) {
   simplified_count_ = 0;
   bool changed = false;
 
-  // Step 1: Collect TRUE atoms
-  std::vector<LitId> true_atoms;
-  for (const auto &[id, status] : atom_status) {
-    if (status) {
-      true_atoms.push_back(id);
-    }
-  }
-
   // Step 2: Update variable allowed chars from TRUE atoms
-  regex_info_.updateVarCharsFromTrueAtoms(true_atoms);
+  ctx_.info().updateVarCharsFromTrueAtoms(atom_status_map);
 
   // Step 3: For each variable, simplify its single-var atoms
-  for (size_t i = 0; i < info_.getAtomCount(); ++i) {
+  for (size_t i = 0; i < ctx_.info().getAtomCount(); ++i) {
     LitId atom_id = static_cast<LitId>(i + 1);
 
-    const AtomInfo *atom_info = regex_info_.getAtomInfo(atom_id);
+    const AtomInfo *atom_info = ctx_.info().getAtomInfo(atom_id);
     if (!atom_info || !atom_info->single_var)
       continue;
 
     // Get allowed chars for this variable
-    auto allowed = regex_info_.getVarAllowedChars(atom_info->single_var_name);
+    auto allowed = ctx_.info().getVarAllowedChars(atom_info->single_var_name);
     if (!allowed)
       continue; // Still universal, no simplification possible
 
-    if (allowed->empty()) {
+    if (allowed->none()) {
       LOG_WARN("Variable ", atom_info->single_var_name,
                " has empty allowed chars - UNSAT");
       continue;
     }
 
     // Get current atom node
-    NodeRef current_node = info_.getAtom(atom_id);
+    NodeRef current_node = ctx_.info().getAtom(atom_id);
     if (!current_node)
       continue;
 
@@ -75,19 +64,15 @@ bool CharSimplifier::simplify(
     NodeRef simplified_rhs = removeTabuChars(rhs, *allowed);
 
     if (!simplified_rhs) {
-      // Regex became empty/impossible
       LOG_DEBUG("CharSimplifier: Atom ", atom_id, " simplified to FALSE");
-      // TODO: Handle this case - mark as conflict?
       continue;
     }
 
-    // Check if actually changed (use dumpSMTLIB2 for full comparison)
+    // Check if actually changed
     std::string before = SMTParser::dumpSMTLIB2(rhs);
     std::string after = SMTParser::dumpSMTLIB2(simplified_rhs);
-    LOG_DEBUG("CharSimplifier: Atom ", atom_id, " rhs before='", before,
-              "' after='", after, "'");
     if (before == after) {
-      continue; // No change
+      continue;
     }
 
     // Create new atom with simplified RHS
@@ -95,9 +80,7 @@ bool CharSimplifier::simplify(
         current_node->getSort(), NODE_KIND::NT_STR_IN_REG, "str.in_re",
         std::vector<NodeRef>{lhs, simplified_rhs});
 
-    // Replace in InfoManager
-    // Note: This directly modifies the stored atom
-    info_.replaceAtom(atom_id, new_atom);
+    ctx_.info().replaceAtom(atom_id, new_atom);
 
     simplified_count_++;
     changed = true;
@@ -112,7 +95,7 @@ bool CharSimplifier::simplify(
 }
 
 NodeRef CharSimplifier::removeTabuChars(NodeRef regex,
-                                        const std::set<char> &allowed) {
+                                        const CharBitSet &allowed) {
   if (!regex)
     return nullptr;
 
@@ -123,7 +106,7 @@ NodeRef CharSimplifier::removeTabuChars(NodeRef regex,
   if (regex->isCStr()) {
     const std::string &str = regex->getName();
     if (str.empty())
-      return regex; // Empty string is always allowed
+      return regex;
     if (!isAllowed(str, allowed))
       return nullptr;
     return regex;
@@ -160,9 +143,8 @@ NodeRef CharSimplifier::removeTabuChars(NodeRef regex,
     for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
       NodeRef simplified = removeTabuChars(regex->getChild(i), allowed);
       if (!simplified)
-        return nullptr; // Any part impossible -> whole impossible
+        return nullptr;
 
-      // Skip empty strings in concat
       if (simplified->getKind() == NODE_KIND::NT_STR_TO_REG &&
           simplified->getChildrenSize() > 0 &&
           simplified->getChild(0)->isCStr() &&
@@ -192,7 +174,6 @@ NodeRef CharSimplifier::removeTabuChars(NodeRef regex,
       if (simplified) {
         new_children.push_back(simplified);
       }
-      // Skip nullptr (impossible branches)
     }
 
     if (new_children.empty())
@@ -209,12 +190,10 @@ NodeRef CharSimplifier::removeTabuChars(NodeRef regex,
     NodeRef body = removeTabuChars(regex->getChild(0), allowed);
     if (!body) {
       if (kind == NODE_KIND::NT_REG_STAR) {
-        // re.* of impossible -> empty string
         return std::make_shared<DAGNode>(
             regex->getSort(), NODE_KIND::NT_STR_TO_REG, "str.to_re",
             std::vector<NodeRef>{std::make_shared<DAGNode>("")});
       } else {
-        // re.+ of impossible -> impossible
         return nullptr;
       }
     }
@@ -224,19 +203,16 @@ NodeRef CharSimplifier::removeTabuChars(NodeRef regex,
                                      std::vector<NodeRef>{body});
   }
 
-  // Default: return as-is
   return regex;
 }
 
 NodeRef CharSimplifier::optimizeRange(char start, char end,
-                                      const std::set<char> &allowed,
-                                      SortRef sort) {
+                                      const CharBitSet &allowed, SortRef sort) {
   using namespace SMTParser;
 
-  // Find valid chars in range
   std::vector<char> valid_chars;
   for (char c = start; c <= end; ++c) {
-    if (allowed.count(c)) {
+    if (allowed.test(c)) {
       valid_chars.push_back(c);
     }
   }
@@ -244,7 +220,6 @@ NodeRef CharSimplifier::optimizeRange(char start, char end,
   if (valid_chars.empty())
     return nullptr;
 
-  // Find contiguous ranges
   std::vector<std::pair<char, char>> ranges;
   char range_start = valid_chars[0];
   char range_end = range_start;
@@ -260,18 +235,15 @@ NodeRef CharSimplifier::optimizeRange(char start, char end,
   }
   ranges.emplace_back(range_start, range_end);
 
-  // Build result
   std::vector<NodeRef> union_children;
   for (const auto &[rs, re] : ranges) {
     if (rs == re) {
-      // Single char - use quoted format for string constant
       std::string quoted_char = "\"" + std::string(1, rs) + "\"";
       auto char_node = std::make_shared<DAGNode>(quoted_char);
       union_children.push_back(
           std::make_shared<DAGNode>(sort, NODE_KIND::NT_STR_TO_REG, "str.to_re",
                                     std::vector<NodeRef>{char_node}));
     } else {
-      // Range - use quoted format for string constants
       std::string quoted_start = "\"" + std::string(1, rs) + "\"";
       std::string quoted_end = "\"" + std::string(1, re) + "\"";
       auto start_node = std::make_shared<DAGNode>(quoted_start);
@@ -290,12 +262,11 @@ NodeRef CharSimplifier::optimizeRange(char start, char end,
 }
 
 bool CharSimplifier::isAllowed(const std::string &str,
-                               const std::set<char> &allowed) {
+                               const CharBitSet &allowed) {
   for (char c : str) {
-    // Skip quote characters that may be part of the string representation
     if (c == '"')
       continue;
-    if (!allowed.count(c))
+    if (!allowed.test(c))
       return false;
   }
   return true;

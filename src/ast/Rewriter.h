@@ -6,7 +6,7 @@
 #ifndef REGSPLIT_THEORY_REWRITER_H
 #define REGSPLIT_THEORY_REWRITER_H
 
-#include "common/Types.h"
+#include "utils/Types.h"
 
 namespace REGSplit {
 

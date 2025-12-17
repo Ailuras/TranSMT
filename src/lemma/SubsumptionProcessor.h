@@ -9,20 +9,19 @@
 #ifndef REGSPLIT_THEORY_SUBSUMPTIONPROCESSOR_H
 #define REGSPLIT_THEORY_SUBSUMPTIONPROCESSOR_H
 
-#include "common/Types.h"
-#include <set>
+#include "utils/Types.h"
 #include <vector>
 
 namespace REGSplit {
 
-class InfoManager;
+class Context; // Forward declaration
 
 /**
  * @brief Detects and generates subsumption lemmas between regex constraints
  */
 class SubsumptionProcessor {
 public:
-  SubsumptionProcessor(InfoManager &info);
+  explicit SubsumptionProcessor(Context &ctx);
   ~SubsumptionProcessor() = default;
 
   /**
@@ -33,28 +32,15 @@ public:
   size_t generateLemmas(const std::vector<LitId> &true_atoms);
 
 private:
-  InfoManager &info_;
+  Context &ctx_;
   size_t lemmas_generated_ = 0;
 
   /**
-   * @brief Check if regex is of form (re.* (re.union ...)) - a Kleene star over
-   * union
+   * @brief Check if regex is of form (re.* (re.union ...))
    */
   bool isUnionKleeneStar(NodeRef regex);
 
-  /**
-   * @brief Get characters from a union Kleene star pattern
-   * @return Set of characters in the union
-   */
-  std::set<char> getUnionChars(NodeRef regex);
-
-  /**
-   * @brief Check containment between two union Kleene star patterns
-   * @param regex1 First regex pattern
-   * @param regex2 Second regex pattern
-   * @return {contained, direction}: if direction is true, regex1 ⊆ regex2
-   */
-  std::pair<bool, bool> checkContainment(NodeRef regex1, NodeRef regex2);
+  void generateSubsumptionLemma(LitId smaller_id, LitId larger_id);
 };
 
 } // namespace REGSplit

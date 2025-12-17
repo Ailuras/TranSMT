@@ -4,9 +4,10 @@
  * methods
  */
 
-#include "theory/LengthProcessor.h"
-#include "InfoManager.h"
-#include "common/Logger.h"
+#include "lemma/LengthProcessor.h"
+#include "Context.h"
+#include "core/InfoManager.h"
+#include "utils/Logger.h"
 #include <sstream>
 
 namespace REGSplit {
@@ -18,8 +19,8 @@ std::string LengthConstraint::toSMTLIB2() const {
   return oss.str();
 }
 
-LengthProcessor::LengthProcessor(InfoManager &info, SMTParser::Parser &parser)
-    : info_(info), parser_(parser) {}
+LengthProcessor::LengthProcessor(Context &ctx)
+    : ctx_(ctx) {}
 
 size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
   lemmas_generated_ = 0;
@@ -27,7 +28,7 @@ size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
   using namespace SMTParser;
 
   for (LitId atom_id : true_atoms) {
-    NodeRef node = info_.getAtom(atom_id);
+    NodeRef node = ctx_.info().getAtom(atom_id);
     if (!node) {
       continue;
     }
@@ -38,7 +39,7 @@ size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
         continue;
 
       // Build proper Boolean constraint: (op left_expr right_val)
-      NodeRef right_node = parser_.mkConstInt(std::stoi(constraint.right_val));
+      NodeRef right_node = ctx_.parser().mkConstInt(std::stoi(constraint.right_val));
       NODE_KIND cmp_kind;
       if (constraint.op == "=") {
         cmp_kind = NODE_KIND::NT_EQ;
@@ -50,11 +51,11 @@ size_t LengthProcessor::generateLemmas(const std::vector<LitId> &true_atoms) {
         continue; // Unknown operator
       }
 
-      NodeRef bool_constraint = parser_.mkOper(
+      NodeRef bool_constraint = ctx_.parser().getParser()->mkOper(
           SortManager::BOOL_SORT, cmp_kind, constraint.left_expr, right_node);
 
       std::string comment = "length constraint: " + constraint.op;
-      info_.addLemma(bool_constraint, "length", comment);
+      ctx_.info().addLemma(bool_constraint, "length", comment);
       lemmas_generated_++;
     }
   }
@@ -124,11 +125,17 @@ LengthProcessor::getLengthConstraints(NodeRef node) {
   ge_constraint.right_val = "0";
   result.push_back(ge_constraint);
 
-  // Case 3: If base > 1, add modular constraint
+  // Case 3: Modulo constraints disabled due to soundness issues
+  // When multiple regex constraints apply to the same string, they may generate
+  // conflicting modulo constraints (e.g., len≡0 mod 2 and len≡1 mod 2)
+  // This makes the formula unsat even though the original regex constraints are
+  // sat
+  // TODO: Research safer length approximation techniques
+  /*
   if (base > 1) {
     // Create mod node with explicit "mod" name (SMTParser uses "%" which is
     // wrong)
-    NodeRef base_node = parser_.mkConstInt(base);
+    NodeRef base_node = ctx_.parser().mkConstInt(base);
     NodeRef mod_expr = std::make_shared<DAGNode>(
         SortManager::INT_SORT, NODE_KIND::NT_MOD, "mod",
         std::vector<NodeRef>{simplified, base_node});
@@ -139,6 +146,7 @@ LengthProcessor::getLengthConstraints(NodeRef node) {
     mod_constraint.right_val = "0";
     result.push_back(mod_constraint);
   }
+  */
 
   return result;
 }
@@ -179,7 +187,7 @@ NodeRef LengthProcessor::getStrLengthExpr(NodeRef str_expr) {
         len++;
     }
     // Use Parser factory method for integer constant
-    return parser_.mkConstInt(len);
+    return ctx_.parser().mkConstInt(len);
   }
 
   // String variable: return str.len(var)
@@ -208,7 +216,7 @@ NodeRef LengthProcessor::getStrLengthExpr(NodeRef str_expr) {
     }
 
     // Use Parser factory method for addition
-    return parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_ADD,
+    return ctx_.parser().getParser()->mkOper(SortManager::getInt(), NODE_KIND::NT_ADD,
                           length_parts);
   }
 
@@ -365,15 +373,15 @@ NodeRef LengthProcessor::simplifyArithmetic(NodeRef len_expr, int bias) {
   }
 
   // Use Parser factory methods for proper node creation
-  NodeRef bias_node = parser_.mkConstInt(bias);
-  return parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_SUB, len_expr,
+  NodeRef bias_node = ctx_.parser().mkConstInt(bias);
+  return ctx_.parser().getParser()->mkOper(SortManager::getInt(), NODE_KIND::NT_SUB, len_expr,
                         bias_node);
 }
 
 NodeRef LengthProcessor::createStrLen(NodeRef var) {
   using namespace SMTParser;
   // Use Parser factory method for str.len operation
-  return parser_.mkOper(SortManager::getInt(), NODE_KIND::NT_STR_LEN, var);
+  return ctx_.parser().getParser()->mkOper(SortManager::getInt(), NODE_KIND::NT_STR_LEN, var);
 }
 
 bool LengthProcessor::hasKleeneStar(NodeRef regex) {
