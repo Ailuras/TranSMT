@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Batch wrapper around src/REG-Split.py.
+"""Batch wrapper around REG-Split converters.
 
 Supports converting a single file or mirroring a directory tree, with
 per-file timeout control and a short success/failure summary.
@@ -13,10 +13,12 @@ import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
+import shutil
 from typing import Iterable, List, Sequence
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-PREPROCESS_PATH = REPO_ROOT / "build" / "REG-Split"
+CPP_PREPROCESS_PATH = REPO_ROOT / "build" / "REG-Split"
+PY_PREPROCESS_PATH = REPO_ROOT / "python" / "REG-Split.py"
 
 
 @dataclass
@@ -30,13 +32,24 @@ class ProcessResult:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run C++ regsplit on a file or directory of files."
+        description="Run REG-Split (C++ or Python) on a file or directory of files."
     )
     parser.add_argument("input_path", type=Path, help="待转换的文件或文件夹。")
     parser.add_argument(
         "output_path",
         type=Path,
         help="输出文件或文件夹。目录输入时会镜像原有相对路径。",
+    )
+    parser.add_argument(
+        "--version",
+        choices=("cplus", "python"),
+        default="cplus",
+        help="选择转化器版本：cplus（默认）或 python。",
+    )
+    parser.add_argument(
+        "--clear",
+        action="store_true",
+        help="处理前清空输出路径（文件则删除，目录则递归删除）。",
     )
     parser.add_argument(
         "--timeout",
@@ -96,15 +109,19 @@ def run_preprocess(
     timeout: int,
     tree: bool,
     log_level: int | None,
+    version: str,
+    converter_path: Path,
 ) -> ProcessResult:
     start = time.time()
     try:
         output_file.parent.mkdir(parents=True, exist_ok=True)
-        # C++ binary usage: regsplit <input> [output] [options]
-        # REPO_ROOT is usually correct CWD if invoking binary with relative or absolute paths.
-        
-        # Ensure binary is executable (chmod +x) logic is assumed done by build.
-        cmd: list[str] = [str(PREPROCESS_PATH), str(input_file), str(output_file)]
+        # Converter usage:
+        # - C++ binary: regsplit <input> [output] [options]
+        # - Python script: python REG-Split.py <input> [output] [options]
+        if version == "python":
+            cmd: list[str] = [sys.executable, str(converter_path), str(input_file), str(output_file)]
+        else:
+            cmd = [str(converter_path), str(input_file), str(output_file)]
         if log_level is not None:
             cmd.extend(["-l", str(log_level)])
         if tree:
@@ -151,13 +168,30 @@ def main() -> None:
     if args.timeout <= 0:
         print("error: --timeout must be positive seconds", file=sys.stderr)
         sys.exit(1)
-    if not PREPROCESS_PATH.exists():
-        print(f"error: preprocess script not found: {PREPROCESS_PATH}", file=sys.stderr)
+    if args.version == "python":
+        converter_path = PY_PREPROCESS_PATH
+    else:
+        converter_path = CPP_PREPROCESS_PATH
+    if not converter_path.exists():
+        print(f"error: converter not found: {converter_path}", file=sys.stderr)
         sys.exit(1)
 
     if input_path.is_dir() and output_path.exists() and output_path.is_file():
         print("error: output_path is a file while input_path is a directory; please provide a directory path.", file=sys.stderr)
         sys.exit(1)
+
+    if args.clear and output_path.exists():
+        if input_path.exists() and input_path.resolve() == output_path.resolve():
+            print("error: --clear would remove the input path; use a different output_path.", file=sys.stderr)
+            sys.exit(1)
+        try:
+            if output_path.is_dir():
+                shutil.rmtree(output_path)
+            else:
+                output_path.unlink()
+        except Exception as exc:  # noqa: BLE001 - surface unexpected errors
+            print(f"error: failed to clear output_path {output_path}: {exc}", file=sys.stderr)
+            sys.exit(1)
 
     if input_path.is_dir():
         output_path.mkdir(parents=True, exist_ok=True)
@@ -178,7 +212,15 @@ def main() -> None:
         if args.verbose:
             print(f"[{idx}/{total}] {file_path} -> {target_path}")
         try:
-            result = run_preprocess(file_path, target_path, args.timeout, args.tree, args.log_level)
+            result = run_preprocess(
+                file_path,
+                target_path,
+                args.timeout,
+                args.tree,
+                args.log_level,
+                args.version,
+                converter_path,
+            )
         except Exception as exc:  # noqa: BLE001 - defensive: keep batch running
             result = ProcessResult(file_path, target_path, False, time.time() - start, str(exc))
         if not result.ok and result.reason:

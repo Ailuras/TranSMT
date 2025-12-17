@@ -54,14 +54,24 @@ def parse_args() -> argparse.Namespace:
     )
     structure_group = parser.add_mutually_exclusive_group()
     structure_group.add_argument(
+        "--keep-structure",
+        action="store_true",
+        help="保持原始目录结构（默认）。",
+    )
+    structure_group.add_argument(
         "--flatten",
         action="store_true",
         help="不保持原始目录结构，目标文件名将重命名为 suite+category+filename。",
     )
     parser.add_argument(
-        "--clear-output",
+        "--clear",
         action="store_true",
         help="复制前清空输出目录（默认不清空，存在则覆盖）。",
+    )
+    parser.add_argument(
+        "--prune",
+        action="store_true",
+        help="在原路径中删除不匹配的文件（--output 失效）。",
     )
     parser.add_argument(
         "--dry-run",
@@ -126,7 +136,8 @@ def collect_file_paths(
     label_filter: Optional[str],
     target_result: Optional[str],
     solver_groups: Sequence[Tuple[str, ...]],
-) -> tuple[List[CollectedFile], List[str]]:
+    include_all: bool = False,
+) -> tuple[List[CollectedFile], List[str], Optional[List[CollectedFile]]]:
     workbook = load_workbook(xlsx_file, read_only=True, data_only=True)
     try:
         if "Results" not in workbook.sheetnames:
@@ -183,6 +194,7 @@ def collect_file_paths(
             )
 
         file_records: Dict[Path, CollectedFile] = {}
+        all_records: Optional[Dict[Path, CollectedFile]] = {} if include_all else None
         for row in worksheet.iter_rows(min_row=2):
             path_cell = row[path_col - 1].value
             filename_cell = row[filename_col - 1].value
@@ -211,6 +223,13 @@ def collect_file_paths(
                 continue
             base_path = Path(path_str).expanduser() if path_str else Path()
             source_path = (base_path / filename_str).expanduser()
+            if all_records is not None and source_path not in all_records:
+                all_records[source_path] = CollectedFile(
+                    source=source_path,
+                    suite=str(suite_cell).strip() if suite_cell else "",
+                    category=str(category_cell).strip() if category_cell else "",
+                    filename=Path(filename_str).name,
+                )
             if source_path not in file_records:
                 file_records[source_path] = CollectedFile(
                     source=source_path,
@@ -219,7 +238,11 @@ def collect_file_paths(
                     filename=Path(filename_str).name,
                 )
 
-        return list(file_records.values()), available_solvers
+        return (
+            list(file_records.values()),
+            available_solvers,
+            list(all_records.values()) if all_records is not None else None,
+        )
     finally:
         workbook.close()
 
@@ -301,7 +324,10 @@ def main() -> int:
         print(f"  Solver expression: {args.solvers_expr}")
     if defaulted_timeout:
         print("  Note: --solvers provided without --result，默认按 TIMEOUT 过滤")
-    print(f"  Output directory: {output_dir}")
+    if args.prune:
+        print("  Output directory: (ignored due to --prune)")
+    else:
+        print(f"  Output directory: {output_dir}")
     if args.dry_run:
         print("  Mode: DRY RUN (no files will be copied)")
     print("=" * 60)
@@ -309,30 +335,79 @@ def main() -> int:
 
     keep_structure = args.keep_structure or not args.flatten
 
-    file_records, available_solvers = collect_file_paths(
+    file_records, available_solvers, all_records = collect_file_paths(
         args.xlsx_file,
         args.label,
         target_result,
         solver_groups,
+        include_all=args.prune,
     )
 
     if available_solvers:
         print(f"Available solver columns: {', '.join(available_solvers)}")
     print(f"Matching files found: {len(file_records)}")
-    print(f"  Keep structure: {keep_structure}")
-    print(f"  Clear output first: {args.clear_output}")
+    if args.prune:
+        print("  Prune mode: True")
+    else:
+        print(f"  Keep structure: {keep_structure}")
+        print(f"  Clear output first: {args.clear}")
 
     print()
-    if not file_records:
+    if not file_records and not args.prune:
         print("No files to collect after filtering")
         return 0
+
+    if args.prune:
+        if all_records is None:
+            print("error: prune requested but no records were loaded", file=sys.stderr)
+            return 1
+        keep_set = {record.source for record in file_records}
+        to_delete = [record for record in all_records if record.source not in keep_set]
+        print(f"Pruning {len(to_delete)} file(s)...")
+        deleted = 0
+        missing = 0
+        failed = 0
+        for record in sorted(to_delete, key=lambda x: str(x.source)):
+            source_path = record.source
+            if not source_path.exists():
+                print(f"warning: source file not found: {source_path}", file=sys.stderr)
+                missing += 1
+                continue
+            if source_path.is_dir():
+                print(f"warning: path is a directory, skipping: {source_path}", file=sys.stderr)
+                failed += 1
+                continue
+            if args.dry_run:
+                print(f"would delete: {source_path}")
+                deleted += 1
+                continue
+            try:
+                source_path.unlink()
+                deleted += 1
+            except Exception as exc:
+                print(f"error deleting {source_path}: {exc}", file=sys.stderr)
+                failed += 1
+        print()
+        print("=" * 60)
+        print("Summary:")
+        print(f"  Kept (matched): {len(keep_set)}")
+        if args.dry_run:
+            print(f"  Would delete: {deleted}")
+        else:
+            print(f"  Deleted: {deleted}")
+        if missing > 0:
+            print(f"  Skipped (not found): {missing}")
+        if failed > 0:
+            print(f"  Failed: {failed}")
+        print("=" * 60)
+        return 1 if failed > 0 else 0
 
     print(f"Copying {len(file_records)} file(s)...")
     copied, skipped, failed = copy_files(
         file_records,
         output_dir,
         keep_structure=keep_structure,
-        clear_output=args.clear_output,
+        clear_output=args.clear,
         dry_run=args.dry_run,
     )
     print()
