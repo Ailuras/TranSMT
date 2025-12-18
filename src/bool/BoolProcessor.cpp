@@ -144,10 +144,10 @@ void BoolProcessor::convertToCNF(NodeRef node,
       for (auto &child : node->getChildren()) {
         // Extract literal
         if (child->getKind() == NODE_KIND::NT_NOT) {
-          LitId id = ctx_.info().getOrRegisterAtom(child->getChildren()[0]);
+          auto [id, _] = ctx_.info().registerOrGetAtom(child->getChildren()[0]);
           c.push_back(-id);
         } else {
-          LitId id = ctx_.info().getOrRegisterAtom(child);
+          auto [id, _] = ctx_.info().registerOrGetAtom(child);
           c.push_back(id);
         }
       }
@@ -166,10 +166,10 @@ void BoolProcessor::convertToCNF(NodeRef node,
 
   // Handle negated atom case
   if (kind == NODE_KIND::NT_NOT) {
-    LitId id = ctx_.info().getOrRegisterAtom(node->getChildren()[0]);
+    auto [id, _] = ctx_.info().registerOrGetAtom(node->getChildren()[0]);
     unit.push_back(-id);
   } else {
-    LitId id = ctx_.info().getOrRegisterAtom(node);
+    auto [id, _] = ctx_.info().registerOrGetAtom(node);
     unit.push_back(id);
   }
   out_clauses.push_back(unit);
@@ -558,7 +558,7 @@ SatResult BoolProcessor::getValue(NodeRef node) const {
     return SatResult::UNKNOWN;
 
   // Query InfoManager for this atom's ID
-  LitId id = const_cast<InfoManager &>(ctx_.info()).getOrRegisterAtom(node);
+  auto [id, _] = const_cast<InfoManager &>(ctx_.info()).registerOrGetAtom(node);
   if (id == 0)
     return SatResult::UNKNOWN;
 

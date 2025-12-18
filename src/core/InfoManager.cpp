@@ -46,56 +46,63 @@ void InfoManager::loadscanVariables() {
 }
 
 // =============================================================================
-// Atom Management
+// Atom Management (Refactored for AtomRecord)
 // =============================================================================
 
-LitId InfoManager::getOrRegisterAtom(NodeRef node) {
-  if (!node)
-    return 0;
+std::pair<LitId, bool> InfoManager::registerOrGetAtom(NodeRef rewritten_node) {
+  if (!rewritten_node)
+    return {0, false};
 
-  // Rewrite to canonical form before registering
-  NodeRef canonical = Rewriter::rewrite(node);
-
-  // Check hash map
-  size_t h = canonical->hashCode();
-  auto it = atom_hash_to_id_.find(h);
-  if (it != atom_hash_to_id_.end()) {
-    // Verify hash collision by checking node equality
-    NodeRef existing = id_to_atom_[it->second];
-    if (existing->toString() == canonical->toString()) {
-      return it->second;
-    }
+  // Check if already registered (pointer-based deduplication)
+  auto it = rewritten_to_id_.find(rewritten_node);
+  if (it != rewritten_to_id_.end()) {
+    // Existing atom, mark as not new
+    atoms_[it->second].is_new = false;
+    return {it->second, false};
   }
 
-  // New atom - assign ID
+  // New atom - assign ID and create record
   LitId id = next_atom_id_++;
-  atom_hash_to_id_[h] = id;
-  id_to_atom_[id] = canonical;
 
-  LOG_DEBUG("Registered Atom(", id, "): ", Comment::toReadable(canonical));
-  return id;
+  AtomRecord record;
+  record.id = id;
+  record.node =
+      rewritten_node; // Store original form (same as rewritten in this flow)
+  record.rewritten = rewritten_node;
+  record.is_new = true;
+
+  // Expand atoms_ vector if needed
+  if (static_cast<size_t>(id) >= atoms_.size()) {
+    atoms_.resize(static_cast<size_t>(id) + 1);
+  }
+  atoms_[id] = record;
+  rewritten_to_id_[rewritten_node] = id;
+
+  LOG_DEBUG("Registered Atom(", id,
+            ", new): ", Comment::toReadable(rewritten_node));
+  return {id, true};
+}
+
+const AtomRecord &InfoManager::getAtomRecord(LitId id) const {
+  static const AtomRecord empty_record{};
+  if (id > 0 && static_cast<size_t>(id) < atoms_.size()) {
+    return atoms_[id];
+  }
+  return empty_record;
 }
 
 NodeRef InfoManager::getAtom(LitId id) const {
-  auto it = id_to_atom_.find(id);
-  if (it != id_to_atom_.end()) {
-    return it->second;
+  if (id > 0 && static_cast<size_t>(id) < atoms_.size()) {
+    return atoms_[id].rewritten;
   }
   return nullptr;
 }
 
-void InfoManager::replaceAtom(LitId id, NodeRef new_node) {
-  if (id == 0 || !new_node)
-    return;
-
-  // Normalize the new atom (e.g. flatten concats)
-  NodeRef rewritten = Rewriter::rewrite(new_node);
-
-  auto it = id_to_atom_.find(id);
-  if (it != id_to_atom_.end()) {
-    it->second = rewritten;
-    LOG_DEBUG("Replaced Atom(", id, "): ", Comment::toReadable(rewritten));
+void InfoManager::resetNewFlags() {
+  for (auto &atom : atoms_) {
+    atom.is_new = false;
   }
+  LOG_DEBUG("Reset is_new flags for all atoms");
 }
 
 // =============================================================================

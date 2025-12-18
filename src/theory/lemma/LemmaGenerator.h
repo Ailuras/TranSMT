@@ -39,12 +39,12 @@ public:
   // ==========================================================================
 
   /**
-   * @brief Generate lemmas for the given true atoms
-   * @param true_atoms Vector of atom IDs currently assigned TRUE
+   * @brief Generate lemmas for the given atom results
+   * @param atom_results Vector of AtomResult from preprocessing
    * @return Vector of generated lemma formulas
    */
   virtual std::vector<NodeRef>
-  generate(const std::vector<LitId> &true_atoms) = 0;
+  generate(const std::vector<AtomResult> &atom_results) = 0;
 
   // ==========================================================================
   // Optional Overrides
@@ -52,11 +52,10 @@ public:
 
   /**
    * @brief Check if a specific atom should be processed by this generator
-   * @param id Atom ID
-   * @param node The atom node
+   * @param result The AtomResult with status and is_new flag
    * @return true if this generator should process the atom
    */
-  virtual bool shouldProcess(LitId id, NodeRef node) const;
+  virtual bool shouldProcess(const AtomResult &result) const;
 
   // ==========================================================================
   // Accessors

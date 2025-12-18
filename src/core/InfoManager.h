@@ -37,6 +37,16 @@ struct Lemma {
 };
 
 /**
+ * @brief Atom record with lifecycle tracking
+ */
+struct AtomRecord {
+  LitId id;          // SAT layer ID (permanent, monotonic)
+  NodeRef node;      // Original node
+  NodeRef rewritten; // Canonical rewritten form
+  bool is_new;       // True if registered in current iteration
+};
+
+/**
  * @brief Information about a regex atom (str.in_re constraint)
  * Merged from RegexInfo
  */
@@ -125,24 +135,31 @@ public:
   // ==========================================================================
 
   /**
-   * @brief Get or register an Atom and return its LitId
+   * @brief Register or get an Atom based on its rewritten form
+   * @param rewritten_node Canonical/rewritten node
+   * @return {LitId, is_new} - ID and whether this is a new atom
    */
-  LitId getOrRegisterAtom(NodeRef node);
+  std::pair<LitId, bool> registerOrGetAtom(NodeRef rewritten_node);
 
   /**
-   * @brief Get the Node corresponding to a LitId
+   * @brief Get the AtomRecord for a given LitId
+   */
+  const AtomRecord &getAtomRecord(LitId id) const;
+
+  /**
+   * @brief Get the rewritten node for a given LitId
    */
   NodeRef getAtom(LitId id) const;
 
   /**
-   * @brief Replace an atom with a new node (for simplification)
+   * @brief Reset all is_new flags (call at iteration start)
    */
-  void replaceAtom(LitId id, NodeRef new_node);
+  void resetNewFlags();
 
   /**
    * @brief Get total number of registered atoms
    */
-  size_t getAtomCount() const { return id_to_atom_.size(); }
+  size_t getAtomCount() const { return atoms_.size(); }
 
   // ==========================================================================
   // Regex Atom Info (Merged from RegexInfo)
@@ -204,9 +221,9 @@ private:
   // Variable info
   std::vector<VarInfo> variables_;
 
-  // Atom ID management
-  std::unordered_map<size_t, LitId> atom_hash_to_id_;
-  std::unordered_map<LitId, NodeRef> id_to_atom_;
+  // Atom ID management (refactored for AtomRecord)
+  std::vector<AtomRecord> atoms_; // Indexed by LitId (atoms_[0] unused)
+  std::unordered_map<NodeRef, LitId> rewritten_to_id_; // Canonical node → ID
   LitId next_atom_id_ = 1;
 
   // Regex atom info (merged from RegexInfo)

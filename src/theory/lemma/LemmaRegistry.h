@@ -8,7 +8,7 @@
 #ifndef REGSPLIT_LEMMA_LEMMAREGISTRY_H
 #define REGSPLIT_LEMMA_LEMMAREGISTRY_H
 
-#include "lemma/LemmaGenerator.h"
+#include "theory/lemma/LemmaGenerator.h"
 #include <memory>
 #include <vector>
 
@@ -32,10 +32,10 @@ public:
 
   /**
    * @brief Run all registered generators
-   * @param true_atoms Vector of atom IDs assigned TRUE
+   * @param atom_results Vector of AtomResult from preprocessing
    * @return All generated lemmas from all generators
    */
-  std::vector<NodeRef> runAll(const std::vector<LitId> &true_atoms);
+  std::vector<NodeRef> runAll(const std::vector<AtomResult> &atom_results);
 
   /**
    * @brief Get number of registered generators

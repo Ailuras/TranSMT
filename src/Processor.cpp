@@ -4,9 +4,9 @@
  */
 
 #include "Processor.h"
-#include "lemma/LengthProcessor.h"
-#include "lemma/SplitProcessor.h"
-#include "lemma/SubsumptionProcessor.h"
+#include "theory/lemma/LengthProcessor.h"
+#include "theory/lemma/SplitProcessor.h"
+#include "theory/lemma/SubsumptionProcessor.h"
 #include "utils/Comment.h"
 #include "utils/Logger.h"
 #include <fstream>
@@ -40,13 +40,19 @@ void Processor::initProcessors() {
   // Create unified preprocessor
   preprocess_manager_ = std::make_unique<PreprocessManager>(*ctx_);
 
-  // Register lemma generators
-  lemma_registry_.registerGenerator(std::make_unique<LengthProcessor>(*ctx_));
-  lemma_registry_.registerGenerator(
-      std::make_unique<SubsumptionProcessor>(*ctx_));
-  lemma_registry_.registerGenerator(std::make_unique<SplitProcessor>(*ctx_));
+  // Create theory manager
+  theory_manager_ = std::make_unique<TheoryManager>(*ctx_);
 
-  LOG_INFO("Registered ", lemma_registry_.size(), " lemma generators");
+  // Register lemma generators
+  theory_manager_->registerLemmaGenerator(
+      std::make_unique<LengthProcessor>(*ctx_));
+  theory_manager_->registerLemmaGenerator(
+      std::make_unique<SubsumptionProcessor>(*ctx_));
+  theory_manager_->registerLemmaGenerator(
+      std::make_unique<SplitProcessor>(*ctx_));
+
+  LOG_INFO("Registered ", theory_manager_->getLemmaGeneratorCount(),
+           " lemma generators");
 }
 
 void Processor::registerRegexAtoms() {
@@ -83,18 +89,19 @@ void Processor::process() {
   // ==========================================================================
   for (int iteration = 0; iteration < MAX_ITERATIONS; ++iteration) {
     LOG_INFO("=== Iteration ", iteration + 1, " ===");
+    LOG_INFO("Iteration ", iteration + 1, " start");
 
-    // Phase 1: Preprocessing (atom collection, rewrite, CNF, SAT, rebuild)
-    std::vector<LitId> true_atoms = preprocess_manager_->process();
+    // Preprocessing phase
+    auto atom_results = preprocess_manager_->process();
 
+    // Check if UNSAT detected
     if (preprocess_manager_->isUnsat()) {
       LOG_INFO("UNSAT detected");
-      writeOutput("unsat");
-      return;
+      break;
     }
 
-    // Phase 2: Theory processing (lemma generation)
-    size_t lemma_count = theoryProcess(true_atoms);
+    // Theory phase: Process atom results through theory manager
+    size_t lemma_count = theoryProcess(atom_results);
 
     // Fixpoint detection: stop if no new lemmas
     if (lemma_count == 0) {
@@ -110,11 +117,11 @@ void Processor::process() {
 // Phase 2: Theory Processing
 // =============================================================================
 
-size_t Processor::theoryProcess(const std::vector<LitId> &true_atoms) {
+size_t Processor::theoryProcess(const std::vector<AtomResult> &atom_results) {
   LOG_DEBUG("Phase 2: Theory Processing");
 
-  // Run all registered lemma generators
-  auto lemmas = lemma_registry_.runAll(true_atoms);
+  // Run theory manager (simplifiers + lemma generators)
+  auto lemmas = theory_manager_->process(atom_results);
 
   // Assert lemmas directly to parser
   for (auto &lemma : lemmas) {

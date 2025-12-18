@@ -6,7 +6,7 @@
 #ifndef REGSPLIT_LEMMA_SPLITPROCESSOR_H
 #define REGSPLIT_LEMMA_SPLITPROCESSOR_H
 
-#include "lemma/LemmaGenerator.h"
+#include "theory/lemma/LemmaGenerator.h"
 #include "utils/CharBitSet.h"
 #include <map>
 #include <optional>
@@ -26,8 +26,8 @@ public:
   ~SplitProcessor() override = default;
 
   // LemmaGenerator interface
-  std::vector<NodeRef> generate(const std::vector<LitId> &true_atoms) override;
-  bool shouldProcess(LitId id, NodeRef node) const override;
+  std::vector<NodeRef> generate(const std::vector<AtomResult> &atom_results) override;
+  bool shouldProcess(const AtomResult &result) const override;
 
 private:
   // Split depth tracking to prevent infinite splitting

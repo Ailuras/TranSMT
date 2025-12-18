@@ -3,7 +3,7 @@
  * @brief Implementation of regex subsumption detection
  */
 
-#include "lemma/SubsumptionProcessor.h"
+#include "theory/lemma/SubsumptionProcessor.h"
 #include "Context.h"
 #include "core/InfoManager.h"
 #include "dag.h"
@@ -16,8 +16,13 @@ namespace REGSplit {
 SubsumptionProcessor::SubsumptionProcessor(Context &ctx)
     : LemmaGenerator(ctx, "Subsumption") {}
 
+bool SubsumptionProcessor::shouldProcess(const AtomResult &result) const {
+  NodeRef node = getAtom(result.id);
+  return isStrInRe(node);
+}
+
 std::vector<NodeRef>
-SubsumptionProcessor::generate(const std::vector<LitId> &true_atoms) {
+SubsumptionProcessor::generate(const std::vector<AtomResult> &atom_results) {
   std::vector<NodeRef> lemmas;
   lemma_count_ = 0;
 
@@ -44,8 +49,8 @@ SubsumptionProcessor::generate(const std::vector<LitId> &true_atoms) {
   // Collect all atoms that are Kleene star over union
   std::vector<std::pair<LitId, NodeRef>> kleene_atoms;
 
-  for (LitId atom_id : true_atoms) {
-    NodeRef node = getAtom(atom_id);
+  for (const auto &result : atom_results) {
+    NodeRef node = getAtom(result.id);
     if (!node) {
       continue;
     }
@@ -58,7 +63,7 @@ SubsumptionProcessor::generate(const std::vector<LitId> &true_atoms) {
 
     NodeRef rhs = node->getChild(1);
     if (isUnionKleeneStar(rhs)) {
-      kleene_atoms.emplace_back(atom_id, rhs);
+      kleene_atoms.emplace_back(result.id, rhs);
     }
   }
 

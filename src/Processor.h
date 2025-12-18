@@ -11,8 +11,8 @@
 #define REGSPLIT_PROCESSOR_H
 
 #include "Context.h"
-#include "lemma/LemmaRegistry.h"
 #include "preprocess/PreprocessManager.h"
+#include "theory/TheoryManager.h"
 #include <memory>
 #include <string>
 #include <vector>
@@ -42,14 +42,14 @@ private:
   // Unified preprocessor
   std::unique_ptr<PreprocessManager> preprocess_manager_;
 
-  // Lemma generators via registry
-  LemmaRegistry lemma_registry_;
+  // Theory manager (simplifiers + lemma generators)
+  std::unique_ptr<TheoryManager> theory_manager_;
 
   // ==========================================================================
   // Two-Phase Processing
   // ==========================================================================
 
-  size_t theoryProcess(const std::vector<LitId> &true_atoms);
+  size_t theoryProcess(const std::vector<AtomResult> &atom_results);
 
   // ==========================================================================
   // Helpers

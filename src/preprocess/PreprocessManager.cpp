@@ -1,48 +1,44 @@
 /**
  * @file PreprocessManager.cpp
- * @brief Implementation of PreprocessManager
+ * @brief Implementation of PreprocessManager (refactored for AtomRecord)
  */
 
 #include "preprocess/PreprocessManager.h"
 #include "Context.h"
 #include "dag.h"
 #include "kind.h"
+#include "preprocess/Rewriter.h"
 #include "utils/Logger.h"
 
 namespace REGSplit {
 
 PreprocessManager::PreprocessManager(Context &ctx)
-    : ctx_(ctx), char_simplifier_(std::make_unique<CharSimplifier>(ctx)),
-      sat_processor_(std::make_unique<SatProcessor>()) {
-  // Reserve index 0 (IDs start from 1)
-  int_to_atom_.push_back(nullptr);
-}
+    : ctx_(ctx), sat_processor_(std::make_unique<SatProcessor>()) {}
 
 void PreprocessManager::reset() {
-  atom_to_int_.clear();
-  int_to_atom_.clear();
-  int_to_atom_.push_back(nullptr); // Reserve index 0
+  collected_atom_ids_.clear();
   is_unsat_ = false;
 }
 
-std::vector<LitId> PreprocessManager::process() {
+std::vector<AtomResult> PreprocessManager::process() {
   LOG_INFO("=== Preprocessing Phase ===");
 
   // Clear previous state
   reset();
 
-  // Step 1: Collect atoms (will also register them)
-  collectAtoms();
-  LOG_INFO("Collected ", int_to_atom_.size() - 1, " atoms");
+  // Reset is_new flags for all atoms at iteration start
+  ctx_.info().resetNewFlags();
 
-  // Step 2: Rewrite/simplify atoms
-  rewriteAtoms();
+  // Step 1: Collect atoms with rewrite-on-collect
+  collectAtomsWithRewrite();
+  LOG_INFO("Collected ", collected_atom_ids_.size(), " atoms (",
+           ctx_.info().getAtomCount(), " total in registry)");
 
-  // Step 3: Build CNF formula
+  // Step 2: Build CNF formula
   auto cnf_clauses = buildCnfFormula();
   LOG_INFO("Generated ", cnf_clauses.size(), " CNF clauses");
 
-  // Step 4: SAT processing
+  // Step 3: SAT processing
   sat_processor_->loadFormula(cnf_clauses);
   bool consistent = sat_processor_->process();
 
@@ -52,24 +48,24 @@ std::vector<LitId> PreprocessManager::process() {
     return {};
   }
 
-  // Step 5: Rebuild assertions
+  // Step 4: Rebuild assertions
   rebuildAssertions();
 
-  // Step 6: Extract true atoms
-  return extractTrueAtoms();
+  // Step 5: Build atom results with SAT status
+  return buildAtomResults();
 }
 
-void PreprocessManager::collectAtoms() {
+void PreprocessManager::collectAtomsWithRewrite() {
   // Get all assertions from parser
   auto assertions = ctx_.parser().getAssertions();
 
-  // Traverse and collect all atoms
+  // Traverse and collect all atoms (rewrite-on-collect)
   for (const auto &assertion : assertions) {
     collectAtomsFromNode(assertion);
   }
 }
 
-// Helper function to recursively collect atoms
+// Helper function to recursively collect atoms with rewrite-on-collect
 void PreprocessManager::collectAtomsFromNode(NodeRef node) {
   if (!node)
     return;
@@ -98,198 +94,104 @@ void PreprocessManager::collectAtomsFromNode(NodeRef node) {
     return;
   }
 
-  // This is an atom - register it
-  getOrCreateAtomId(node);
-}
+  // This is an atom - rewrite and register
+  NodeRef rewritten = Rewriter::rewrite(node);
+  auto [id, is_new] = ctx_.info().registerOrGetAtom(rewritten);
 
-void PreprocessManager::rewriteAtoms() {
-  // Use CharSimplifier to simplify based on allowed characters
-  // For first iteration, this may not change much
-  // The status vector tracks which atoms are true/false/unknown
-
-  std::vector<bool> atom_status(int_to_atom_.size(), false);
-
-  // Get assignment from SAT processor (if any from previous round)
-  auto assignment = sat_processor_->getAssignment();
-  for (const auto &[var, val] : assignment) {
-    if (var > 0 && static_cast<size_t>(var) < atom_status.size()) {
-      atom_status[var] = val;
-    }
+  // Track this atom ID for current iteration
+  if (is_new) {
+    collected_atom_ids_.push_back(id);
   }
-
-  // Run character simplification
-  char_simplifier_->simplify(atom_status);
-}
-
-LitId PreprocessManager::getOrCreateAtomId(NodeRef atom) {
-  if (!atom)
-    return 0;
-
-  // Check if already registered
-  auto it = atom_to_int_.find(atom);
-  if (it != atom_to_int_.end()) {
-    return it->second;
-  }
-
-  // Register new atom
-  LitId new_id = static_cast<LitId>(int_to_atom_.size());
-  atom_to_int_[atom] = new_id;
-  int_to_atom_.push_back(atom);
-
-  // Also register with InfoManager for compatibility
-  ctx_.info().getOrRegisterAtom(atom);
-
-  return new_id;
-}
-
-NodeRef PreprocessManager::getAtomById(LitId id) const {
-  if (id <= 0 || static_cast<size_t>(id) >= int_to_atom_.size()) {
-    return nullptr;
-  }
-  return int_to_atom_[id];
 }
 
 std::vector<Clause> PreprocessManager::buildCnfFormula() {
-  std::vector<Clause> clauses;
+  std::vector<Clause> all_clauses;
 
+  // Get all assertions from parser
   auto assertions = ctx_.parser().getAssertions();
+
+  // Convert each assertion to CNF
   for (const auto &assertion : assertions) {
-    convertToCNF(assertion, clauses);
+    convertToCNF(assertion, all_clauses);
   }
 
-  return clauses;
+  return all_clauses;
 }
 
-// Convert a single formula into a set of clauses (CNF)
 void PreprocessManager::convertToCNF(NodeRef node,
                                      std::vector<Clause> &out_clauses) {
-  using namespace SMTParser;
   if (!node)
     return;
 
+  using namespace SMTParser;
   NODE_KIND kind = node->getKind();
 
-  // 1. Handle True/False constants
+  // Constants
   if (kind == NODE_KIND::NT_CONST_TRUE) {
-    return; // True adds no constraints
+    return; // Tautology - skip
   }
   if (kind == NODE_KIND::NT_CONST_FALSE) {
-    Clause fail_clause; // Empty clause = UNSAT
-    out_clauses.push_back(fail_clause);
+    out_clauses.push_back(Clause{}); // Empty clause = UNSAT
     return;
   }
 
-  // 2. Handle NOT
-  if (kind == NODE_KIND::NT_NOT) {
-    auto child = node->getChildren()[0];
-    NODE_KIND ck = child->getKind();
-
-    // Double negation: NOT (NOT A) -> A
-    if (ck == NODE_KIND::NT_NOT) {
-      convertToCNF(child->getChildren()[0], out_clauses);
-      return;
-    }
-
-    // De Morgan: NOT (A AND B) -> (NOT A) OR (NOT B)
-    if (ck == NODE_KIND::NT_AND) {
-      std::vector<NodeRef> neg_children;
-      for (auto &c : child->getChildren()) {
-        auto neg_child = std::make_shared<DAGNode>(
-            c->getSort(), NODE_KIND::NT_NOT, "not", std::vector<NodeRef>{c});
-        neg_children.push_back(neg_child);
-      }
-      auto or_node = std::make_shared<DAGNode>(
-          child->getSort(), NODE_KIND::NT_OR, "or", neg_children);
-      convertToCNF(or_node, out_clauses);
-      return;
-    }
-
-    // De Morgan: NOT (A OR B) -> (NOT A) AND (NOT B)
-    if (ck == NODE_KIND::NT_OR) {
-      for (auto &c : child->getChildren()) {
-        auto neg_child = std::make_shared<DAGNode>(
-            c->getSort(), NODE_KIND::NT_NOT, "not", std::vector<NodeRef>{c});
-        convertToCNF(neg_child, out_clauses);
-      }
-      return;
-    }
-
-    // NOT (A IMPLIES B) -> A AND (NOT B)
-    if (ck == NODE_KIND::NT_IMPLIES) {
-      auto a = child->getChildren()[0];
-      auto b = child->getChildren()[1];
-      convertToCNF(a, out_clauses);
-      auto not_b = std::make_shared<DAGNode>(b->getSort(), NODE_KIND::NT_NOT,
-                                             "not", std::vector<NodeRef>{b});
-      convertToCNF(not_b, out_clauses);
-      return;
-    }
-  }
-
-  // 3. Handle IMPLIES: (A => B) -> (NOT A) OR B
-  if (kind == NODE_KIND::NT_IMPLIES) {
-    auto a = node->getChildren()[0];
-    auto b = node->getChildren()[1];
-    auto not_a = std::make_shared<DAGNode>(a->getSort(), NODE_KIND::NT_NOT,
-                                           "not", std::vector<NodeRef>{a});
-    auto or_node =
-        std::make_shared<DAGNode>(node->getSort(), NODE_KIND::NT_OR, "or",
-                                  std::vector<NodeRef>{not_a, b});
-    convertToCNF(or_node, out_clauses);
-    return;
-  }
-
-  // 4. Handle AND (Split into multiple clauses)
+  // Conjunction (AND)
   if (kind == NODE_KIND::NT_AND) {
-    for (auto &child : node->getChildren()) {
-      convertToCNF(child, out_clauses);
+    for (size_t i = 0; i < node->getChildrenSize(); ++i) {
+      convertToCNF(node->getChild(i), out_clauses);
     }
     return;
   }
 
-  // 5. Handle OR (A single clause IF all children are literals)
+  // Disjunction (OR)
   if (kind == NODE_KIND::NT_OR) {
-    Clause c;
+    // Only convert if all children are literals or negations
     bool all_literals = true;
-
-    for (auto &child : node->getChildren()) {
-      NODE_KIND ck = child->getKind();
-      if (ck == NODE_KIND::NT_NOT) {
-        auto grandchild = child->getChildren()[0];
-        if (isBoolOperator(static_cast<int>(grandchild->getKind()))) {
-          all_literals = false;
-          break;
-        }
-      } else if (isBoolOperator(static_cast<int>(ck))) {
+    for (size_t i = 0; i < node->getChildrenSize(); ++i) {
+      auto child = node->getChild(i);
+      if (!child->isLeaf() && child->getKind() != NODE_KIND::NT_NOT) {
         all_literals = false;
         break;
       }
     }
 
     if (all_literals) {
+      Clause c;
       for (auto &child : node->getChildren()) {
+        // Extract literal
         if (child->getKind() == NODE_KIND::NT_NOT) {
-          LitId id = getOrCreateAtomId(child->getChildren()[0]);
+          NodeRef atom = child->getChildren()[0];
+          NodeRef rewritten = Rewriter::rewrite(atom);
+          auto [id, _] = ctx_.info().registerOrGetAtom(rewritten);
           c.push_back(-id);
         } else {
-          LitId id = getOrCreateAtomId(child);
+          NodeRef rewritten = Rewriter::rewrite(child);
+          auto [id, _] = ctx_.info().registerOrGetAtom(rewritten);
           c.push_back(id);
         }
       }
       out_clauses.push_back(c);
       return;
     } else {
-      LOG_WARN("Complex OR structure encountered");
+      // Complex OR - would need distribution or Tseitin
+      // For now, treat as warning and fall through
+      LOG_WARN(
+          "Complex OR structure encountered, may not fully convert to CNF");
     }
   }
 
   // Fallback: Treat as Unit Clause (Atom)
   Clause unit;
+
+  // Handle negated atom case
   if (kind == NODE_KIND::NT_NOT) {
-    LitId id = getOrCreateAtomId(node->getChildren()[0]);
+    NodeRef atom = node->getChildren()[0];
+    NodeRef rewritten = Rewriter::rewrite(atom);
+    auto [id, _] = ctx_.info().registerOrGetAtom(rewritten);
     unit.push_back(-id);
   } else {
-    LitId id = getOrCreateAtomId(node);
+    NodeRef rewritten = Rewriter::rewrite(node);
+    auto [id, _] = ctx_.info().registerOrGetAtom(rewritten);
     unit.push_back(id);
   }
   out_clauses.push_back(unit);
@@ -304,111 +206,94 @@ bool PreprocessManager::isBoolOperator(int kind) {
 }
 
 void PreprocessManager::rebuildAssertions() {
-  using namespace SMTParser;
+  // Get simplified clauses from SAT processor
+  auto simplified_clauses = sat_processor_->getClauses();
 
-  const auto &clauses = sat_processor_->getClauses();
-
-  if (clauses.empty()) {
-    // No clauses = formula is trivially satisfied
-    auto true_node = std::make_shared<DAGNode>("true");
-    ctx_.parser().replaceAssertions(true_node);
+  if (simplified_clauses.empty()) {
+    // No clauses - formula is trivially SAT
+    ctx_.parser().replaceAssertions(ctx_.parser().mkTrue());
     return;
   }
 
+  // Convert clauses back to DAG nodes
   std::vector<NodeRef> clause_nodes;
-
-  for (const Clause &c : clauses) {
-    if (c.empty()) {
+  for (const auto &clause : simplified_clauses) {
+    if (clause.empty()) {
       // Empty clause = UNSAT
-      auto false_node = std::make_shared<DAGNode>("false");
-      ctx_.parser().replaceAssertions(false_node);
+      ctx_.parser().replaceAssertions(ctx_.parser().mkFalse());
       return;
     }
 
-    if (c.size() == 1) {
-      // Unit clause
-      LitId lit = c[0];
-      LitId var = std::abs(lit);
-      NodeRef atom = getAtomById(var);
+    std::vector<NodeRef> literals;
+    for (LitId lit : clause) {
+      LitId atom_id = (lit > 0) ? lit : -lit;
+      NodeRef atom = ctx_.info().getAtom(atom_id);
 
       if (!atom) {
-        LOG_WARN("Atom ", var, " not found during rebuild");
+        LOG_WARN("Atom ID ", atom_id, " not found in InfoManager");
         continue;
       }
 
-      if (lit > 0) {
-        clause_nodes.push_back(atom);
+      if (lit < 0) {
+        literals.push_back(ctx_.parser().mkNot(atom));
       } else {
-        auto not_node =
-            std::make_shared<DAGNode>(atom->getSort(), NODE_KIND::NT_NOT, "not",
-                                      std::vector<NodeRef>{atom});
-        clause_nodes.push_back(not_node);
+        literals.push_back(atom);
       }
+    }
+
+    if (literals.size() == 1) {
+      clause_nodes.push_back(literals[0]);
     } else {
-      // Multi-literal clause: create OR
-      std::vector<NodeRef> literals;
-      for (LitId lit : c) {
-        LitId var = std::abs(lit);
-        NodeRef atom = getAtomById(var);
-
-        if (!atom) {
-          LOG_WARN("Atom ", var, " not found during rebuild");
-          continue;
-        }
-
-        if (lit > 0) {
-          literals.push_back(atom);
-        } else {
-          auto not_node =
-              std::make_shared<DAGNode>(atom->getSort(), NODE_KIND::NT_NOT,
-                                        "not", std::vector<NodeRef>{atom});
-          literals.push_back(not_node);
-        }
-      }
-
-      if (literals.size() == 1) {
-        clause_nodes.push_back(literals[0]);
-      } else if (literals.size() > 1) {
-        auto or_node = std::make_shared<DAGNode>(
-            literals[0]->getSort(), NODE_KIND::NT_OR, "or", literals);
-        clause_nodes.push_back(or_node);
-      }
+      clause_nodes.push_back(ctx_.parser().mkOr(literals));
     }
   }
 
-  if (clause_nodes.empty()) {
-    auto true_node = std::make_shared<DAGNode>("true");
-    ctx_.parser().replaceAssertions(true_node);
-    return;
-  }
-
+  // Build final AND node
+  NodeRef final_formula;
   if (clause_nodes.size() == 1) {
-    ctx_.parser().replaceAssertions(clause_nodes[0]);
+    final_formula = clause_nodes[0];
   } else {
-    // Create AND of all clauses
-    auto and_node = std::make_shared<DAGNode>(
-        clause_nodes[0]->getSort(), NODE_KIND::NT_AND, "and", clause_nodes);
-    ctx_.parser().replaceAssertions(and_node);
+    final_formula = ctx_.parser().mkAnd(clause_nodes);
   }
 
+  ctx_.parser().replaceAssertions(final_formula);
   LOG_INFO("Rebuilt assertions with ", clause_nodes.size(), " clauses");
 }
 
-std::vector<LitId> PreprocessManager::extractTrueAtoms() {
-  std::vector<LitId> result;
+std::vector<AtomResult> PreprocessManager::buildAtomResults() {
+  std::vector<AtomResult> results;
 
-  auto true_vars = sat_processor_->getTrueVars();
-  for (LitId var : true_vars) {
-    // Map back using InfoManager's atom ID
-    NodeRef atom = getAtomById(var);
-    if (atom) {
-      LitId info_id = ctx_.info().getOrRegisterAtom(atom);
-      result.push_back(info_id);
+  // Get SAT assignment
+  auto assignment = sat_processor_->getAssignment();
+
+  // Iterate through all atoms in InfoManager
+  size_t atom_count = ctx_.info().getAtomCount();
+  for (size_t i = 1; i < atom_count; ++i) { // Start from 1 (ID 0 is reserved)
+    LitId atom_id = static_cast<LitId>(i);
+    const auto &record = ctx_.info().getAtomRecord(atom_id);
+
+    // Skip if this is an empty/invalid record
+    if (!record.rewritten) {
+      continue;
     }
+
+    AtomResult result;
+    result.id = atom_id;
+    result.is_new = record.is_new;
+
+    // Determine SAT status from assignment
+    auto it = assignment.find(atom_id);
+    if (it != assignment.end()) {
+      result.status = it->second ? SatStatus::TRUE : SatStatus::FALSE;
+    } else {
+      result.status = SatStatus::UNKNOWN;
+    }
+
+    results.push_back(result);
   }
 
-  LOG_INFO("Identified ", result.size(), " true atoms");
-  return result;
+  LOG_INFO("Built ", results.size(), " atom results");
+  return results;
 }
 
 } // namespace REGSplit

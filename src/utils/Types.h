@@ -33,6 +33,20 @@ using LemmaId = uint32_t;
 // Clause is a disjunction of literals (integers for solver)
 using Clause = std::vector<LitId>;
 
+// SAT status for atoms after preprocessing
+enum class SatStatus {
+  TRUE,   // Atom is assigned true
+  FALSE,  // Atom is assigned false
+  UNKNOWN // Atom is unassigned
+};
+
+// Result from preprocessing for each atom
+struct AtomResult {
+  LitId id;         // Atom ID in InfoManager
+  SatStatus status; // SAT assignment status
+  bool is_new;      // True if this is a newly registered atom
+};
+
 // SAT result
 enum class SatResult { SAT, UNSAT, UNKNOWN };
 

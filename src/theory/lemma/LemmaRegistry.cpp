@@ -3,7 +3,7 @@
  * @brief Implementation of LemmaRegistry
  */
 
-#include "lemma/LemmaRegistry.h"
+#include "theory/lemma/LemmaRegistry.h"
 #include "utils/Logger.h"
 
 namespace REGSplit {
@@ -18,11 +18,11 @@ void LemmaRegistry::registerGenerator(
 }
 
 std::vector<NodeRef>
-LemmaRegistry::runAll(const std::vector<LitId> &true_atoms) {
+LemmaRegistry::runAll(const std::vector<AtomResult> &atom_results) {
   std::vector<NodeRef> all_lemmas;
 
   for (auto &gen : generators_) {
-    auto lemmas = gen->generate(true_atoms);
+    auto lemmas = gen->generate(atom_results);
 
     if (!lemmas.empty()) {
       LOG_INFO(gen->getName(), ": Generated ", lemmas.size(), " lemmas");

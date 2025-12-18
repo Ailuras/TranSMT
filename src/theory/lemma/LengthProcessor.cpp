@@ -4,7 +4,7 @@
  * methods
  */
 
-#include "lemma/LengthProcessor.h"
+#include "theory/lemma/LengthProcessor.h"
 #include "Context.h"
 #include "core/InfoManager.h"
 #include "utils/Logger.h"
@@ -22,20 +22,21 @@ std::string LengthConstraint::toSMTLIB2() const {
 LengthProcessor::LengthProcessor(Context &ctx)
     : LemmaGenerator(ctx, "Length") {}
 
-bool LengthProcessor::shouldProcess(LitId id, NodeRef node) const {
+bool LengthProcessor::shouldProcess(const AtomResult &result) const {
+  NodeRef node = getAtom(result.id);
   return isStrInRe(node);
 }
 
 std::vector<NodeRef>
-LengthProcessor::generate(const std::vector<LitId> &true_atoms) {
+LengthProcessor::generate(const std::vector<AtomResult> &atom_results) {
   std::vector<NodeRef> lemmas;
   lemma_count_ = 0;
 
   using namespace SMTParser;
 
-  for (LitId atom_id : true_atoms) {
-    NodeRef node = getAtom(atom_id);
-    if (!node || !shouldProcess(atom_id, node)) {
+  for (const auto &result : atom_results) {
+    NodeRef node = getAtom(result.id);
+    if (!node || !shouldProcess(result)) {
       continue;
     }
     auto constraints = getLengthConstraints(node);

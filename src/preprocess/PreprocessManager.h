@@ -13,7 +13,7 @@
 #ifndef REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
 #define REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
 
-#include "preprocess/CharSimplifier.h"
+#include "theory/simplify/CharSimplifier.h"
 #include "preprocess/SatProcessor.h"
 #include "utils/Types.h"
 #include <memory>
@@ -41,49 +41,34 @@ public:
 
   /**
    * @brief Execute the complete preprocessing pipeline
-   * @return Vector of atom IDs that are assigned TRUE
+   * @return Vector of AtomResult with SAT status and is_new flags
    *         Empty vector if UNSAT detected
    */
-  std::vector<LitId> process();
+  std::vector<AtomResult> process();
 
   /**
    * @brief Check if last processing detected UNSAT
    */
   bool isUnsat() const { return is_unsat_; }
 
-  /**
-   * @brief Get current atom count
-   */
-  size_t getAtomCount() const { return int_to_atom_.size(); }
-
-  /**
-   * @brief Get atom by ID
-   */
-  NodeRef getAtomById(LitId id) const;
-
 private:
   Context &ctx_;
-  std::unique_ptr<CharSimplifier> char_simplifier_;
   std::unique_ptr<SatProcessor> sat_processor_;
-
-  // Atom ↔ Integer mapping
-  std::unordered_map<NodeRef, LitId> atom_to_int_;
-  std::vector<NodeRef> int_to_atom_; // Index 0 unused (IDs start from 1)
 
   // Processing state
   bool is_unsat_ = false;
+  std::vector<LitId>
+      collected_atom_ids_; // Atoms collected in current iteration
 
   // Internal methods
   void reset();
-  void collectAtoms();
+  void collectAtomsWithRewrite();
   void collectAtomsFromNode(NodeRef node);
-  void rewriteAtoms();
-  LitId getOrCreateAtomId(NodeRef atom);
   std::vector<Clause> buildCnfFormula();
   void convertToCNF(NodeRef node, std::vector<Clause> &out_clauses);
   static bool isBoolOperator(int kind);
   void rebuildAssertions();
-  std::vector<LitId> extractTrueAtoms();
+  std::vector<AtomResult> buildAtomResults();
 };
 
 } // namespace REGSplit

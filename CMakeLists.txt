@@ -81,15 +81,18 @@ set(REGSPLIT_SOURCES
     src/core/ParserWrapper.cpp
     src/utils/Comment.cpp
     src/preprocess/Rewriter.cpp
-    src/preprocess/CharSimplifier.cpp
     src/preprocess/SatProcessor.cpp
     src/preprocess/PreprocessManager.cpp
     src/bool/BoolProcessor.cpp
-    src/lemma/LemmaGenerator.cpp
-    src/lemma/LemmaRegistry.cpp
-    src/lemma/SplitProcessor.cpp
-    src/lemma/LengthProcessor.cpp
-    src/lemma/SubsumptionProcessor.cpp
+    # Theory phase
+    src/theory/TheoryManager.cpp
+    src/theory/simplify/Simplifier.cpp
+    src/theory/simplify/CharSimplifier.cpp
+    src/theory/lemma/LemmaGenerator.cpp
+    src/theory/lemma/LemmaRegistry.cpp
+    src/theory/lemma/SplitProcessor.cpp
+    src/theory/lemma/LengthProcessor.cpp
+    src/theory/lemma/SubsumptionProcessor.cpp
     ${REGSPLIT_HEADERS}
 )
 

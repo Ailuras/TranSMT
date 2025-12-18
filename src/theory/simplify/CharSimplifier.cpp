@@ -3,11 +3,11 @@
  * @brief Implementation of character-based regex simplification
  */
 
-#include "preprocess/CharSimplifier.h"
+#include "theory/simplify/CharSimplifier.h"
 #include "Context.h"
-#include "utils/Logger.h"
 #include "dag.h"
 #include "kind.h"
+#include "utils/Logger.h"
 
 namespace REGSplit {
 
@@ -80,11 +80,16 @@ bool CharSimplifier::simplify(const std::vector<bool> &atom_status_map) {
         current_node->getSort(), NODE_KIND::NT_STR_IN_REG, "str.in_re",
         std::vector<NodeRef>{lhs, simplified_rhs});
 
-    ctx_.info().replaceAtom(atom_id, new_atom);
+    // TODO: CharSimplifier needs redesign for AtomRecord architecture
+    // In new design, simplification should happen BEFORE atom registration
+    // during the "rewrite-on-collect" phase. This mutation-based approach
+    // is incompatible with is_new tracking.
+    // ctx_.info().replaceAtom(atom_id, new_atom);
 
     simplified_count_++;
     changed = true;
-    LOG_DEBUG("CharSimplifier: Simplified atom ", atom_id);
+    LOG_WARN(
+        "CharSimplifier currently disabled - needs redesign for AtomRecord");
   }
 
   if (simplified_count_ > 0) {

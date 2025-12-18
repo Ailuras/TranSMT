@@ -1,0 +1,74 @@
+/**
+ * @file TheoryManager.h
+ * @brief Orchestrates theory-level processing (simplification + lemma
+ * generation)
+ *
+ * Manages the execution order:
+ * 1. Run all simplifiers (CharSimplifier, ...)
+ * 2. Run all lemma generators (Length, Split, ...)
+ */
+
+#ifndef REGSPLIT_THEORY_THEORYMANAGER_H
+#define REGSPLIT_THEORY_THEORYMANAGER_H
+
+#include "theory/lemma/LemmaRegistry.h"
+#include "theory/simplify/Simplifier.h"
+#include "utils/Types.h"
+#include <memory>
+#include <vector>
+
+namespace REGSplit {
+
+class Context;
+
+/**
+ * @brief Manages theory-level processing
+ *
+ * Coordinates simplifiers and lemma generators to process
+ * atoms based on their SAT assignments.
+ */
+class TheoryManager {
+public:
+  explicit TheoryManager(Context &ctx);
+  ~TheoryManager() = default;
+
+  /**
+   * @brief Register a simplifier
+   */
+  void registerSimplifier(std::unique_ptr<Simplifier> simplifier);
+
+  /**
+   * @brief Register a lemma generator
+   */
+  void registerLemmaGenerator(std::unique_ptr<LemmaGenerator> generator);
+
+  /**
+   * @brief Process atoms through simplifiers and lemma generators
+   * @param atom_results Vector of AtomResult from preprocessing
+   * @return Generated lemmas
+   *
+   * Execution order:
+   * 1. Run all simplifiers (may modify atoms or assert constraints)
+   * 2. Run all lemma generators (generate new lemmas)
+   */
+  std::vector<NodeRef> process(const std::vector<AtomResult> &atom_results);
+
+  /**
+   * @brief Get number of registered simplifiers
+   */
+  size_t getSimplifierCount() const { return simplifiers_.size(); }
+
+  /**
+   * @brief Get number of registered lemma generators
+   */
+  size_t getLemmaGeneratorCount() const { return lemma_registry_.size(); }
+
+private:
+  Context &ctx_;
+  std::vector<std::unique_ptr<Simplifier>> simplifiers_;
+  LemmaRegistry lemma_registry_;
+};
+
+} // namespace REGSplit
+
+#endif // REGSPLIT_THEORY_THEORYMANAGER_H

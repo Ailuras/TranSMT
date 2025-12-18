@@ -3,7 +3,7 @@
  * @brief Implementation of split lemma generation
  */
 
-#include "lemma/SplitProcessor.h"
+#include "theory/lemma/SplitProcessor.h"
 #include "Context.h"
 #include "dag.h"
 #include "kind.h"
@@ -13,7 +13,8 @@ namespace REGSplit {
 
 SplitProcessor::SplitProcessor(Context &ctx) : LemmaGenerator(ctx, "Split") {}
 
-bool SplitProcessor::shouldProcess(LitId id, NodeRef node) const {
+bool SplitProcessor::shouldProcess(const AtomResult &result) const {
+  NodeRef node = getAtom(result.id);
   return isStrInRe(node);
 }
 
@@ -82,16 +83,16 @@ static bool isSafeStringVar(NodeRef node) {
 }
 
 std::vector<NodeRef>
-SplitProcessor::generate(const std::vector<LitId> &true_atoms) {
+SplitProcessor::generate(const std::vector<AtomResult> &atom_results) {
   pending_lemmas_.clear();
   lemma_count_ = 0;
 
-  for (LitId atom_id : true_atoms) {
-    NodeRef node = getAtom(atom_id);
-    if (!node || !shouldProcess(atom_id, node))
+  for (const auto &result : atom_results) {
+    NodeRef node = getAtom(result.id);
+    if (!node || !shouldProcess(result))
       continue;
 
-    processAtom(atom_id, node);
+    processAtom(result.id, node);
   }
 
   return pending_lemmas_;

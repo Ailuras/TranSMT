@@ -3,7 +3,7 @@
  * @brief Implementation of LemmaGenerator base class
  */
 
-#include "lemma/LemmaGenerator.h"
+#include "theory/lemma/LemmaGenerator.h"
 #include "Context.h"
 #include "dag.h"
 #include "kind.h"
@@ -14,8 +14,9 @@ namespace REGSplit {
 LemmaGenerator::LemmaGenerator(Context &ctx, const std::string &name)
     : ctx_(ctx), name_(name) {}
 
-bool LemmaGenerator::shouldProcess(LitId id, NodeRef node) const {
+bool LemmaGenerator::shouldProcess(const AtomResult &result) const {
   // Default: process all atoms
+  NodeRef node = ctx_.info().getAtom(result.id);
   return node != nullptr;
 }
 

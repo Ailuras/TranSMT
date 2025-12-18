@@ -9,7 +9,7 @@
 #ifndef REGSPLIT_LEMMA_SUBSUMPTIONPROCESSOR_H
 #define REGSPLIT_LEMMA_SUBSUMPTIONPROCESSOR_H
 
-#include "lemma/LemmaGenerator.h"
+#include "theory/lemma/LemmaGenerator.h"
 #include <vector>
 
 namespace REGSplit {
@@ -23,7 +23,9 @@ public:
   ~SubsumptionProcessor() override = default;
 
   // LemmaGenerator interface
-  std::vector<NodeRef> generate(const std::vector<LitId> &true_atoms) override;
+  std::vector<NodeRef>
+  generate(const std::vector<AtomResult> &atom_results) override;
+  bool shouldProcess(const AtomResult &result) const override;
 
 private:
   /**

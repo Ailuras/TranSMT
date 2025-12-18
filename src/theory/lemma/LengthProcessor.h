@@ -9,7 +9,7 @@
 #ifndef REGSPLIT_LEMMA_LENGTHPROCESSOR_H
 #define REGSPLIT_LEMMA_LENGTHPROCESSOR_H
 
-#include "lemma/LemmaGenerator.h"
+#include "theory/lemma/LemmaGenerator.h"
 #include <string>
 #include <vector>
 
@@ -35,8 +35,8 @@ public:
   ~LengthProcessor() override = default;
 
   // LemmaGenerator interface
-  std::vector<NodeRef> generate(const std::vector<LitId> &true_atoms) override;
-  bool shouldProcess(LitId id, NodeRef node) const override;
+  std::vector<NodeRef> generate(const std::vector<AtomResult> &atom_results) override;
+  bool shouldProcess(const AtomResult &result) const override;
 
   /**
    * @brief Get length constraints for a single str.in_re expression
