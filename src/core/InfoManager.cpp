@@ -66,9 +66,7 @@ std::pair<LitId, bool> InfoManager::registerOrGetAtom(NodeRef rewritten_node) {
 
   AtomRecord record;
   record.id = id;
-  record.node =
-      rewritten_node; // Store original form (same as rewritten in this flow)
-  record.rewritten = rewritten_node;
+  record.node = rewritten_node; // Already rewritten/canonical form
   record.is_new = true;
 
   // Expand atoms_ vector if needed
@@ -93,7 +91,7 @@ const AtomRecord &InfoManager::getAtomRecord(LitId id) const {
 
 NodeRef InfoManager::getAtom(LitId id) const {
   if (id > 0 && static_cast<size_t>(id) < atoms_.size()) {
-    return atoms_[id].rewritten;
+    return atoms_[id].node;
   }
   return nullptr;
 }

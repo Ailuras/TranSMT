@@ -12,6 +12,7 @@
 #include "utils/Types.h"
 #include <memory>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 namespace REGSplit {
@@ -63,11 +64,37 @@ public:
 
   const std::string &getName() const { return name_; }
   size_t getLemmaCount() const { return lemma_count_; }
+  size_t getProcessedCount() const { return processed_atoms_.size(); }
+
+  /**
+   * @brief Reset tracking state (e.g., for new solving iteration)
+   */
+  virtual void reset();
 
 protected:
   Context &ctx_;
   std::string name_;
   size_t lemma_count_ = 0;
+
+  // ==========================================================================
+  // Processed Atoms Tracking
+  // ==========================================================================
+
+  /// Set of atom IDs that have been processed by this generator
+  std::unordered_set<LitId> processed_atoms_;
+
+  /**
+   * @brief Mark an atom as processed
+   * @param id Atom ID to mark
+   */
+  void markProcessed(LitId id);
+
+  /**
+   * @brief Check if an atom has already been processed
+   * @param id Atom ID to check
+   * @return true if already processed
+   */
+  bool isProcessed(LitId id) const;
 
   // ==========================================================================
   // Utility Methods for Creating Formulas

@@ -12,6 +12,7 @@
 #include "utils/Types.h"
 #include <memory>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
 namespace REGSplit {
@@ -62,15 +63,34 @@ public:
    */
   virtual bool shouldProcess(const AtomResult &result) const;
 
+  /**
+   * @brief Reset tracking state
+   */
+  virtual void reset();
+
   // ==========================================================================
   // Accessors
   // ==========================================================================
 
   const std::string &getName() const { return name_; }
+  size_t getProcessedCount() const { return processed_atoms_.size(); }
 
 protected:
   Context &ctx_;
   std::string name_;
+
+  /// Set of atom IDs that have been processed by this simplifier
+  std::unordered_set<LitId> processed_atoms_;
+
+  /**
+   * @brief Mark an atom as processed
+   */
+  void markProcessed(LitId id);
+
+  /**
+   * @brief Check if an atom has already been processed
+   */
+  bool isProcessed(LitId id) const;
 
   // Helper: Get atom node by ID
   NodeRef getAtom(LitId id) const;

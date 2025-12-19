@@ -232,6 +232,30 @@ public:
    */
   std::vector<NodeRef> collectAtoms();
 
+  /**
+   * @brief Replace atoms in an expression using a mapping
+   * @param expr Expression to process
+   * @param atom_map Map from old atoms to new atoms
+   * @return New expression with atoms replaced (rebuilds parents as needed)
+   *
+   * This traverses expr recursively and replaces any atom found in atom_map
+   * with its corresponding new value. Parent nodes are rebuilt to maintain
+   * structural integrity.
+   */
+  NodeRef replaceAtoms(NodeRef expr,
+                       const std::unordered_map<NodeRef, NodeRef> &atom_map);
+
+  /**
+   * @brief Replace nodes in an expression using a mapping
+   * @param expr Expression to process
+   * @param node_map Map from old nodes to new nodes
+   * @return New expression with nodes replaced
+   *
+   * More general than replaceAtoms - works on any node type.
+   */
+  NodeRef replaceNodes(NodeRef expr,
+                       const std::unordered_map<NodeRef, NodeRef> &node_map);
+
   // ==========================================================================
   // 4. Node Inspection Interface (节点检查接口)
   // ==========================================================================

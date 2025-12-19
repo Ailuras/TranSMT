@@ -15,9 +15,26 @@ LemmaGenerator::LemmaGenerator(Context &ctx, const std::string &name)
     : ctx_(ctx), name_(name) {}
 
 bool LemmaGenerator::shouldProcess(const AtomResult &result) const {
-  // Default: process all atoms
+  // If we've already generated lemmas for this atom and it's not a new/modified
+  // assertion in this iteration, we can skip it.
+  if (isProcessed(result.id) && !result.is_new) {
+    return false;
+  }
+
+  // Basic check: must be a valid atom node
   NodeRef node = ctx_.info().getAtom(result.id);
   return node != nullptr;
+}
+
+void LemmaGenerator::reset() {
+  processed_atoms_.clear();
+  lemma_count_ = 0;
+}
+
+void LemmaGenerator::markProcessed(LitId id) { processed_atoms_.insert(id); }
+
+bool LemmaGenerator::isProcessed(LitId id) const {
+  return processed_atoms_.find(id) != processed_atoms_.end();
 }
 
 NodeRef LemmaGenerator::mkImplication(NodeRef premise, NodeRef conclusion) {

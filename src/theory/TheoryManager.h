@@ -1,18 +1,18 @@
 /**
  * @file TheoryManager.h
- * @brief Orchestrates theory-level processing (simplification + lemma
- * generation)
+ * @brief Orchestrates theory-level processing (lemma generation +
+ * simplification)
  *
  * Manages the execution order:
- * 1. Run all simplifiers (CharSimplifier, ...)
- * 2. Run all lemma generators (Length, Split, ...)
+ * 1. Run all lemma generators (Length, Split, ...)
+ * 2. Run all simplifiers (CharSimplifier, ...)
  */
 
 #ifndef REGSPLIT_THEORY_THEORYMANAGER_H
 #define REGSPLIT_THEORY_THEORYMANAGER_H
 
 #include "theory/lemma/LemmaRegistry.h"
-#include "theory/simplify/Simplifier.h"
+#include "theory/simplify/SimplifierRegistry.h"
 #include "utils/Types.h"
 #include <memory>
 #include <vector>
@@ -56,7 +56,7 @@ public:
   /**
    * @brief Get number of registered simplifiers
    */
-  size_t getSimplifierCount() const { return simplifiers_.size(); }
+  size_t getSimplifierCount() const { return simplifier_registry_.size(); }
 
   /**
    * @brief Get number of registered lemma generators
@@ -65,7 +65,7 @@ public:
 
 private:
   Context &ctx_;
-  std::vector<std::unique_ptr<Simplifier>> simplifiers_;
+  SimplifierRegistry simplifier_registry_;
   LemmaRegistry lemma_registry_;
 };
 

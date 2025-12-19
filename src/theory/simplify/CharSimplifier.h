@@ -6,33 +6,41 @@
 #ifndef REGSPLIT_THEORY_CHARSIMPLIFIER_H
 #define REGSPLIT_THEORY_CHARSIMPLIFIER_H
 
+#include "theory/simplify/Simplifier.h"
 #include "utils/CharBitSet.h"
 #include "utils/Types.h"
+#include <unordered_map>
 #include <vector>
 
 namespace REGSplit {
-
-class Context; // Forward declaration
 
 /**
  * @brief Simplifies regex constraints based on computed allowed characters
  *
  * This module:
- * 1. Takes TRUE atoms from bool layer
+ * 1. Takes TRUE atoms from theory layer
  * 2. Updates variable allowed chars via intersection
  * 3. Simplifies single-var atoms by removing impossible chars from regex
+ * 4. Uses batch replaceAtoms() to apply simplifications
  */
-class CharSimplifier {
+class CharSimplifier : public Simplifier {
 public:
   explicit CharSimplifier(Context &ctx);
-  ~CharSimplifier() = default;
+  ~CharSimplifier() override = default;
 
   /**
    * @brief Perform character-based simplification
-   * @param atom_status_map Vector mapping atom ID -> status (true/false)
-   * @return true if any simplification was made (formula changed)
+   * @param atom_results Vector of AtomResult from preprocessing
+   *
+   * Implements Simplifier interface. Collects simplifications and applies
+   * batch replacement to parser assertions.
    */
-  bool simplify(const std::vector<bool> &atom_status_map);
+  void simplify(const std::vector<AtomResult> &atom_results) override;
+
+  /**
+   * @brief Check if this simplifier should process the given atom
+   */
+  bool shouldProcess(const AtomResult &result) const override;
 
   /**
    * @brief Get the number of atoms simplified in last run
@@ -40,8 +48,9 @@ public:
   size_t getSimplifiedCount() const { return simplified_count_; }
 
 private:
-  Context &ctx_;
   size_t simplified_count_ = 0;
+  std::unordered_map<NodeRef, NodeRef>
+      simplify_map_; // old_atom → simplified_atom
 
   /**
    * @brief Remove characters not in allowed set from regex

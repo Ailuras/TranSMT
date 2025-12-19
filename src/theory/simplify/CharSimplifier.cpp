@@ -19,27 +19,54 @@ static std::string stripQuotes(const std::string &str) {
   return str;
 }
 
-CharSimplifier::CharSimplifier(Context &ctx) : ctx_(ctx) {}
+CharSimplifier::CharSimplifier(Context &ctx)
+    : Simplifier(ctx, "CharSimplifier") {}
 
-bool CharSimplifier::simplify(const std::vector<bool> &atom_status_map) {
+bool CharSimplifier::shouldProcess(const AtomResult &result) const {
+  // Only process TRUE atoms that are str.in_re
+  if (result.status != SatStatus::TRUE) {
+    return false;
+  }
+  NodeRef node = getAtom(result.id);
+  if (!node) {
+    return false;
+  }
+  return node->getKind() == SMTParser::NODE_KIND::NT_STR_IN_REG;
+}
+
+void CharSimplifier::simplify(const std::vector<AtomResult> &atom_results) {
   simplified_count_ = 0;
-  bool changed = false;
+  simplify_map_.clear();
+
+  // Step 1: Build atom status map for updateVarCharsFromTrueAtoms
+  std::vector<bool> atom_status_map(ctx_.info().getAtomCount() + 1, false);
+  for (const auto &result : atom_results) {
+    if (result.status == SatStatus::TRUE &&
+        static_cast<size_t>(result.id) < atom_status_map.size()) {
+      atom_status_map[result.id] = true;
+    }
+  }
 
   // Step 2: Update variable allowed chars from TRUE atoms
   ctx_.info().updateVarCharsFromTrueAtoms(atom_status_map);
 
-  // Step 3: For each variable, simplify its single-var atoms
-  for (size_t i = 0; i < ctx_.info().getAtomCount(); ++i) {
-    LitId atom_id = static_cast<LitId>(i + 1);
-
-    const AtomInfo *atom_info = ctx_.info().getAtomInfo(atom_id);
-    if (!atom_info || !atom_info->single_var)
+  // Step 3: For each TRUE atom, try to simplify
+  for (const auto &result : atom_results) {
+    if (!shouldProcess(result)) {
       continue;
+    }
+
+    LitId atom_id = result.id;
+    const AtomInfo *atom_info = ctx_.info().getAtomInfo(atom_id);
+    if (!atom_info || !atom_info->single_var) {
+      continue;
+    }
 
     // Get allowed chars for this variable
     auto allowed = ctx_.info().getVarAllowedChars(atom_info->single_var_name);
-    if (!allowed)
+    if (!allowed) {
       continue; // Still universal, no simplification possible
+    }
 
     if (allowed->none()) {
       LOG_WARN("Variable ", atom_info->single_var_name,
@@ -48,14 +75,10 @@ bool CharSimplifier::simplify(const std::vector<bool> &atom_status_map) {
     }
 
     // Get current atom node
-    NodeRef current_node = ctx_.info().getAtom(atom_id);
-    if (!current_node)
+    NodeRef current_node = getAtom(atom_id);
+    if (!current_node || current_node->getChildrenSize() < 2) {
       continue;
-
-    using namespace SMTParser;
-    if (current_node->getKind() != NODE_KIND::NT_STR_IN_REG ||
-        current_node->getChildrenSize() < 2)
-      continue;
+    }
 
     NodeRef lhs = current_node->getChild(0);
     NodeRef rhs = current_node->getChild(1);
@@ -69,34 +92,39 @@ bool CharSimplifier::simplify(const std::vector<bool> &atom_status_map) {
     }
 
     // Check if actually changed
-    std::string before = SMTParser::dumpSMTLIB2(rhs);
-    std::string after = SMTParser::dumpSMTLIB2(simplified_rhs);
-    if (before == after) {
+    if (simplified_rhs == rhs) {
       continue;
     }
 
     // Create new atom with simplified RHS
+    using namespace SMTParser;
     NodeRef new_atom = std::make_shared<DAGNode>(
         current_node->getSort(), NODE_KIND::NT_STR_IN_REG, "str.in_re",
         std::vector<NodeRef>{lhs, simplified_rhs});
 
-    // TODO: CharSimplifier needs redesign for AtomRecord architecture
-    // In new design, simplification should happen BEFORE atom registration
-    // during the "rewrite-on-collect" phase. This mutation-based approach
-    // is incompatible with is_new tracking.
-    // ctx_.info().replaceAtom(atom_id, new_atom);
-
+    // Record mapping for batch replacement
+    simplify_map_[current_node] = new_atom;
     simplified_count_++;
-    changed = true;
-    LOG_WARN(
-        "CharSimplifier currently disabled - needs redesign for AtomRecord");
   }
 
-  if (simplified_count_ > 0) {
+  // Step 4: Apply batch replacement if any simplifications were made
+  if (!simplify_map_.empty()) {
+    LOG_INFO("CharSimplifier: Applying ", simplify_map_.size(),
+             " simplifications");
+
+    auto assertions = ctx_.parser().getAssertions();
+    std::vector<NodeRef> new_assertions;
+    new_assertions.reserve(assertions.size());
+
+    for (const auto &assertion : assertions) {
+      NodeRef replaced = ctx_.parser().replaceAtoms(assertion, simplify_map_);
+      new_assertions.push_back(replaced);
+    }
+
+    ctx_.parser().setAssertions(new_assertions);
+
     LOG_INFO("CharSimplifier: Simplified ", simplified_count_, " atoms");
   }
-
-  return changed;
 }
 
 NodeRef CharSimplifier::removeTabuChars(NodeRef regex,

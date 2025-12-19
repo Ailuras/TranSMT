@@ -17,6 +17,7 @@ PreprocessManager::PreprocessManager(Context &ctx)
 
 void PreprocessManager::reset() {
   collected_atom_ids_.clear();
+  rewrite_map_.clear();
   is_unsat_ = false;
 }
 
@@ -31,8 +32,13 @@ std::vector<AtomResult> PreprocessManager::process() {
 
   // Step 1: Collect atoms with rewrite-on-collect
   collectAtomsWithRewrite();
-  LOG_INFO("Collected ", collected_atom_ids_.size(), " atoms (",
-           ctx_.info().getAtomCount(), " total in registry)");
+
+  // Step 1.5: Apply rewrite replacements to assertions
+  applyRewrites();
+
+  LOG_INFO("Collected ", collected_atom_ids_.size(), " new atoms (",
+           ctx_.info().getAtomCount(), " total, ", rewrite_map_.size(),
+           " rewritten)");
 
   // Step 2: Build CNF formula
   auto cnf_clauses = buildCnfFormula();
@@ -94,14 +100,44 @@ void PreprocessManager::collectAtomsFromNode(NodeRef node) {
     return;
   }
 
-  // This is an atom - rewrite and register
+  // This is an atom - collect and potentially rewrite
+  NodeRef original = node;
   NodeRef rewritten = Rewriter::rewrite(node);
+
+  // If rewrite changed the node, record the mapping
+  if (rewritten != original) {
+    rewrite_map_[original] = rewritten;
+  }
+
+  // Register the rewritten version
   auto [id, is_new] = ctx_.info().registerOrGetAtom(rewritten);
 
   // Track this atom ID for current iteration
   if (is_new) {
     collected_atom_ids_.push_back(id);
   }
+}
+
+void PreprocessManager::applyRewrites() {
+  if (rewrite_map_.empty()) {
+    return;
+  }
+
+  LOG_DEBUG("Applying ", rewrite_map_.size(), " rewrite replacements");
+
+  // Get current assertions
+  auto assertions = ctx_.parser().getAssertions();
+  std::vector<NodeRef> new_assertions;
+  new_assertions.reserve(assertions.size());
+
+  // Apply rewrites to each assertion
+  for (const auto &assertion : assertions) {
+    NodeRef replaced = ctx_.parser().replaceAtoms(assertion, rewrite_map_);
+    new_assertions.push_back(replaced);
+  }
+
+  // Update parser with rewritten assertions
+  ctx_.parser().setAssertions(new_assertions);
 }
 
 std::vector<Clause> PreprocessManager::buildCnfFormula() {
@@ -273,7 +309,7 @@ std::vector<AtomResult> PreprocessManager::buildAtomResults() {
     const auto &record = ctx_.info().getAtomRecord(atom_id);
 
     // Skip if this is an empty/invalid record
-    if (!record.rewritten) {
+    if (!record.node) {
       continue;
     }
 

@@ -13,7 +13,6 @@
 #ifndef REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
 #define REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
 
-#include "theory/simplify/CharSimplifier.h"
 #include "preprocess/SatProcessor.h"
 #include "utils/Types.h"
 #include <memory>
@@ -59,11 +58,14 @@ private:
   bool is_unsat_ = false;
   std::vector<LitId>
       collected_atom_ids_; // Atoms collected in current iteration
+  std::unordered_map<NodeRef, NodeRef>
+      rewrite_map_; // old_atom → rewritten_atom
 
   // Internal methods
   void reset();
   void collectAtomsWithRewrite();
   void collectAtomsFromNode(NodeRef node);
+  void applyRewrites(); // Apply batch replacement to assertions
   std::vector<Clause> buildCnfFormula();
   void convertToCNF(NodeRef node, std::vector<Clause> &out_clauses);
   static bool isBoolOperator(int kind);

@@ -7,6 +7,7 @@
 #include "theory/lemma/LengthProcessor.h"
 #include "theory/lemma/SplitProcessor.h"
 #include "theory/lemma/SubsumptionProcessor.h"
+#include "theory/simplify/CharSimplifier.h"
 #include "utils/Comment.h"
 #include "utils/Logger.h"
 #include <fstream>
@@ -43,7 +44,10 @@ void Processor::initProcessors() {
   // Create theory manager
   theory_manager_ = std::make_unique<TheoryManager>(*ctx_);
 
-  // Register lemma generators
+  // Register simplifiers (run first)
+  theory_manager_->registerSimplifier(std::make_unique<CharSimplifier>(*ctx_));
+
+  // Register lemma generators (run after simplifiers)
   theory_manager_->registerLemmaGenerator(
       std::make_unique<LengthProcessor>(*ctx_));
   theory_manager_->registerLemmaGenerator(
@@ -51,7 +55,8 @@ void Processor::initProcessors() {
   theory_manager_->registerLemmaGenerator(
       std::make_unique<SplitProcessor>(*ctx_));
 
-  LOG_INFO("Registered ", theory_manager_->getLemmaGeneratorCount(),
+  LOG_INFO("Registered ", theory_manager_->getSimplifierCount(),
+           " simplifiers, ", theory_manager_->getLemmaGeneratorCount(),
            " lemma generators");
 }
 
@@ -120,17 +125,13 @@ void Processor::process() {
 size_t Processor::theoryProcess(const std::vector<AtomResult> &atom_results) {
   LOG_DEBUG("Phase 2: Theory Processing");
 
-  // Run theory manager (simplifiers + lemma generators)
+  // Run theory manager (lemma generators + simplifiers)
+  // It now handles lemma assertion and recording internally
   auto lemmas = theory_manager_->process(atom_results);
 
-  // Assert lemmas directly to parser
-  for (auto &lemma : lemmas) {
-    ctx_->info().addLemma(lemma, "theory");
-    ctx_->parser().assertNode(lemma);
-  }
-
-  if (lemmas.size() > 0) {
-    LOG_INFO("Generated ", lemmas.size(), " new lemmas");
+  if (!lemmas.empty()) {
+    LOG_INFO("Theory Phase: Generated and asserted ", lemmas.size(),
+             " new lemmas");
   }
 
   return lemmas.size();

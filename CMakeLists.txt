@@ -83,10 +83,10 @@ set(REGSPLIT_SOURCES
     src/preprocess/Rewriter.cpp
     src/preprocess/SatProcessor.cpp
     src/preprocess/PreprocessManager.cpp
-    src/bool/BoolProcessor.cpp
     # Theory phase
     src/theory/TheoryManager.cpp
     src/theory/simplify/Simplifier.cpp
+    src/theory/simplify/SimplifierRegistry.cpp
     src/theory/simplify/CharSimplifier.cpp
     src/theory/lemma/LemmaGenerator.cpp
     src/theory/lemma/LemmaRegistry.cpp

@@ -40,10 +40,9 @@ struct Lemma {
  * @brief Atom record with lifecycle tracking
  */
 struct AtomRecord {
-  LitId id;          // SAT layer ID (permanent, monotonic)
-  NodeRef node;      // Original node
-  NodeRef rewritten; // Canonical rewritten form
-  bool is_new;       // True if registered in current iteration
+  LitId id;     // SAT layer ID (permanent, monotonic)
+  NodeRef node; // Atom node (already rewritten/canonical form)
+  bool is_new;  // True if registered in current iteration
 };
 
 /**

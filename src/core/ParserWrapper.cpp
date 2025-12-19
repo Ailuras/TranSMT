@@ -409,6 +409,22 @@ std::vector<NodeRef> ParserWrapper::collectAtoms() {
   return std::vector<NodeRef>(atom_set.begin(), atom_set.end());
 }
 
+NodeRef ParserWrapper::replaceAtoms(
+    NodeRef expr, const std::unordered_map<NodeRef, NodeRef> &atom_map) {
+  if (!parser_ || !expr || atom_map.empty())
+    return expr;
+  return parser_->replaceAtoms(
+      expr, const_cast<std::unordered_map<NodeRef, NodeRef> &>(atom_map));
+}
+
+NodeRef ParserWrapper::replaceNodes(
+    NodeRef expr, const std::unordered_map<NodeRef, NodeRef> &node_map) {
+  if (!parser_ || !expr || node_map.empty())
+    return expr;
+  return parser_->replaceNodes(
+      expr, const_cast<std::unordered_map<NodeRef, NodeRef> &>(node_map));
+}
+
 // =============================================================================
 // 4. Node Inspection Interface
 // =============================================================================
