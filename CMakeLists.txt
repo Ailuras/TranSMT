@@ -81,8 +81,8 @@ set(REGSPLIT_SOURCES
     src/core/ParserWrapper.cpp
     src/utils/Comment.cpp
     src/preprocess/Rewriter.cpp
-    src/preprocess/SatProcessor.cpp
     src/preprocess/PreprocessManager.cpp
+    src/preprocess/SatProcessor.cpp
     # Theory phase
     src/theory/TheoryManager.cpp
     src/theory/simplify/Simplifier.cpp

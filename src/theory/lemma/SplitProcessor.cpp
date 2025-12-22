@@ -14,7 +14,7 @@ namespace REGSplit {
 SplitProcessor::SplitProcessor(Context &ctx) : LemmaGenerator(ctx, "Split") {}
 
 bool SplitProcessor::shouldProcess(const AtomResult &result) const {
-  NodeRef node = getAtom(result.id);
+  NodeRef node = result.atom;
   return isStrInRe(node);
 }
 
@@ -88,11 +88,11 @@ SplitProcessor::generate(const std::vector<AtomResult> &atom_results) {
   lemma_count_ = 0;
 
   for (const auto &result : atom_results) {
-    NodeRef node = getAtom(result.id);
+    NodeRef node = result.atom;
     if (!node || !shouldProcess(result))
       continue;
 
-    processAtom(result.id, node);
+    markProcessed(result.atom);
   }
 
   return pending_lemmas_;

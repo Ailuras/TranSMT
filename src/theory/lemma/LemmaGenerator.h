@@ -81,20 +81,20 @@ protected:
   // ==========================================================================
 
   /// Set of atom IDs that have been processed by this generator
-  std::unordered_set<LitId> processed_atoms_;
+  std::set<NodeRef> processed_atoms_;
 
   /**
    * @brief Mark an atom as processed
    * @param id Atom ID to mark
    */
-  void markProcessed(LitId id);
+  void markProcessed(NodeRef atom);
 
   /**
    * @brief Check if an atom has already been processed
    * @param id Atom ID to check
    * @return true if already processed
    */
-  bool isProcessed(LitId id) const;
+  bool isProcessed(NodeRef atom) const;
 
   // ==========================================================================
   // Utility Methods for Creating Formulas
@@ -130,7 +130,7 @@ protected:
   /**
    * @brief Get atom node by ID
    */
-  NodeRef getAtom(LitId id) const;
+  NodeRef getAtom(NodeRef atom) const;
 
   /**
    * @brief Check if node is str.in_re atom

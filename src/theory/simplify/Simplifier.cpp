@@ -14,22 +14,20 @@ Simplifier::Simplifier(Context &ctx, const std::string &name)
 bool Simplifier::shouldProcess(const AtomResult &result) const {
   // If we've already simplified this atom and it hasn't changed, we can skip
   // it.
-  if (isProcessed(result.id) && !result.is_new) {
+  if (isProcessed(result.atom) && !result.is_new) {
     return false;
   }
 
   // Basic check: must be a valid atom node
-  return getAtom(result.id) != nullptr;
+  return result.atom != nullptr;
 }
 
 void Simplifier::reset() { processed_atoms_.clear(); }
 
-void Simplifier::markProcessed(LitId id) { processed_atoms_.insert(id); }
+void Simplifier::markProcessed(NodeRef atom) { processed_atoms_.insert(atom); }
 
-bool Simplifier::isProcessed(LitId id) const {
-  return processed_atoms_.find(id) != processed_atoms_.end();
+bool Simplifier::isProcessed(NodeRef atom) const {
+  return processed_atoms_.find(atom) != processed_atoms_.end();
 }
-
-NodeRef Simplifier::getAtom(LitId id) const { return ctx_.info().getAtom(id); }
 
 } // namespace REGSplit

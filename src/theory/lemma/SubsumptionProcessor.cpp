@@ -17,7 +17,7 @@ SubsumptionProcessor::SubsumptionProcessor(Context &ctx)
     : LemmaGenerator(ctx, "Subsumption") {}
 
 bool SubsumptionProcessor::shouldProcess(const AtomResult &result) const {
-  NodeRef node = getAtom(result.id);
+  NodeRef node = result.atom;
   return isStrInRe(node);
 }
 
@@ -47,10 +47,10 @@ SubsumptionProcessor::generate(const std::vector<AtomResult> &atom_results) {
   };
 
   // Collect all atoms that are Kleene star over union
-  std::vector<std::pair<LitId, NodeRef>> kleene_atoms;
+  std::vector<std::pair<NodeRef, NodeRef>> kleene_atoms;
 
   for (const auto &result : atom_results) {
-    NodeRef node = getAtom(result.id);
+    NodeRef node = result.atom;
     if (!node) {
       continue;
     }
@@ -63,7 +63,7 @@ SubsumptionProcessor::generate(const std::vector<AtomResult> &atom_results) {
 
     NodeRef rhs = node->getChild(1);
     if (isUnionKleeneStar(rhs)) {
-      kleene_atoms.emplace_back(result.id, rhs);
+      kleene_atoms.emplace_back(result.atom, rhs);
     }
   }
 

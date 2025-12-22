@@ -80,20 +80,20 @@ protected:
   std::string name_;
 
   /// Set of atom IDs that have been processed by this simplifier
-  std::unordered_set<LitId> processed_atoms_;
+  std::set<NodeRef> processed_atoms_;
 
   /**
    * @brief Mark an atom as processed
    */
-  void markProcessed(LitId id);
+  void markProcessed(NodeRef atom);
 
   /**
    * @brief Check if an atom has already been processed
    */
-  bool isProcessed(LitId id) const;
+  bool isProcessed(NodeRef atom) const;
 
   // Helper: Get atom node by ID
-  NodeRef getAtom(LitId id) const;
+  NodeRef getAtom(NodeRef atom) const;
 };
 
 } // namespace REGSplit

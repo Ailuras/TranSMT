@@ -26,7 +26,8 @@ public:
   ~SplitProcessor() override = default;
 
   // LemmaGenerator interface
-  std::vector<NodeRef> generate(const std::vector<AtomResult> &atom_results) override;
+  std::vector<NodeRef>
+  generate(const std::vector<AtomResult> &atom_results) override;
   bool shouldProcess(const AtomResult &result) const override;
 
 private:

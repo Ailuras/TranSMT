@@ -45,7 +45,8 @@ void Processor::initProcessors() {
   theory_manager_ = std::make_unique<TheoryManager>(*ctx_);
 
   // Register simplifiers (run first)
-  theory_manager_->registerSimplifier(std::make_unique<CharSimplifier>(*ctx_));
+  // NOTE: CharSimplifier is disabled pending refactoring
+  // theory_manager_->registerSimplifier(std::make_unique<CharSimplifier>(*ctx_));
 
   // Register lemma generators (run after simplifiers)
   theory_manager_->registerLemmaGenerator(
@@ -60,41 +61,22 @@ void Processor::initProcessors() {
            " lemma generators");
 }
 
-void Processor::registerRegexAtoms() {
-  // Load assertions into InfoManager
-  ctx_->info().loadAssertions();
-
-  // Register initial regex atoms
-  for (size_t i = 0; i < ctx_->info().getAtomCount(); ++i) {
-    LitId id = static_cast<LitId>(i + 1);
-    const AtomInfo *info = ctx_->info().getAtomInfo(id);
-    if (info && info->single_var) {
-      LOG_DEBUG("Registered single-var atom: ", id);
-    }
-  }
-}
-
 void Processor::process() {
   if (!ctx_ || !ctx_->isValid())
     return;
 
   // Initialize data
   LOG_INFO("Loading data...");
-  ctx_->info().loadscanVariables();
-  ctx_->info().loadAssertions();
+  ctx_->info().scanVariables();
 
   // Initialize processors
   initProcessors();
-
-  // Register regex atoms for character analysis
-  registerRegexAtoms();
 
   // ==========================================================================
   // Two-Phase Main Loop
   // ==========================================================================
   for (int iteration = 0; iteration < MAX_ITERATIONS; ++iteration) {
     LOG_INFO("=== Iteration ", iteration + 1, " ===");
-    LOG_INFO("Iteration ", iteration + 1, " start");
 
     // Preprocessing phase
     auto atom_results = preprocess_manager_->process();
@@ -126,7 +108,6 @@ size_t Processor::theoryProcess(const std::vector<AtomResult> &atom_results) {
   LOG_DEBUG("Phase 2: Theory Processing");
 
   // Run theory manager (lemma generators + simplifiers)
-  // It now handles lemma assertion and recording internally
   auto lemmas = theory_manager_->process(atom_results);
 
   if (!lemmas.empty()) {
@@ -162,10 +143,6 @@ void Processor::writeOutput(const std::string &output_file) {
     out << "; " << Comment::toReadable(assert) << "\n";
     out << "(assert " << SMTParser::dumpSMTLIB2(assert) << ")\n";
   }
-
-  // Note: Theory lemmas are now directly asserted to parser,
-  // so they will appear in the assertions above after the next preprocessing
-  // round. No separate lemma output needed.
 
   out << "\n(check-sat)\n(exit)\n";
   out.close();

@@ -573,4 +573,70 @@ const SMTParser::Parser *ParserWrapper::getParser() const {
 
 bool ParserWrapper::isValid() const { return parser_ != nullptr; }
 
+// =============================================================================
+// 7. CNF Conversion and Mapping
+// =============================================================================
+
+NodeRef ParserWrapper::toCNF(NodeRef expr) {
+  if (!parser_ || !expr)
+    return nullptr;
+  return parser_->toCNF(expr);
+}
+
+NodeRef ParserWrapper::toCNF(const std::vector<NodeRef> &exprs) {
+  if (!parser_ || exprs.empty())
+    return nullptr;
+  return parser_->toCNF(exprs);
+}
+
+NodeRef ParserWrapper::toTseitinCNF(NodeRef expr,
+                                    std::vector<NodeRef> &clauses) {
+  if (!parser_ || !expr)
+    return nullptr;
+  return parser_->toTseitinCNF(expr, clauses);
+}
+
+NodeRef ParserWrapper::getCNFAtom(NodeRef bool_var) const {
+  if (!parser_ || !bool_var)
+    return nullptr;
+
+  // Access cnf_atom_map: bool_var → atom
+  // Note: Requires cnf_atom_map to be accessible (public or getter)
+  auto it = parser_->cnf_atom_map.find(bool_var);
+  return (it != parser_->cnf_atom_map.end()) ? it->second : nullptr;
+}
+
+NodeRef ParserWrapper::getCNFBoolVar(NodeRef atom) const {
+  if (!parser_ || !atom)
+    return nullptr;
+
+  // Access cnf_bool_var_map: atom → bool_var
+  auto it = parser_->cnf_bool_var_map.find(atom);
+  return (it != parser_->cnf_bool_var_map.end()) ? it->second : nullptr;
+}
+
+bool ParserWrapper::isTseitinVar(NodeRef node) const {
+  // A node is a Tseitin var if it's in cnf_atom_map
+  return getCNFAtom(node) != nullptr;
+}
+
+std::vector<NodeRef> ParserWrapper::getCNFTheoryAtoms() const {
+  std::vector<NodeRef> atoms;
+  if (!parser_)
+    return atoms;
+
+  // Collect all theory atoms from cnf_atom_map
+  for (const auto &[bool_var, atom] : parser_->cnf_atom_map) {
+    atoms.push_back(atom);
+  }
+
+  return atoms;
+}
+
+bool ParserWrapper::isCNF(NodeRef expr) const {
+  if (!parser_ || !expr)
+    return false;
+  return parser_->isCNF(expr);
+}
+
 } // namespace REGSplit

@@ -23,7 +23,7 @@ LengthProcessor::LengthProcessor(Context &ctx)
     : LemmaGenerator(ctx, "Length") {}
 
 bool LengthProcessor::shouldProcess(const AtomResult &result) const {
-  NodeRef node = getAtom(result.id);
+  NodeRef node = result.atom;
   return isStrInRe(node);
 }
 
@@ -35,7 +35,7 @@ LengthProcessor::generate(const std::vector<AtomResult> &atom_results) {
   using namespace SMTParser;
 
   for (const auto &result : atom_results) {
-    NodeRef node = getAtom(result.id);
+    NodeRef node = result.atom;
     if (!node || !shouldProcess(result)) {
       continue;
     }

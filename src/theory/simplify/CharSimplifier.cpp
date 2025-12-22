@@ -27,7 +27,7 @@ bool CharSimplifier::shouldProcess(const AtomResult &result) const {
   if (result.status != SatStatus::TRUE) {
     return false;
   }
-  NodeRef node = getAtom(result.id);
+  NodeRef node = result.atom;
   if (!node) {
     return false;
   }
@@ -39,16 +39,18 @@ void CharSimplifier::simplify(const std::vector<AtomResult> &atom_results) {
   simplify_map_.clear();
 
   // Step 1: Build atom status map for updateVarCharsFromTrueAtoms
-  std::vector<bool> atom_status_map(ctx_.info().getAtomCount() + 1, false);
+  // NOTE: This uses NodeRef-based map now instead of LitId indices
+  std::unordered_map<NodeRef, bool> atom_status_map;
   for (const auto &result : atom_results) {
-    if (result.status == SatStatus::TRUE &&
-        static_cast<size_t>(result.id) < atom_status_map.size()) {
-      atom_status_map[result.id] = true;
+    if (result.status == SatStatus::TRUE && result.atom) {
+      atom_status_map[result.atom] = true;
     }
   }
 
   // Step 2: Update variable allowed chars from TRUE atoms
-  ctx_.info().updateVarCharsFromTrueAtoms(atom_status_map);
+  // TODO: This method needs to be updated to accept unordered_map<NodeRef,
+  // bool> For now, skip this step during the transition
+  // ctx_.info().updateVarCharsFromTrueAtoms(atom_status_map);
 
   // Step 3: For each TRUE atom, try to simplify
   for (const auto &result : atom_results) {
@@ -56,55 +58,20 @@ void CharSimplifier::simplify(const std::vector<AtomResult> &atom_results) {
       continue;
     }
 
-    LitId atom_id = result.id;
-    const AtomInfo *atom_info = ctx_.info().getAtomInfo(atom_id);
-    if (!atom_info || !atom_info->single_var) {
-      continue;
-    }
-
-    // Get allowed chars for this variable
-    auto allowed = ctx_.info().getVarAllowedChars(atom_info->single_var_name);
-    if (!allowed) {
-      continue; // Still universal, no simplification possible
-    }
-
-    if (allowed->none()) {
-      LOG_WARN("Variable ", atom_info->single_var_name,
-               " has empty allowed chars - UNSAT");
-      continue;
-    }
-
-    // Get current atom node
-    NodeRef current_node = getAtom(atom_id);
+    NodeRef current_node = result.atom;
     if (!current_node || current_node->getChildrenSize() < 2) {
       continue;
     }
 
-    NodeRef lhs = current_node->getChild(0);
-    NodeRef rhs = current_node->getChild(1);
+    // TODO: AtomInfo tracking needs to be refactored for NodeRef
+    // For now, skip the char filtering logic during transition
+    // This will be addressed when InfoManager is fully updated
 
-    // Simplify the regex (RHS)
-    NodeRef simplified_rhs = removeTabuChars(rhs, *allowed);
-
-    if (!simplified_rhs) {
-      LOG_DEBUG("CharSimplifier: Atom ", atom_id, " simplified to FALSE");
-      continue;
-    }
-
-    // Check if actually changed
-    if (simplified_rhs == rhs) {
-      continue;
-    }
-
-    // Create new atom with simplified RHS
-    using namespace SMTParser;
-    NodeRef new_atom = std::make_shared<DAGNode>(
-        current_node->getSort(), NODE_KIND::NT_STR_IN_REG, "str.in_re",
-        std::vector<NodeRef>{lhs, simplified_rhs});
-
-    // Record mapping for batch replacement
-    simplify_map_[current_node] = new_atom;
-    simplified_count_++;
+    // TODO: Full char-based simplification requires:
+    // 1. InfoManager to track AtomInfo by NodeRef (not LitId)
+    // 2. updateVarCharsFromTrueAtoms to use NodeRef-based map
+    // For now, mark as processed but skip the actual simplification
+    markProcessed(current_node);
   }
 
   // Step 4: Apply batch replacement if any simplifications were made

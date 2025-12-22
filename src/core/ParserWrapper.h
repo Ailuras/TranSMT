@@ -360,6 +360,61 @@ public:
    */
   bool isValid() const;
 
+  // ==========================================================================
+  // 7. CNF Conversion and Mapping (转化和映射接口)
+  // ==========================================================================
+
+  /**
+   * @brief Convert expression to CNF using Tseitin transformation
+   * @param expr Expression to convert
+   * @return CNF formula (AND of clauses)
+   */
+  NodeRef toCNF(NodeRef expr);
+
+  /**
+   * @brief Convert multiple expressions to CNF
+   * @param exprs Expressions to convert
+   * @return CNF formula (conjunction of all)
+   */
+  NodeRef toCNF(const std::vector<NodeRef> &exprs);
+
+  /**
+   * @brief Convert expression to Tseitin CNF with clause list
+   * @param expr Expression to convert
+   * @param clauses Output parameter - list of clause nodes
+   * @return CNF formula
+   */
+  NodeRef toTseitinCNF(NodeRef expr, std::vector<NodeRef> &clauses);
+
+  /**
+   * @brief Get the theory atom for a Tseitin boolean variable
+   * @param bool_var Boolean variable from Tseitin transformation
+   * @return Original theory atom, or nullptr if not a Tseitin var
+   */
+  NodeRef getCNFAtom(NodeRef bool_var) const;
+
+  /**
+   * @brief Get the boolean variable for a theory atom
+   * @param atom Theory atom
+   * @return Tseitin boolean variable, or nullptr if not in mapping
+   */
+  NodeRef getCNFBoolVar(NodeRef atom) const;
+
+  /**
+   * @brief Check if a node is a Tseitin-introduced boolean variable
+   */
+  bool isTseitinVar(NodeRef node) const;
+
+  /**
+   * @brief Get all theory atoms that have Tseitin mappings
+   */
+  std::vector<NodeRef> getCNFTheoryAtoms() const;
+
+  /**
+   * @brief Check if expression is already in CNF format
+   */
+  bool isCNF(NodeRef expr) const;
+
 private:
   std::unique_ptr<SMTParser::Parser> parser_;
 };

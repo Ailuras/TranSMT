@@ -40,11 +40,18 @@ enum class SatStatus {
   UNKNOWN // Atom is unassigned
 };
 
+// Atom type classification
+enum class AtomType {
+  THEORY_ATOM, // Normal theory atom (str.in_re, =, <, etc.)
+  TSEITIN_VAR  // Boolean variable introduced by Tseitin transformation
+};
+
 // Result from preprocessing for each atom
 struct AtomResult {
-  LitId id;         // Atom ID in InfoManager
+  NodeRef atom;     // The atom node itself (theory atom or Tseitin bool var)
   SatStatus status; // SAT assignment status
   bool is_new;      // True if this is a newly registered atom
+  AtomType type;    // Type of atom (theory or Tseitin)
 };
 
 // SAT result

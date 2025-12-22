@@ -1,27 +1,18 @@
-/**
- * @file SatProcessor.h
- * @brief SAT processor for pure integer-based CNF processing
- *
- * Handles CNF simplification using integer literals only,
- * without knowledge of the underlying theory atoms.
- */
-
 #ifndef REGSPLIT_PREPROCESS_SATPROCESSOR_H
 #define REGSPLIT_PREPROCESS_SATPROCESSOR_H
 
 #include "utils/Types.h"
 #include <unordered_map>
-#include <unordered_set>
 #include <vector>
 
 namespace REGSplit {
 
 /**
- * @brief Manages SAT formula processing (CNF simplification, propagation)
+ * @brief DAGNode-based SAT processor
  *
- * This class works purely with integer literals, without any knowledge
- * of the underlying theory atoms. The mapping between atoms and integers
- * is managed externally by PreprocessManager.
+ * Phase 1: Pass-through mode - no simplification
+ * Accepts CNF clauses as DAGNodes and returns them unchanged.
+ * Future: Implement unit propagation, tautology removal, subsumption.
  */
 class SatProcessor {
 public:
@@ -29,82 +20,43 @@ public:
   ~SatProcessor() = default;
 
   /**
-   * @brief Literal status after propagation
+   * @brief Load CNF formula (clause nodes)
+   * @param clauses Vector of clause DAGNodes from Tseitin CNF
    */
-  enum class LitStatus { TRUE, FALSE, UNKNOWN };
+  void loadFormula(const std::vector<NodeRef> &clauses);
 
   /**
-   * @brief Clear all data and load new clauses
-   * @param clauses CNF formula as vector of integer clause vectors
-   */
-  void loadFormula(const std::vector<Clause> &clauses);
-
-  /**
-   * @brief Perform Unit Propagation
-   * @return true if consistent, false if conflict (UNSAT)
-   */
-  bool propagate();
-
-  /**
-   * @brief Remove tautology clauses (A or ~A)
-   * @return number of clauses removed
-   */
-  size_t removeTautologies();
-
-  /**
-   * @brief Remove subsumed clauses
-   * @return number of clauses removed
-   */
-  size_t removeSubsumed();
-
-  /**
-   * @brief Apply all simplification strategies
-   * @return true if any simplification was applied
-   */
-  bool simplify();
-
-  /**
-   * @brief Full processing pipeline: simplify + propagate
-   * @return true if consistent, false if UNSAT
+   * @brief Process formula (currently pass-through)
+   * @return true if consistent, false if UNSAT detected
    */
   bool process();
 
   /**
-   * @brief Get the current simplified formula
+   * @brief Get simplified clauses
+   * @return Vector of clause nodes (currently unchanged)
    */
-  const std::vector<Clause> &getClauses() const { return clauses_; }
+  const std::vector<NodeRef> &getClauses() const { return clauses_; }
 
   /**
-   * @brief Get assignment map (variable ID -> true/false)
+   * @brief Get boolean variable assignments
+   * @return Map of atom → true/false
    */
-  const std::unordered_map<LitId, bool> &getAssignment() const {
+  const std::unordered_map<NodeRef, bool> &getAssignment() const {
     return assignment_;
   }
 
   /**
-   * @brief Get the status of all literals
+   * @brief Reset processor state
    */
-  std::unordered_map<LitId, LitStatus> getLitStatus() const;
-
-  /**
-   * @brief Get list of variables assigned TRUE
-   */
-  std::vector<LitId> getTrueVars() const;
-
-  /**
-   * @brief Get list of variables assigned FALSE
-   */
-  std::vector<LitId> getFalseVars() const;
-
-  /**
-   * @brief Get statistics
-   */
-  size_t getClauseCount() const { return clauses_.size(); }
-  size_t getAssignmentCount() const { return assignment_.size(); }
+  void reset();
 
 private:
-  std::vector<Clause> clauses_;
-  std::unordered_map<LitId, bool> assignment_;
+  std::vector<NodeRef> clauses_;                 // CNF clauses as DAGNodes
+  std::unordered_map<NodeRef, bool> assignment_; // atom → bool assignment
+
+  // Helper: Check if clause is a unit clause
+  // Returns: {is_unit, atom, polarity}
+  std::tuple<bool, NodeRef, bool> isUnitClause(NodeRef clause);
 };
 
 } // namespace REGSplit

@@ -1,13 +1,13 @@
 /**
  * @file PreprocessManager.h
- * @brief Unified preprocessing manager for two-phase architecture
+ * @brief Unified preprocessing manager using DAGNode-based CNF
  *
  * Manages the complete preprocessing pipeline:
  * 1. Atom collection from assertions
- * 2. Atom rewriting and simplification
- * 3. Integer mapping construction
- * 4. CNF conversion and SAT processing
- * 5. Formula rebuilding
+ * 2. Atom rewriting (via Rewriter)
+ * 3. Tseitin CNF conversion (via ParserWrapper)
+ * 4. SAT processing (via SatProcessor)
+ * 5. Building AtomResults from CNF mappings
  */
 
 #ifndef REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
@@ -16,22 +16,16 @@
 #include "preprocess/SatProcessor.h"
 #include "utils/Types.h"
 #include <memory>
+#include <set>
 #include <unordered_map>
 #include <vector>
 
 namespace REGSplit {
 
-class Context; // Forward declaration
+class Context;
 
 /**
- * @brief Unified preprocessing manager
- *
- * Handles the entire preprocessing phase:
- * - Collects atoms from assertions
- * - Applies rewrites and simplification
- * - Converts to CNF
- * - Performs SAT-level processing
- * - Rebuilds simplified formula
+ * @brief Unified preprocessing manager (DAGNode-based)
  */
 class PreprocessManager {
 public:
@@ -56,20 +50,24 @@ private:
 
   // Processing state
   bool is_unsat_ = false;
-  std::vector<LitId>
-      collected_atom_ids_; // Atoms collected in current iteration
-  std::unordered_map<NodeRef, NodeRef>
-      rewrite_map_; // old_atom → rewritten_atom
+  std::set<NodeRef> collected_atoms_; // Theory atoms collected this iteration
+  std::unordered_map<NodeRef, NodeRef> rewrite_map_; // old → rewritten
 
   // Internal methods
   void reset();
-  void collectAtomsWithRewrite();
+
+  // Step 1: Collect theory atoms from assertions
+  void collectAtoms();
   void collectAtomsFromNode(NodeRef node);
-  void applyRewrites(); // Apply batch replacement to assertions
-  std::vector<Clause> buildCnfFormula();
-  void convertToCNF(NodeRef node, std::vector<Clause> &out_clauses);
-  static bool isBoolOperator(int kind);
-  void rebuildAssertions();
+  bool isTheoryAtom(NodeRef node) const;
+
+  // Step 2: Apply rewrites to assertions
+  void applyRewrites();
+
+  // Step 3: Convert to Tseitin CNF and process with SAT
+  bool processCNF();
+
+  // Step 4: Build AtomResults from CNF mappings
   std::vector<AtomResult> buildAtomResults();
 };
 

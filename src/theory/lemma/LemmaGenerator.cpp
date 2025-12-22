@@ -17,12 +17,12 @@ LemmaGenerator::LemmaGenerator(Context &ctx, const std::string &name)
 bool LemmaGenerator::shouldProcess(const AtomResult &result) const {
   // If we've already generated lemmas for this atom and it's not a new/modified
   // assertion in this iteration, we can skip it.
-  if (isProcessed(result.id) && !result.is_new) {
+  if (isProcessed(result.atom) && !result.is_new) {
     return false;
   }
 
   // Basic check: must be a valid atom node
-  NodeRef node = ctx_.info().getAtom(result.id);
+  NodeRef node = result.atom;
   return node != nullptr;
 }
 
@@ -31,26 +31,18 @@ void LemmaGenerator::reset() {
   lemma_count_ = 0;
 }
 
-void LemmaGenerator::markProcessed(LitId id) { processed_atoms_.insert(id); }
+void LemmaGenerator::markProcessed(NodeRef atom) {
+  processed_atoms_.insert(atom);
+}
 
-bool LemmaGenerator::isProcessed(LitId id) const {
-  return processed_atoms_.find(id) != processed_atoms_.end();
+bool LemmaGenerator::isProcessed(NodeRef atom) const {
+  return processed_atoms_.find(atom) != processed_atoms_.end();
 }
 
 NodeRef LemmaGenerator::mkImplication(NodeRef premise, NodeRef conclusion) {
   // A → B  ≡  ¬A ∨ B
   NodeRef not_premise = mkNot(premise);
   return mkOr({not_premise, conclusion});
-}
-
-NodeRef LemmaGenerator::mkImplication(LitId premise_id, LitId conclusion_id) {
-  NodeRef premise = getAtom(premise_id);
-  NodeRef conclusion = getAtom(conclusion_id);
-  if (!premise || !conclusion) {
-    LOG_WARN(name_, ": Cannot create implication - invalid atom IDs");
-    return nullptr;
-  }
-  return mkImplication(premise, conclusion);
 }
 
 NodeRef LemmaGenerator::mkOr(const std::vector<NodeRef> &nodes) {
@@ -82,10 +74,6 @@ NodeRef LemmaGenerator::mkNot(NodeRef node) {
   using namespace SMTParser;
   return std::make_shared<DAGNode>(node->getSort(), NODE_KIND::NT_NOT, "not",
                                    std::vector<NodeRef>{node});
-}
-
-NodeRef LemmaGenerator::getAtom(LitId id) const {
-  return ctx_.info().getAtom(id);
 }
 
 bool LemmaGenerator::isStrInRe(NodeRef node) const {
