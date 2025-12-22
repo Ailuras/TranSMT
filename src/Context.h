@@ -75,7 +75,24 @@ public:
   // Boolean Variable Info Management
   // ==========================================================================
 
+  /**
+   * @brief Register a new bool variable with its metadata
+   * @param bool_var The boolean variable (Tseitin variable)
+   * @param type The type of the atom
+   * @param iteration The iteration number when this bool_var was created
+   */
   void registerBoolVar(NodeRef bool_var, AtomType type, int iteration);
+
+  /**
+   * @brief Remove a bool_var from index mapping (tombstone approach)
+   * @param bool_var The boolean variable to remove
+   *
+   * Sets the corresponding entry in index_to_bool_var_ to nullptr,
+   * creating a "hole" without compacting the vector. This preserves
+   * the stability of existing indices during deduplication.
+   */
+  void removeBoolVarIndex(NodeRef bool_var);
+
   const AtomInfo *getAtomInfo(NodeRef bool_var) const;
   const AtomInfo *getAtomInfoByAtom(NodeRef atom) const;
   void updateBoolVarStatus(NodeRef bool_var, SatStatus status);

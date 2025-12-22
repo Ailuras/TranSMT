@@ -649,9 +649,9 @@ void ParserWrapper::updateCNFAtom(NodeRef bool_var, NodeRef new_atom) {
   }
 }
 
-void ParserWrapper::mergeBoolVars(NodeRef keep_var, NodeRef remove_var) {
-  if (parser_) {
-    parser_->mergeBoolVars(keep_var, remove_var);
+void ParserWrapper::removeBoolVar(NodeRef bool_var) {
+  if (parser_ && bool_var) {
+    parser_->removeBoolVar(bool_var);
   }
 }
 

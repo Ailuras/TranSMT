@@ -428,11 +428,13 @@ public:
   void updateCNFAtom(NodeRef bool_var, NodeRef new_atom);
 
   /**
-   * @brief Merge two bool variables (redirect second to first)
-   * @param keep_var The bool variable to keep
-   * @param remove_var The bool variable to remove/alias
+   * @brief Remove a bool variable from CNF mapping
+   * @param bool_var The boolean variable to remove
+   *
+   * Completely removes the bool_var from parser's cnf_atom_map.
+   * Use this when deduplicating atoms to clean up non-representative bool vars.
    */
-  void mergeBoolVars(NodeRef keep_var, NodeRef remove_var);
+  void removeBoolVar(NodeRef bool_var);
 
   /**
    * @brief Get the CNF atom map (bool_var → atom)

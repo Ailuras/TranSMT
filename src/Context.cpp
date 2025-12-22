@@ -142,6 +142,24 @@ void Context::registerBoolVar(NodeRef bool_var, AtomType type, int iteration) {
   // Note: atom → bool_var mapping is maintained in parser.getCNFAtomMap()
 }
 
+void Context::removeBoolVarIndex(NodeRef bool_var) {
+  if (!bool_var)
+    return;
+
+  auto it = bool_var_map_.find(bool_var);
+  if (it == bool_var_map_.end())
+    return;
+
+  int index = it->second.index;
+  if (index >= 0 && index < static_cast<int>(index_to_bool_var_.size())) {
+    // Use tombstone approach: set to nullptr instead of removing
+    index_to_bool_var_[index] = nullptr;
+  }
+
+  // Also remove from bool_var_map_
+  bool_var_map_.erase(it);
+}
+
 const AtomInfo *Context::getAtomInfo(NodeRef bool_var) const {
   auto it = bool_var_map_.find(bool_var);
   return (it != bool_var_map_.end()) ? &it->second : nullptr;

@@ -131,6 +131,48 @@ private:
   /**
    * @brief Update BoolVarInfo statuses from SAT assignments
    */
+  void updateFromSatAssignments();
+
+  /**
+   * @brief Simplify regex atoms (character classes, etc.)
+   */
+  void simplifyRegexAtoms();
+
+  // ==========================================================================
+  // Deduplication Helper Functions
+  // ==========================================================================
+
+  /**
+   * @brief Build mapping from theory atoms to their bool_vars
+   * @return Map of atom → vector of bool_vars
+   */
+  std::unordered_map<NodeRef, std::vector<NodeRef>> buildAtomToVarsMap();
+
+  /**
+   * @brief Check for status conflicts within a group of bool_vars
+   * @param vars Vector of bool_vars pointing to the same atom
+   * @return true if conflict detected (both TRUE and FALSE present)
+   */
+  bool checkStatusConflict(const std::vector<NodeRef> &vars);
+
+  /**
+   * @brief Select representative bool_var from a group
+   * @param vars Vector of bool_vars pointing to the same atom
+   * @return The bool_var with minimum index
+   */
+  NodeRef selectRepresentative(const std::vector<NodeRef> &vars);
+
+  /**
+   * @brief Remove non-representative bool_vars and build replacement map
+   * @param representative The chosen representative bool_var
+   * @param vars All bool_vars in the group
+   * @param replacement_map Output: old_index → new_index mapping
+   * @return Number of bool_vars removed
+   */
+  size_t
+  removeNonRepresentatives(NodeRef representative,
+                           const std::vector<NodeRef> &vars,
+                           std::unordered_map<int, int> &replacement_map);
 };
 
 } // namespace REGSplit

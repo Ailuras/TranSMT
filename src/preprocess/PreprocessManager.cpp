@@ -59,13 +59,12 @@ std::vector<AtomInfo> PreprocessManager::process(int current_iteration) {
   LOG_INFO("Phase 1: Processed ", lemmas_processed, " lemmas");
 
   // Phase 2: Atom Processing
-  // 2a: Rewrite new atoms (normalization)
-  rewriteNewAtoms();
-
-  // 2b: Apply simplifications from queue
+  // 2a: Apply simplifications from queue
   size_t simplifications_processed = processSimplifications();
   LOG_INFO("Phase 2: Processed ", simplifications_processed,
            " simplifications");
+  // 2b: Rewrite new atoms (normalization)
+  rewriteNewAtoms();
 
   // 2c: Deduplication
   deduplicateAtoms();
@@ -216,62 +215,187 @@ void PreprocessManager::applySimplification(const SimplifyPair &pair) {
 }
 
 void PreprocessManager::deduplicateAtoms() {
-  // Build reverse map: atom -> list of bool vars
+  // Phase 1: Build atom → bool_vars mapping
+  auto atom_to_vars = buildAtomToVarsMap();
+
+  // Phase 2: Process each group of duplicate bool_vars
+  size_t total_removed = 0;
+  std::unordered_map<int, int> global_replacement_map;
+
+  for (const auto &[atom, vars] : atom_to_vars) {
+    if (vars.size() <= 1)
+      continue; // No duplicates
+
+    LOG_DEBUG("Found ", vars.size(), " bool_vars for atom: ", atom->toString());
+
+    // Check for status conflicts
+    if (checkStatusConflict(vars)) {
+      LOG_INFO("UNSAT: Status conflict detected during deduplication");
+      is_unsat_ = true;
+      return; // Early exit on conflict
+    }
+
+    // Select representative (min index)
+    NodeRef representative = selectRepresentative(vars);
+    if (!representative) {
+      LOG_WARN("Failed to select representative for atom: ", atom->toString());
+      continue;
+    }
+
+    // Remove non-representatives and build replacement map
+    size_t removed =
+        removeNonRepresentatives(representative, vars, global_replacement_map);
+    total_removed += removed;
+
+    if (removed > 0) {
+      LOG_DEBUG("Selected representative: ", representative->toString(),
+                " (removed ", removed, " duplicates)");
+    }
+  }
+
+  // Phase 3: Update all CNF clauses with the replacement map
+  if (total_removed > 0) {
+    LOG_INFO("Deduplicated: removed ", total_removed, " duplicate bool_vars");
+    ctx_.updateClausesWithReplacement(global_replacement_map);
+  } else {
+    LOG_DEBUG("No duplicates found in deduplication pass");
+  }
+}
+
+// =============================================================================
+// Deduplication Helper Functions
+// =============================================================================
+
+std::unordered_map<NodeRef, std::vector<NodeRef>>
+PreprocessManager::buildAtomToVarsMap() {
   std::unordered_map<NodeRef, std::vector<NodeRef>> atom_to_vars;
 
   for (const auto &[bool_var, info] : ctx_.getBoolVarMap()) {
     if (bool_var->isNot())
       continue; // Skip negations
 
-    // Get atom from parser
+    // Get theory atom from parser
     NodeRef atom = ctx_.parser().getCNFAtom(bool_var);
     if (atom) {
       atom_to_vars[atom].push_back(bool_var);
     }
   }
 
-  // Merge duplicates
-  size_t merged = 0;
-  for (const auto &[atom, vars] : atom_to_vars) {
-    if (vars.size() > 1) {
-      // Keep first, merge others
-      NodeRef keep = vars[0];
-      for (size_t i = 1; i < vars.size(); ++i) {
-        ctx_.parser().mergeBoolVars(keep, vars[i]);
-        ++merged;
-      }
+  return atom_to_vars;
+}
+
+bool PreprocessManager::checkStatusConflict(const std::vector<NodeRef> &vars) {
+  bool has_true = false;
+  bool has_false = false;
+
+  for (const auto &bool_var : vars) {
+    const auto *info = ctx_.getAtomInfo(bool_var);
+    if (!info)
+      continue;
+
+    if (info->status == SatStatus::TRUE) {
+      has_true = true;
+    } else if (info->status == SatStatus::FALSE) {
+      has_false = true;
+    }
+
+    // Early exit if conflict detected
+    if (has_true && has_false) {
+      LOG_INFO("Status conflict detected for atom: ",
+               ctx_.parser().getCNFAtom(vars[0])->toString());
+      return true;
     }
   }
 
-  if (merged > 0) {
-    LOG_INFO("Deduplicated: merged ", merged, " bool vars");
+  return false;
+}
 
-    // Update clauses with merged vars
-    // Build replacement map: removed_id -> keep_id
-    std::unordered_map<int, int> replacement;
-    for (const auto &[atom, vars] : atom_to_vars) {
-      if (vars.size() > 1) {
-        for (size_t i = 1; i < vars.size(); ++i) {
-          int keep_id = ctx_.ensureAtomIndex(vars[0]);
-          int rem_id = ctx_.ensureAtomIndex(vars[i]);
-          if (keep_id > 0 && rem_id > 0) {
-            auto &map = ctx_.getBoolVarMapMutable();
-            auto it_keep = map.find(vars[0]);
-            auto it_rem = map.find(vars[i]);
-            if (it_rem != map.end()) {
-              it_rem->second.index = keep_id;
-            }
-            if (it_keep != map.end()) {
-              it_keep->second.index = keep_id;
-            }
-            replacement[rem_id] = keep_id;
-          }
-        }
-      }
+NodeRef
+PreprocessManager::selectRepresentative(const std::vector<NodeRef> &vars) {
+  if (vars.empty())
+    return nullptr;
+
+  // Select the bool_var with minimum index
+  NodeRef representative = vars[0];
+  int min_index = INT_MAX;
+
+  for (const auto &bool_var : vars) {
+    const auto *info = ctx_.getAtomInfo(bool_var);
+    if (info && info->index < min_index) {
+      min_index = info->index;
+      representative = bool_var;
     }
-
-    ctx_.updateClausesWithReplacement(replacement);
   }
+
+  return representative;
+}
+
+size_t PreprocessManager::removeNonRepresentatives(
+    NodeRef representative, const std::vector<NodeRef> &vars,
+    std::unordered_map<int, int> &replacement_map) {
+
+  if (vars.size() <= 1)
+    return 0; // No removal needed
+
+  const auto *rep_info = ctx_.getAtomInfo(representative);
+  if (!rep_info)
+    return 0;
+
+  int rep_index = rep_info->index;
+  size_t removed_count = 0;
+
+  // Propagate known status to representative if it's UNKNOWN
+  SatStatus known_status = SatStatus::UNKNOWN;
+  for (const auto &bool_var : vars) {
+    if (bool_var == representative)
+      continue;
+
+    const auto *info = ctx_.getAtomInfo(bool_var);
+    if (!info)
+      continue;
+
+    if (info->status != SatStatus::UNKNOWN) {
+      known_status = info->status;
+      break; // Found a known status
+    }
+  }
+
+  // If representative is UNKNOWN but we found a known status, propagate it
+  if (rep_info->status == SatStatus::UNKNOWN &&
+      known_status != SatStatus::UNKNOWN) {
+    ctx_.updateBoolVarStatus(representative, known_status);
+    LOG_DEBUG("Propagated status ", static_cast<int>(known_status),
+              " to representative: ", representative->toString());
+  }
+
+  // Remove all non-representative bool_vars
+  for (const auto &bool_var : vars) {
+    if (bool_var == representative)
+      continue;
+
+    const auto *info = ctx_.getAtomInfo(bool_var);
+    if (!info)
+      continue;
+
+    int old_index = info->index;
+
+    // Build replacement map for clause updates
+    replacement_map[old_index] = rep_index;
+
+    // Remove from Context's index mapping (tombstone)
+    ctx_.removeBoolVarIndex(bool_var);
+
+    // Remove from parser's CNF mapping
+    ctx_.parser().removeBoolVar(bool_var);
+
+    ++removed_count;
+
+    LOG_DEBUG("Removed duplicate bool_var[", old_index,
+              "]: ", bool_var->toString(), " -> rep[", rep_index,
+              "]: ", representative->toString());
+  }
+
+  return removed_count;
 }
 
 // =============================================================================
