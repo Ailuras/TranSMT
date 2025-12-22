@@ -21,7 +21,10 @@ namespace REGSplit {
  */
 class SimplifierRegistry {
 public:
-  SimplifierRegistry() = default;
+  /**
+   * @brief Constructor - registers all simplifiers
+   */
+  explicit SimplifierRegistry(Context &ctx);
   ~SimplifierRegistry() = default;
 
   /**

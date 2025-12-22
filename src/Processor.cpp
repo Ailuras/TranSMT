@@ -4,12 +4,10 @@
  */
 
 #include "Processor.h"
-#include "theory/lemma/LengthProcessor.h"
-#include "theory/lemma/SplitProcessor.h"
-#include "theory/lemma/SubsumptionProcessor.h"
 #include "utils/Comment.h"
 #include "utils/Logger.h"
 #include <fstream>
+#include <sstream>
 
 namespace REGSplit {
 
@@ -19,7 +17,6 @@ Processor::~Processor() = default;
 
 bool Processor::loadFile(const std::string &input_file) {
   input_file_ = input_file;
-  LOG_INFO("Loading file: ", input_file);
 
   ctx_ = std::make_unique<Context>();
   if (!ctx_->loadFile(input_file)) {
@@ -32,7 +29,6 @@ bool Processor::loadFile(const std::string &input_file) {
     return false;
   }
 
-  LOG_INFO("Context initialized successfully");
   return true;
 }
 
@@ -40,20 +36,8 @@ void Processor::initProcessors() {
   // Create unified preprocessor
   preprocess_manager_ = std::make_unique<PreprocessManager>(*ctx_);
 
-  // Create theory manager
+  // Create theory manager (auto-registers simplifiers and lemma generators)
   theory_manager_ = std::make_unique<TheoryManager>(*ctx_);
-
-  // Register simplifiers (run first)
-  // NOTE: CharSimplifier is disabled pending refactoring
-  // theory_manager_->registerSimplifier(std::make_unique<CharSimplifier>(*ctx_));
-
-  // Register lemma generators (run after simplifiers)
-  theory_manager_->registerLemmaGenerator(
-      std::make_unique<LengthProcessor>(*ctx_));
-  theory_manager_->registerLemmaGenerator(
-      std::make_unique<SubsumptionProcessor>(*ctx_));
-  theory_manager_->registerLemmaGenerator(
-      std::make_unique<SplitProcessor>(*ctx_));
 
   LOG_INFO("Registered ", theory_manager_->getSimplifierCount(),
            " simplifiers, ", theory_manager_->getLemmaGeneratorCount(),
@@ -66,7 +50,6 @@ void Processor::process() {
 
   // Initialize data
   LOG_INFO("Loading data...");
-  ctx_->scanVariables();
 
   // Initialize processors
   initProcessors();
@@ -82,6 +65,9 @@ void Processor::process() {
 
     // Preprocessing phase
     auto atom_results = preprocess_manager_->process();
+
+    debugPrintAtoms();
+    debugPrintCNF();
 
     // Check if UNSAT detected
     if (preprocess_manager_->isUnsat()) {
@@ -110,7 +96,7 @@ void Processor::process() {
 // =============================================================================
 
 size_t Processor::theoryProcess(const std::vector<AtomInfo> &atom_results) {
-  LOG_DEBUG("Phase 2: Theory Processing");
+  LOG_DEBUG("Theory Processing Phase");
 
   // Run theory manager (lemma generators + simplifiers)
   auto lemmas = theory_manager_->process(atom_results);
@@ -158,6 +144,47 @@ void Processor::writeOutput(const std::string &output_file) {
   out.close();
 
   LOG_INFO("Output written");
+}
+
+void Processor::debugPrintAtoms() const {
+  if (!ctx_)
+    return;
+
+  LOG_INFO("=== Debug: Atoms (index -> expr) ===");
+  for (const auto &[bv, info] : ctx_->getBoolVarMap()) {
+    int idx = info.index;
+    if (idx == 0) {
+      idx = const_cast<Context &>(*ctx_).ensureAtomIndex(bv);
+    }
+    NodeRef atom = ctx_->parser().getCNFAtom(bv);
+    if (!atom)
+      atom = bv;
+    std::string readable = Comment::toReadable(atom);
+    LOG_INFO("  [", idx, "] ", readable);
+  }
+}
+
+void Processor::debugPrintCNF() const {
+  if (!ctx_)
+    return;
+  const CNF &cnf = ctx_->getCNF();
+  LOG_INFO("=== Debug: CNF (", cnf.clauses.size(), " clauses) ===");
+  int cid = 0;
+  for (const auto &clause : cnf.clauses) {
+    std::ostringstream oss;
+    for (size_t i = 0; i < clause.size(); ++i) {
+      int lit = clause[i];
+      int var = std::abs(lit);
+      NodeRef atom = ctx_->getAtomByIndex(var);
+      std::string readable = atom ? Comment::toReadable(atom) : "<null>";
+      if (lit < 0)
+        readable = "¬(" + readable + ")";
+      if (i > 0)
+        oss << " ∨ ";
+      oss << readable;
+    }
+    LOG_INFO("  [", cid++, "] ", oss.str());
+  }
 }
 
 } // namespace REGSplit

@@ -4,11 +4,17 @@
  */
 
 #include "theory/simplify/SimplifierRegistry.h"
-#include "dag.h"
+#include "theory/simplify/CharSimplifier.h"
 #include "utils/Logger.h"
-#include "dag.h"
 
 namespace REGSplit {
+
+SimplifierRegistry::SimplifierRegistry(Context &ctx) {
+  // Register all simplifiers here
+  // Temporarily disabled for debugging preprocessing phase
+  // registerSimplifier(std::make_unique<CharSimplifier>(ctx));
+  LOG_INFO("SimplifierRegistry: All simplifiers disabled for debugging");
+}
 
 void SimplifierRegistry::registerSimplifier(
     std::unique_ptr<Simplifier> simplifier) {

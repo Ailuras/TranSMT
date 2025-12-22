@@ -21,7 +21,10 @@ namespace REGSplit {
  */
 class LemmaRegistry {
 public:
-  LemmaRegistry() = default;
+  /**
+   * @brief Constructor - registers all lemma generators
+   */
+  explicit LemmaRegistry(Context &ctx);
   ~LemmaRegistry() = default;
 
   /**

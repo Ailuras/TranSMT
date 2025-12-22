@@ -4,11 +4,21 @@
  */
 
 #include "theory/lemma/LemmaRegistry.h"
-#include "dag.h"
+#include "theory/lemma/LengthProcessor.h"
+#include "theory/lemma/SplitProcessor.h"
+#include "theory/lemma/SubsumptionProcessor.h"
 #include "utils/Logger.h"
-#include "dag.h"
 
 namespace REGSplit {
+
+LemmaRegistry::LemmaRegistry(Context &ctx) {
+  // Register all lemma generators here
+  // Temporarily disabled for debugging preprocessing phase
+  // registerGenerator(std::make_unique<LengthProcessor>(ctx));
+  // registerGenerator(std::make_unique<SplitProcessor>(ctx));
+  // registerGenerator(std::make_unique<SubsumptionProcessor>(ctx));
+  LOG_INFO("LemmaRegistry: All generators disabled for debugging");
+}
 
 void LemmaRegistry::registerGenerator(
     std::unique_ptr<LemmaGenerator> generator) {

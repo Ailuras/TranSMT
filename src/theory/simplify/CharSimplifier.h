@@ -9,7 +9,6 @@
 #include "theory/simplify/Simplifier.h"
 #include "utils/CharBitSet.h"
 #include "utils/Types.h"
-#include <unordered_map>
 #include <vector>
 
 namespace REGSplit {
@@ -49,8 +48,6 @@ public:
 
 private:
   size_t simplified_count_ = 0;
-  std::unordered_map<NodeRef, NodeRef>
-      simplify_map_; // old_atom → simplified_atom
 
   /**
    * @brief Remove characters not in allowed set from regex

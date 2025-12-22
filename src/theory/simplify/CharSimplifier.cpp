@@ -36,61 +36,71 @@ bool CharSimplifier::shouldProcess(const AtomInfo &result) const {
 
 void CharSimplifier::simplify(const std::vector<AtomInfo> &atom_results) {
   simplified_count_ = 0;
-  simplify_map_.clear();
 
-  // Step 1: Build atom status map for updateVarCharsFromTrueAtoms
-  // NOTE: This uses NodeRef-based map now instead of LitId indices
-  std::unordered_map<NodeRef, bool> atom_status_map;
-  for (const auto &result : atom_results) {
-    if (result.status == SatStatus::TRUE && getAtom(result)) {
-      atom_status_map[getAtom(result)] = true;
+  // Step 1: Collect allowed characters for each variable
+  std::unordered_map<NodeRef, CharBitSet> var_allowed_chars;
+
+  for (const auto &info : atom_results) {
+    if (!shouldProcess(info))
+      continue;
+
+    NodeRef atom = getAtom(info);
+    if (!atom || atom->getChildrenSize() < 2)
+      continue;
+
+    NodeRef var = atom->getChild(0);   // x in (str.in_re x R)
+    NodeRef regex = atom->getChild(1); // R in (str.in_re x R)
+
+    // Extract character set from regex
+    CharBitSet regex_chars = ParserWrapper::extractCharsFromRegex(regex);
+
+    // Update variable's allowed characters: intersection
+    if (var_allowed_chars.count(var)) {
+      var_allowed_chars[var] &= regex_chars;
+    } else {
+      var_allowed_chars[var] = regex_chars;
     }
   }
 
-  // Step 2: Update variable allowed chars from TRUE atoms
-  // TODO: This method needs to be updated to accept unordered_map<NodeRef,
-  // bool> For now, skip this step during the transition
-  // ctx_.updateVarCharsFromTrueAtoms(atom_status_map);
-
-  // Step 3: For each TRUE atom, try to simplify
-  for (const auto &result : atom_results) {
-    if (!shouldProcess(result)) {
+  // Step 2: For each TRUE atom, try to simplify
+  for (const auto &info : atom_results) {
+    if (!shouldProcess(info))
       continue;
+
+    NodeRef atom = getAtom(info);
+    if (!atom || atom->getChildrenSize() < 2)
+      continue;
+
+    NodeRef var = atom->getChild(0);
+    NodeRef regex = atom->getChild(1);
+
+    // Get allowed characters for this variable
+    auto it = var_allowed_chars.find(var);
+    if (it == var_allowed_chars.end())
+      continue;
+
+    const CharBitSet &allowed = it->second;
+
+    // Simplify regex by removing forbidden characters
+    NodeRef simplified_regex = removeTabuChars(regex, allowed);
+
+    // If simplified and different from original
+    if (simplified_regex && simplified_regex != regex) {
+      // Construct new atom: (str.in_re var simplified_regex)
+      NodeRef new_atom = ctx_.parser().mkStrInReg(var, simplified_regex);
+
+      // Push to simplification queue for incremental processing
+      ctx_.pushSimplifyPair(info.index, new_atom);
+      simplified_count_++;
     }
 
-    NodeRef current_node = getAtom(result);
-    if (!current_node || current_node->getChildrenSize() < 2) {
-      continue;
-    }
-
-    // TODO: AtomInfo tracking needs to be refactored for NodeRef
-    // For now, skip the char filtering logic during transition
-    // This will be addressed when InfoManager is fully updated
-
-    // TODO: Full char-based simplification requires:
-    // 1. InfoManager to track AtomInfo by NodeRef (not LitId)
-    // 2. updateVarCharsFromTrueAtoms to use NodeRef-based map
-    // For now, mark as processed but skip the actual simplification
-    markProcessed(current_node);
+    // Mark as processed
+    markProcessed(atom);
   }
 
-  // Step 4: Apply batch replacement if any simplifications were made
-  if (!simplify_map_.empty()) {
-    LOG_INFO("CharSimplifier: Applying ", simplify_map_.size(),
+  if (simplified_count_ > 0) {
+    LOG_INFO("CharSimplifier: Generated ", simplified_count_,
              " simplifications");
-
-    auto assertions = ctx_.parser().getAssertions();
-    std::vector<NodeRef> new_assertions;
-    new_assertions.reserve(assertions.size());
-
-    for (const auto &assertion : assertions) {
-      NodeRef replaced = ctx_.parser().replaceAtoms(assertion, simplify_map_);
-      new_assertions.push_back(replaced);
-    }
-
-    ctx_.parser().setAssertions(new_assertions);
-
-    LOG_INFO("CharSimplifier: Simplified ", simplified_count_, " atoms");
   }
 }
 

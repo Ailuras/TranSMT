@@ -30,8 +30,15 @@ using LitId = int32_t; // Positive = positive polarity, negative = negated
 using ClauseId = uint32_t;
 using LemmaId = uint32_t;
 
-// Clause is a disjunction of literals (integers for solver)
-using Clause = std::vector<LitId>;
+// 轻量级 SAT/CNF 表示：变量用正整数编号，文字用有符号整数表示极性
+using Lit = int;                  // ±var_id，var_id 从 1 开始
+using Clause = std::vector<Lit>;  // 子句：文字的或
+
+struct CNF {
+  std::vector<Clause> clauses; // 合取范式：子句的与
+  void clear() { clauses.clear(); }
+  bool empty() const { return clauses.empty(); }
+};
 
 // =============================================================================
 // SAT/CNF Types
@@ -55,17 +62,6 @@ enum class AtomType {
 // =============================================================================
 
 /**
- * @brief CNF clause with metadata
- */
-struct SatClause {
-  NodeRef clause; // CNF clause (OR of literals)
-  int iteration;  // Iteration when this clause was added
-
-  SatClause() : clause(nullptr), iteration(0) {}
-  SatClause(NodeRef c, int iter) : clause(c), iteration(iter) {}
-};
-
-/**
  * @brief Atom tracking info (unified structure)
  *
  * Tracks bool var status. To get the theory atom, use:
@@ -73,27 +69,29 @@ struct SatClause {
  */
 struct AtomInfo {
   NodeRef bool_var; // Tseitin variable (temp_N) or the atom itself
+  int index;        // 轻量 CNF 编号（1-based），0 表示尚未注册
   AtomType type;    // THEORY_ATOM or TSEITIN_VAR
   SatStatus status; // TRUE/FALSE/UNKNOWN from SAT processing
   int iteration;    // First seen iteration
   bool is_new;      // New in current iteration
 
   AtomInfo()
-      : bool_var(nullptr), type(AtomType::THEORY_ATOM),
+      : bool_var(nullptr), index(0), type(AtomType::THEORY_ATOM),
         status(SatStatus::UNKNOWN), iteration(0), is_new(true) {}
 
   AtomInfo(NodeRef bv, AtomType t, int iter)
-      : bool_var(bv), type(t), status(SatStatus::UNKNOWN), iteration(iter),
+      : bool_var(bv), index(0), type(t), status(SatStatus::UNKNOWN),
+        iteration(iter),
         is_new(true) {}
 };
 
 /**
  * @brief Simplification pair for atom replacement
  *
- * First: bool_var (identifies which AtomInfo to update)
+ * First: atom index (CNF 编号，1-based)
  * Second: new_atom (the new atom to associate with this bool_var)
  */
-using SimplifyPair = std::pair<NodeRef, NodeRef>;
+using SimplifyPair = std::pair<int, NodeRef>;
 
 // =============================================================================
 // Other Types

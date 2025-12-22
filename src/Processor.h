@@ -58,6 +58,10 @@ private:
   void initProcessors();
   void registerRegexAtoms();
 
+  // Debug helpers
+  void debugPrintCNF() const;
+  void debugPrintAtoms() const;
+
   static constexpr int MAX_ITERATIONS = 4;
 };
 

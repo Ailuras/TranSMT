@@ -48,8 +48,8 @@ public:
    * @return Generated lemmas
    *
    * Execution order:
-   * 1. Run all simplifiers (may modify atoms or assert constraints)
-   * 2. Run all lemma generators (generate new lemmas)
+   * 1. Run all lemma generators (generate new lemmas)
+   * 2. Run all simplifiers (may modify atoms or assert constraints)
    */
   std::vector<NodeRef> process(const std::vector<AtomInfo> &atom_results);
 

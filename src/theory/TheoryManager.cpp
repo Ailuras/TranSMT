@@ -1,23 +1,15 @@
-/**
- * @file TheoryManager.cpp
- * @brief Implementation of TheoryManager
- */
-
 #include "theory/TheoryManager.h"
-#include "dag.h"
 #include "Context.h"
-#include "dag.h"
 #include "utils/Logger.h"
-#include "dag.h"
-
-#include "Context.h"
-#include "dag.h"
-#include "utils/ParserWrapper.h"
-#include "dag.h"
 
 namespace REGSplit {
 
-TheoryManager::TheoryManager(Context &ctx) : ctx_(ctx) {}
+TheoryManager::TheoryManager(Context &ctx)
+    : ctx_(ctx),
+      simplifier_registry_(
+          ctx), // Pass Context to SimplifierRegistry (auto-registers)
+      lemma_registry_(ctx) { // Pass Context to LemmaRegistry (auto-registers)
+}
 
 void TheoryManager::registerSimplifier(std::unique_ptr<Simplifier> simplifier) {
   simplifier_registry_.registerSimplifier(std::move(simplifier));
@@ -35,10 +27,12 @@ TheoryManager::process(const std::vector<AtomInfo> &atom_results) {
   // Step 1: Run all lemma generators (based on current atom structure)
   auto lemmas = lemma_registry_.runAll(atom_results);
 
-  // Step 2: Assert lemmas directly and record them (using ctx_)
+  // Step 2: Record lemmas for logging (will be processed via lemma queue)
   for (auto &lemma : lemmas) {
     ctx_.addLemma(lemma, "theory");
-    ctx_.parser().assertNode(lemma);
+    // Note: Lemmas are returned to Processor, which pushes them to lemma_queue_
+    // This ensures all lemmas go through PreprocessManager for uniform
+    // processing
   }
 
   // Step 3: Run all simplifiers (modify atoms for next iteration)

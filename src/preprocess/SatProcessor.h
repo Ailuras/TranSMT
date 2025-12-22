@@ -2,17 +2,15 @@
 #define REGSPLIT_PREPROCESS_SATPROCESSOR_H
 
 #include "utils/Types.h"
-#include <unordered_map>
 #include <vector>
 
 namespace REGSplit {
 
 /**
- * @brief DAGNode-based SAT processor
+ * @brief 轻量级 CNF SAT 预处理器：单元传播至不动点
  *
- * Phase 1: Pass-through mode - no simplification
- * Accepts CNF clauses as DAGNodes and returns them unchanged.
- * Future: Implement unit propagation, tautology removal, subsumption.
+ * 输入输出均为整数 CNF，变量用正整数编号，文字用正负号表示极性。
+ * 会就地精简 CNF，并将确定的布尔赋值写回 AtomInfo.status。
  */
 class SatProcessor {
 public:
@@ -20,43 +18,19 @@ public:
   ~SatProcessor() = default;
 
   /**
-   * @brief Load CNF formula (clause nodes)
-   * @param clauses Vector of clause DAGNodes from Tseitin CNF
+   * @brief 对 CNF 进行单元传播化简
+   * @param cnf      轻量 CNF，函数内会原地删除已满足/已判假的文字
+   * @param atoms    AtomInfo 指针列表，按 index 对应变量编号
+   * @return true 若未检测到冲突；false 表示 UNSAT
    */
-  void loadFormula(const std::vector<NodeRef> &clauses);
-
-  /**
-   * @brief Process formula (currently pass-through)
-   * @return true if consistent, false if UNSAT detected
-   */
-  bool process();
-
-  /**
-   * @brief Get simplified clauses
-   * @return Vector of clause nodes (currently unchanged)
-   */
-  const std::vector<NodeRef> &getClauses() const { return clauses_; }
-
-  /**
-   * @brief Get boolean variable assignments
-   * @return Map of atom → true/false
-   */
-  const std::unordered_map<NodeRef, bool> &getAssignment() const {
-    return assignment_;
-  }
-
-  /**
-   * @brief Reset processor state
-   */
-  void reset();
+  bool process(CNF &cnf, const std::vector<AtomInfo *> &atoms);
 
 private:
-  std::vector<NodeRef> clauses_;                 // CNF clauses as DAGNodes
-  std::unordered_map<NodeRef, bool> assignment_; // atom → bool assignment
-
-  // Helper: Check if clause is a unit clause
-  // Returns: {is_unit, atom, polarity}
-  std::tuple<bool, NodeRef, bool> isUnitClause(NodeRef clause);
+  static int maxVar(const CNF &cnf);
+  static void seedAssignments(const std::vector<AtomInfo *> &atoms,
+                              std::vector<int8_t> &assign);
+  static void applyAssignmentsToAtoms(const std::vector<int8_t> &assign,
+                                      const std::vector<AtomInfo *> &atoms);
 };
 
 } // namespace REGSplit

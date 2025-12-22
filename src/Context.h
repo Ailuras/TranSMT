@@ -87,14 +87,21 @@ public:
   void nextIteration() { ++current_iteration_; }
 
   // ==========================================================================
-  // SAT Clauses Management
+  // CNF Management (轻量级 SAT 表示)
   // ==========================================================================
 
-  void addSatClause(NodeRef clause);
-  void addSatClauses(const std::vector<NodeRef> &clauses);
-  const std::vector<SatClause> &getSatClauses() const { return sat_clauses_; }
+  int ensureAtomIndex(NodeRef bool_var);
+  NodeRef getAtomByIndex(int index) const;
+  NodeRef getBoolVarByIndex(int index) const;
+
+  void addClauseFromNode(NodeRef clause);
+  void addCNFFromNode(NodeRef cnf_expr);
+  void addClause(const Clause &clause) { cnf_.clauses.push_back(clause); }
+  const CNF &getCNF() const { return cnf_; }
+  CNF &getCNFMutable() { return cnf_; }
+
   void updateClausesWithReplacement(
-      const std::unordered_map<NodeRef, NodeRef> &replacement_map);
+      const std::unordered_map<int, int> &replacement_map);
 
   // ==========================================================================
   // Boolean Variable Info Management
@@ -104,8 +111,12 @@ public:
   const AtomInfo *getAtomInfo(NodeRef bool_var) const;
   const AtomInfo *getAtomInfoByAtom(NodeRef atom) const;
   void updateBoolVarStatus(NodeRef bool_var, SatStatus status);
+  void updateBoolVarStatusByIndex(int index, SatStatus status);
   void resetNewFlags();
   const std::unordered_map<NodeRef, AtomInfo> &getBoolVarMap() const {
+    return bool_var_map_;
+  }
+  std::unordered_map<NodeRef, AtomInfo> &getBoolVarMapMutable() {
     return bool_var_map_;
   }
   std::vector<AtomInfo> getAtomInfos() const;
@@ -123,7 +134,7 @@ public:
   // Simplification Queue
   // ==========================================================================
 
-  void pushSimplifyPair(NodeRef bool_var, NodeRef new_atom);
+  void pushSimplifyPair(int atom_index, NodeRef new_atom);
   SimplifyPair popSimplifyPair();
   bool isSimplifyQueueEmpty() const { return simplify_queue_.empty(); }
 
@@ -140,7 +151,6 @@ public:
 
   void addVariable(const VariableInfo &var);
   const std::vector<VariableInfo> &getVariables() const { return variables_; }
-  void scanVariables();
 
   // ==========================================================================
   // Static Helper Methods
@@ -154,8 +164,8 @@ private:
   // Iteration tracking
   int current_iteration_ = 0;
 
-  // SAT clauses storage
-  std::vector<SatClause> sat_clauses_;
+  // 轻量 CNF 存储
+  CNF cnf_;
 
   // Boolean variable tracking (unified)
   std::unordered_map<NodeRef, AtomInfo> bool_var_map_;
@@ -168,6 +178,11 @@ private:
   // Legacy storage
   std::vector<Lemma> lemmas_;
   std::vector<VariableInfo> variables_;
+
+  // 原子编号映射
+  std::unordered_map<NodeRef, int> atom_to_index_;
+  std::vector<NodeRef> index_to_atom_;     // index = position + 1 （理论原子）
+  std::vector<NodeRef> index_to_bool_var_; // index -> 原布尔变量
 };
 
 } // namespace REGSplit

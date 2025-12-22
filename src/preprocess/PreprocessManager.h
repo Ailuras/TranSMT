@@ -129,7 +129,6 @@ private:
   /**
    * @brief Update BoolVarInfo statuses from SAT assignments
    */
-  void updateStatusFromSat();
 };
 
 } // namespace REGSplit

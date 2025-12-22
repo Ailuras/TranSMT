@@ -5,11 +5,13 @@
 
 #include "preprocess/PreprocessManager.h"
 #include "Context.h"
-#include "preprocess/Rewriter.h"
-#include "utils/Logger.h"
 #include "dag.h"
 #include "kind.h"
+#include "preprocess/Rewriter.h"
+#include "utils/Logger.h"
 #include "utils/ParserWrapper.h"
+#include <cstdlib>
+#include <unordered_map>
 
 namespace REGSplit {
 
@@ -75,9 +77,6 @@ std::vector<AtomInfo> PreprocessManager::process() {
     return {};
   }
 
-  // Update statuses from SAT
-  updateStatusFromSat();
-
   // Build and return AtomInfos
   return ctx_.getAtomInfos();
 }
@@ -108,38 +107,21 @@ void PreprocessManager::processOneLemma(NodeRef lemma) {
   if (!lemma)
     return;
 
-  // Convert to CNF
-  NodeRef cnf = ctx_.parser().toCNF(lemma);
-  if (!cnf) {
+  NodeRef cnf_node = ctx_.parser().toCNF(lemma);
+  if (!cnf_node) {
     LOG_WARN("toCNF returned null for lemma");
     return;
   }
 
-  // Extract clauses from CNF (AND of clauses)
-  std::vector<NodeRef> clauses;
-  if (cnf->isAnd()) {
-    for (size_t i = 0; i < cnf->getChildrenSize(); ++i) {
-      clauses.push_back(cnf->getChild(i));
-    }
-  } else if (cnf->isTrue()) {
-    // Trivially true, no clauses to add
-    return;
-  } else if (cnf->isFalse()) {
-    // UNSAT
+  if (cnf_node->isFalse()) {
     is_unsat_ = true;
     return;
-  } else {
-    // Single clause
-    clauses.push_back(cnf);
   }
 
-  // Add clauses to InfoManager
-  ctx_.addSatClauses(clauses);
-
-  // Sync bool vars from parser's CNF maps
+  ctx_.addCNFFromNode(cnf_node);
   syncBoolVarsFromParser();
 
-  LOG_DEBUG("Lemma converted to ", clauses.size(), " clauses");
+  LOG_DEBUG("Lemma added to lightweight CNF");
 }
 
 void PreprocessManager::syncBoolVarsFromParser() {
@@ -213,12 +195,17 @@ size_t PreprocessManager::processSimplifications() {
 }
 
 void PreprocessManager::applySimplification(const SimplifyPair &pair) {
-  NodeRef bool_var = pair.first;
+  int atom_index = pair.first;
   NodeRef new_atom = pair.second;
 
-  if (!bool_var || !new_atom) {
+  if (atom_index <= 0 || !new_atom) {
     return;
   }
+
+  // 找回对应的布尔变量 NodeRef
+  NodeRef bool_var = ctx_.getBoolVarByIndex(atom_index);
+  if (!bool_var)
+    return;
 
   // Update the mapping in parser (this also updates cnf_atom_map)
   ctx_.parser().updateCNFAtom(bool_var, new_atom);
@@ -260,14 +247,25 @@ void PreprocessManager::deduplicateAtoms() {
     LOG_INFO("Deduplicated: merged ", merged, " bool vars");
 
     // Update clauses with merged vars
-    // Build replacement map: removed -> keep
-    std::unordered_map<NodeRef, NodeRef> replacement;
+    // Build replacement map: removed_id -> keep_id
+    std::unordered_map<int, int> replacement;
     for (const auto &[atom, vars] : atom_to_vars) {
       if (vars.size() > 1) {
         for (size_t i = 1; i < vars.size(); ++i) {
-          replacement[vars[i]] = vars[0];
-          replacement[ctx_.parser().mkNot(vars[i])] =
-              ctx_.parser().mkNot(vars[0]);
+          int keep_id = ctx_.ensureAtomIndex(vars[0]);
+          int rem_id = ctx_.ensureAtomIndex(vars[i]);
+          if (keep_id > 0 && rem_id > 0) {
+            auto &map = ctx_.getBoolVarMapMutable();
+            auto it_keep = map.find(vars[0]);
+            auto it_rem = map.find(vars[i]);
+            if (it_rem != map.end()) {
+              it_rem->second.index = keep_id;
+            }
+            if (it_keep != map.end()) {
+              it_keep->second.index = keep_id;
+            }
+            replacement[rem_id] = keep_id;
+          }
         }
       }
     }
@@ -281,40 +279,33 @@ void PreprocessManager::deduplicateAtoms() {
 // =============================================================================
 
 bool PreprocessManager::processSat() {
-  // Get all clauses from InfoManager
-  const auto &sat_clauses = ctx_.getSatClauses();
+  CNF working = ctx_.getCNF(); // 轻量副本，内部就地化简
 
-  // Extract just the clause nodes
-  std::vector<NodeRef> clauses;
-  clauses.reserve(sat_clauses.size());
-  for (const auto &sc : sat_clauses) {
-    if (sc.clause) {
-      clauses.push_back(sc.clause);
+  // 注入已知真值为单位子句
+  for (const auto &[_, info] : ctx_.getBoolVarMap()) {
+    if (info.index <= 0)
+      continue;
+    if (info.status == SatStatus::TRUE) {
+      working.clauses.push_back(Clause{info.index});
+    } else if (info.status == SatStatus::FALSE) {
+      working.clauses.push_back(Clause{-info.index});
     }
   }
 
-  LOG_INFO("Phase 3: Processing ", clauses.size(), " SAT clauses");
-
-  if (clauses.empty()) {
-    return true; // Trivially SAT
+  // 构造 AtomInfo 指针列表，便于就地更新 status
+  std::vector<AtomInfo *> atom_ptrs;
+  atom_ptrs.reserve(ctx_.getBoolVarMapMutable().size());
+  for (auto &[_, info] : ctx_.getBoolVarMapMutable()) {
+    atom_ptrs.push_back(&info);
   }
 
-  // Load into SAT processor
-  sat_processor_->loadFormula(clauses);
+  LOG_INFO("Phase 3: Processing ", working.clauses.size(), " SAT clauses");
 
-  // Process (unit propagation, conflict detection)
-  return sat_processor_->process();
-}
-
-void PreprocessManager::updateStatusFromSat() {
-  const auto &assignment = sat_processor_->getAssignment();
-
-  for (const auto &[var, value] : assignment) {
-    SatStatus status = value ? SatStatus::TRUE : SatStatus::FALSE;
-    ctx_.updateBoolVarStatus(var, status);
+  bool sat = sat_processor_->process(working, atom_ptrs);
+  if (sat) {
+    ctx_.getCNFMutable() = std::move(working); // 保存化简后的 CNF
   }
-
-  LOG_DEBUG("Updated ", assignment.size(), " bool var statuses from SAT");
+  return sat;
 }
 
 // =============================================================================
@@ -324,27 +315,30 @@ void PreprocessManager::updateStatusFromSat() {
 void PreprocessManager::finalize() {
   LOG_INFO("Finalizing: Converting SAT clauses back to SMT...");
 
-  // Build replacement map: bool_var -> atom
-  std::unordered_map<NodeRef, NodeRef> bool_to_atom;
-  for (const auto &[bool_var, info] : ctx_.getBoolVarMap()) {
-    NodeRef atom = ctx_.parser().getCNFAtom(bool_var);
-    if (atom) {
-      bool_to_atom[bool_var] = atom;
-    }
-  }
-
-  // Convert each SAT clause back to SMT
   std::vector<NodeRef> smt_clauses;
-  for (const auto &sat_clause : ctx_.getSatClauses()) {
-    if (sat_clause.clause) {
-      NodeRef smt = ctx_.parser().replaceAtoms(sat_clause.clause, bool_to_atom);
-      smt_clauses.push_back(smt);
+  const CNF &cnf = ctx_.getCNF();
+
+  for (const auto &clause : cnf.clauses) {
+    std::vector<NodeRef> literals;
+    literals.reserve(clause.size());
+
+    for (int lit : clause) {
+      int var = std::abs(lit);
+      NodeRef atom = ctx_.getAtomByIndex(var);
+      if (!atom)
+        continue;
+      NodeRef literal = (lit > 0) ? atom : ctx_.parser().mkNot(atom);
+      literals.push_back(literal);
     }
+
+    if (literals.empty())
+      continue;
+    NodeRef clause_node =
+        (literals.size() == 1) ? literals[0] : ctx_.parser().mkOr(literals);
+    smt_clauses.push_back(clause_node);
   }
 
-  // Update assertions
   ctx_.parser().setAssertions(smt_clauses);
-
   LOG_INFO("Finalized: Set ", smt_clauses.size(), " assertions");
 }
 

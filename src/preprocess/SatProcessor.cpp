@@ -1,107 +1,140 @@
 /**
  * @file SatProcessor.cpp
- * @brief DAGNode-based SAT processor implementation
- *
- * Implements basic SAT-level processing:
- * - Unit clause detection and propagation
- * - Variable assignment extraction
+ * @brief 轻量级 CNF 单元传播实现
  */
 
 #include "preprocess/SatProcessor.h"
-#include "dag.h"
-#include "kind.h"
-#include "utils/Logger.h"
+#include <cstdlib>
+#include <queue>
 
 namespace REGSplit {
 
-void SatProcessor::loadFormula(const std::vector<NodeRef> &clauses) {
-  clauses_ = clauses;
-  assignment_.clear();
+// 计算 CNF 中最大的变量编号
+int SatProcessor::maxVar(const CNF &cnf) {
+  int m = 0;
+  for (const auto &clause : cnf.clauses) {
+    for (int lit : clause) {
+      int v = std::abs(lit);
+      if (v > m)
+        m = v;
+    }
+  }
+  return m;
 }
 
-bool SatProcessor::process() {
-  LOG_DEBUG("SatProcessor: Processing ", clauses_.size(), " clauses");
+// 用已有 AtomInfo.status 预置赋值
+void SatProcessor::seedAssignments(const std::vector<AtomInfo *> &atoms,
+                                   std::vector<int8_t> &assign) {
+  for (auto *info : atoms) {
+    if (!info || info->index <= 0)
+      continue;
+    switch (info->status) {
+    case SatStatus::TRUE:
+      assign[info->index] = 1;
+      break;
+    case SatStatus::FALSE:
+      assign[info->index] = -1;
+      break;
+    default:
+      break;
+    }
+  }
+}
 
-  // Extract unit clauses and build initial assignment
+// 将求得的赋值回写 AtomInfo.status
+void SatProcessor::applyAssignmentsToAtoms(const std::vector<int8_t> &assign,
+                                           const std::vector<AtomInfo *> &atoms) {
+  for (auto *info : atoms) {
+    if (!info || info->index <= 0)
+      continue;
+    int8_t v = assign[info->index];
+    if (v == 1)
+      info->status = SatStatus::TRUE;
+    else if (v == -1)
+      info->status = SatStatus::FALSE;
+  }
+}
+
+bool SatProcessor::process(CNF &cnf, const std::vector<AtomInfo *> &atoms) {
+  int max_var = std::max(maxVar(cnf), 0);
+  std::vector<int8_t> assign(static_cast<size_t>(max_var + 1), 0); // 0=U,1=T,-1=F
+  std::queue<int> unit_queue;
+
+  seedAssignments(atoms, assign);
+
+  auto enqueue_unit = [&](int lit) {
+    int var = std::abs(lit);
+    int8_t val = (lit > 0) ? 1 : -1;
+    if (assign[var] == 0) {
+      assign[var] = val;
+      unit_queue.push(lit);
+    } else if (assign[var] != val) {
+      return false; // 冲突
+    }
+    return true;
+  };
+
+  // 初始单位子句
+  for (const auto &clause : cnf.clauses) {
+    if (clause.size() == 1) {
+      if (!enqueue_unit(clause[0]))
+        return false;
+    }
+  }
+
   bool changed = true;
   while (changed) {
     changed = false;
 
-    for (size_t i = 0; i < clauses_.size(); ++i) {
-      NodeRef clause = clauses_[i];
-      if (!clause)
-        continue;
+    // 传播现有队列
+    while (!unit_queue.empty()) {
+      unit_queue.pop(); // 赋值已记录，实际传播在下面遍历子句时完成
+    }
 
-      // Check if this is a unit clause (single literal)
-      auto [is_unit, atom, polarity] = isUnitClause(clause);
-      if (is_unit && atom) {
-        // Check for conflict with existing assignment
-        auto it = assignment_.find(atom);
-        if (it != assignment_.end()) {
-          if (it->second != polarity) {
-            LOG_INFO("SatProcessor: Conflict detected on unit clause");
-            return false; // UNSAT
-          }
-          // Already assigned same value, continue
+    std::vector<Clause> new_clauses;
+    new_clauses.reserve(cnf.clauses.size());
+
+    for (const auto &clause : cnf.clauses) {
+      bool satisfied = false;
+      Clause trimmed;
+
+      for (int lit : clause) {
+        int var = std::abs(lit);
+        int8_t val =
+            (var < static_cast<int>(assign.size())) ? assign[var] : 0;
+
+        if (val == 0) {
+          trimmed.push_back(lit); // 未赋值，保留
+        } else if ((val == 1 && lit > 0) || (val == -1 && lit < 0)) {
+          satisfied = true; // 子句已满足，忽略剩余文字
+          break;
         } else {
-          // New assignment
-          assignment_[atom] = polarity;
-          LOG_DEBUG("SatProcessor: Assigned ", SMTParser::dumpSMTLIB2(atom),
-                    " = ", polarity);
-          changed = true;
+          // val 与 lit 极性相反，丢弃该文字
         }
       }
+
+      if (satisfied) {
+        continue; // 丢弃已满足子句
+      }
+
+      if (trimmed.empty()) {
+        return false; // 产生空子句 → UNSAT
+      }
+
+      if (trimmed.size() == 1) {
+        if (!enqueue_unit(trimmed[0]))
+          return false;
+        changed = true;
+      }
+
+      new_clauses.push_back(std::move(trimmed));
     }
 
-    // TODO: Propagate assignments and simplify clauses
-    // For now, just extract unit clauses in one pass
-    if (changed)
-      break; // Exit after first round to avoid infinite loop without
-             // propagation
+    cnf.clauses.swap(new_clauses);
   }
 
-  LOG_INFO("SatProcessor: Extracted ", assignment_.size(), " assignments");
-  return true; // No conflict detected
-}
-
-std::tuple<bool, NodeRef, bool> SatProcessor::isUnitClause(NodeRef clause) {
-  using namespace SMTParser;
-
-  if (!clause)
-    return {false, nullptr, false};
-
-  NODE_KIND kind = clause->getKind();
-
-  // Case 1: Single literal (positive atom)
-  if (kind != NODE_KIND::NT_OR && kind != NODE_KIND::NT_AND &&
-      kind != NODE_KIND::NT_NOT) {
-    // This is a positive atom
-    return {true, clause, true};
-  }
-
-  // Case 2: NOT(atom) - negative unit clause
-  if (kind == NODE_KIND::NT_NOT && clause->getChildrenSize() == 1) {
-    NodeRef inner = clause->getChild(0);
-    // Check if inner is an atom (not a complex formula)
-    if (inner->getKind() != NODE_KIND::NT_OR &&
-        inner->getKind() != NODE_KIND::NT_AND &&
-        inner->getKind() != NODE_KIND::NT_NOT) {
-      return {true, inner, false};
-    }
-  }
-
-  // Case 3: OR with single child (shouldn't happen but handle it)
-  if (kind == NODE_KIND::NT_OR && clause->getChildrenSize() == 1) {
-    return isUnitClause(clause->getChild(0));
-  }
-
-  // Not a unit clause
-  return {false, nullptr, false};
-}
-
-void SatProcessor::reset() {
-  clauses_.clear();
-  assignment_.clear();
+  applyAssignmentsToAtoms(assign, atoms);
+  return true;
 }
 
 } // namespace REGSplit
