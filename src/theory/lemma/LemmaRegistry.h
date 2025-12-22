@@ -32,10 +32,10 @@ public:
 
   /**
    * @brief Run all registered generators
-   * @param atom_results Vector of AtomResult from preprocessing
+   * @param atom_results Vector of AtomInfo from preprocessing
    * @return All generated lemmas from all generators
    */
-  std::vector<NodeRef> runAll(const std::vector<AtomResult> &atom_results);
+  std::vector<NodeRef> runAll(const std::vector<AtomInfo> &atom_results);
 
   /**
    * @brief Get number of registered generators

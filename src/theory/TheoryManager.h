@@ -44,14 +44,14 @@ public:
 
   /**
    * @brief Process atoms through simplifiers and lemma generators
-   * @param atom_results Vector of AtomResult from preprocessing
+   * @param atom_results Vector of AtomInfo from preprocessing
    * @return Generated lemmas
    *
    * Execution order:
    * 1. Run all simplifiers (may modify atoms or assert constraints)
    * 2. Run all lemma generators (generate new lemmas)
    */
-  std::vector<NodeRef> process(const std::vector<AtomResult> &atom_results);
+  std::vector<NodeRef> process(const std::vector<AtomInfo> &atom_results);
 
   /**
    * @brief Get number of registered simplifiers

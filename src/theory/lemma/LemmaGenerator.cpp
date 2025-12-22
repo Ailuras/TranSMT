@@ -14,16 +14,15 @@ namespace REGSplit {
 LemmaGenerator::LemmaGenerator(Context &ctx, const std::string &name)
     : ctx_(ctx), name_(name) {}
 
-bool LemmaGenerator::shouldProcess(const AtomResult &result) const {
-  // If we've already generated lemmas for this atom and it's not a new/modified
-  // assertion in this iteration, we can skip it.
-  if (isProcessed(result.atom) && !result.is_new) {
+bool LemmaGenerator::shouldProcess(const AtomInfo &info) const {
+  NodeRef atom = getAtom(info);
+
+  // Skip if already processed and not new
+  if (isProcessed(atom) && !info.is_new) {
     return false;
   }
 
-  // Basic check: must be a valid atom node
-  NodeRef node = result.atom;
-  return node != nullptr;
+  return atom != nullptr;
 }
 
 void LemmaGenerator::reset() {
@@ -37,6 +36,10 @@ void LemmaGenerator::markProcessed(NodeRef atom) {
 
 bool LemmaGenerator::isProcessed(NodeRef atom) const {
   return processed_atoms_.find(atom) != processed_atoms_.end();
+}
+
+NodeRef LemmaGenerator::getAtom(const AtomInfo &info) const {
+  return ctx_.parser().getCNFAtom(info.bool_var);
 }
 
 NodeRef LemmaGenerator::mkImplication(NodeRef premise, NodeRef conclusion) {

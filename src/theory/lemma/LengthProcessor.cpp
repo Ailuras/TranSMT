@@ -5,10 +5,13 @@
  */
 
 #include "theory/lemma/LengthProcessor.h"
+#include "dag.h"
 #include "Context.h"
-#include "core/InfoManager.h"
+#include "dag.h"
 #include "utils/Logger.h"
+#include "dag.h"
 #include <sstream>
+#include "dag.h"
 
 namespace REGSplit {
 
@@ -22,20 +25,20 @@ std::string LengthConstraint::toSMTLIB2() const {
 LengthProcessor::LengthProcessor(Context &ctx)
     : LemmaGenerator(ctx, "Length") {}
 
-bool LengthProcessor::shouldProcess(const AtomResult &result) const {
-  NodeRef node = result.atom;
+bool LengthProcessor::shouldProcess(const AtomInfo &result) const {
+  NodeRef node = getAtom(result);
   return isStrInRe(node);
 }
 
 std::vector<NodeRef>
-LengthProcessor::generate(const std::vector<AtomResult> &atom_results) {
+LengthProcessor::generate(const std::vector<AtomInfo> &atom_results) {
   std::vector<NodeRef> lemmas;
   lemma_count_ = 0;
 
   using namespace SMTParser;
 
   for (const auto &result : atom_results) {
-    NodeRef node = result.atom;
+    NodeRef node = getAtom(result);
     if (!node || !shouldProcess(result)) {
       continue;
     }

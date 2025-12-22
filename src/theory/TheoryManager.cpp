@@ -4,12 +4,16 @@
  */
 
 #include "theory/TheoryManager.h"
+#include "dag.h"
 #include "Context.h"
+#include "dag.h"
 #include "utils/Logger.h"
+#include "dag.h"
 
 #include "Context.h"
-#include "core/InfoManager.h"
-#include "core/ParserWrapper.h"
+#include "dag.h"
+#include "utils/ParserWrapper.h"
+#include "dag.h"
 
 namespace REGSplit {
 
@@ -25,7 +29,7 @@ void TheoryManager::registerLemmaGenerator(
 }
 
 std::vector<NodeRef>
-TheoryManager::process(const std::vector<AtomResult> &atom_results) {
+TheoryManager::process(const std::vector<AtomInfo> &atom_results) {
   LOG_DEBUG("TheoryManager: Processing ", atom_results.size(), " atoms");
 
   // Step 1: Run all lemma generators (based on current atom structure)
@@ -33,7 +37,7 @@ TheoryManager::process(const std::vector<AtomResult> &atom_results) {
 
   // Step 2: Assert lemmas directly and record them (using ctx_)
   for (auto &lemma : lemmas) {
-    ctx_.info().addLemma(lemma, "theory");
+    ctx_.addLemma(lemma, "theory");
     ctx_.parser().assertNode(lemma);
   }
 

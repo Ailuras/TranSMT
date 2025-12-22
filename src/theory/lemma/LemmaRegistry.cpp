@@ -4,7 +4,9 @@
  */
 
 #include "theory/lemma/LemmaRegistry.h"
+#include "dag.h"
 #include "utils/Logger.h"
+#include "dag.h"
 
 namespace REGSplit {
 
@@ -18,7 +20,7 @@ void LemmaRegistry::registerGenerator(
 }
 
 std::vector<NodeRef>
-LemmaRegistry::runAll(const std::vector<AtomResult> &atom_results) {
+LemmaRegistry::runAll(const std::vector<AtomInfo> &atom_results) {
   std::vector<NodeRef> all_lemmas;
 
   for (auto &gen : generators_) {

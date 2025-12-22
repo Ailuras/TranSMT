@@ -10,6 +10,7 @@
 #ifndef REGSPLIT_COMMON_PARSERWRAPPER_H
 #define REGSPLIT_COMMON_PARSERWRAPPER_H
 
+#include "utils/CharBitSet.h"
 #include "utils/Types.h"
 #include <memory>
 #include <string>
@@ -414,6 +415,50 @@ public:
    * @brief Check if expression is already in CNF format
    */
   bool isCNF(NodeRef expr) const;
+
+  // --------------------------------------------------------------------------
+  // 7.2 CNF Modification (for incremental processing)
+  // --------------------------------------------------------------------------
+
+  /**
+   * @brief Update the atom associated with a bool variable
+   * @param bool_var The boolean variable (Tseitin var)
+   * @param new_atom The new theory atom to associate
+   */
+  void updateCNFAtom(NodeRef bool_var, NodeRef new_atom);
+
+  /**
+   * @brief Merge two bool variables (redirect second to first)
+   * @param keep_var The bool variable to keep
+   * @param remove_var The bool variable to remove/alias
+   */
+  void mergeBoolVars(NodeRef keep_var, NodeRef remove_var);
+
+  /**
+   * @brief Get the CNF atom map (bool_var → atom)
+   */
+  const std::unordered_map<NodeRef, NodeRef> &getCNFAtomMap() const;
+
+  // ==========================================================================
+  // 8. Utility Methods for Internal Use
+  // ==========================================================================
+
+  /**
+   * @brief Convert node to SMTLIB2 string representation (for output)
+   * @param node Node to convert
+   * @return SMTLIB2 string
+   */
+  std::string dumpSMTLIB2(NodeRef node) const;
+
+  /**
+   * @brief Extract character set from a regex node
+   * @param regex Regex node to analyze
+   * @return CharBitSet containing all characters in the regex
+   *
+   * This is a static helper that recursively analyzes regex structure
+   * to extract all possible characters (from re.range, str.to_re, etc.)
+   */
+  static CharBitSet extractCharsFromRegex(NodeRef regex);
 
 private:
   std::unique_ptr<SMTParser::Parser> parser_;

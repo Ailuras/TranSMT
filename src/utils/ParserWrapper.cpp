@@ -3,7 +3,7 @@
  * @brief Implementation of ParserWrapper class
  */
 
-#include "core/ParserWrapper.h"
+#include "utils/ParserWrapper.h"
 #include "dag.h"
 #include "kind.h"
 #include "parser.h"
@@ -637,6 +637,96 @@ bool ParserWrapper::isCNF(NodeRef expr) const {
   if (!parser_ || !expr)
     return false;
   return parser_->isCNF(expr);
+}
+
+// =============================================================================
+// 7.2 CNF Modification (for incremental processing)
+// =============================================================================
+
+void ParserWrapper::updateCNFAtom(NodeRef bool_var, NodeRef new_atom) {
+  if (parser_) {
+    parser_->updateCNFAtom(bool_var, new_atom);
+  }
+}
+
+void ParserWrapper::mergeBoolVars(NodeRef keep_var, NodeRef remove_var) {
+  if (parser_) {
+    parser_->mergeBoolVars(keep_var, remove_var);
+  }
+}
+
+const std::unordered_map<NodeRef, NodeRef> &
+ParserWrapper::getCNFAtomMap() const {
+  return parser_->cnf_atom_map;
+}
+
+// =============================================================================
+// 8. Utility Methods for Internal Use
+// =============================================================================
+
+std::string ParserWrapper::dumpSMTLIB2(NodeRef node) const {
+  if (!node)
+    return "";
+  return SMTParser::dumpSMTLIB2(node);
+}
+
+CharBitSet ParserWrapper::extractCharsFromRegex(NodeRef regex) {
+  using namespace SMTParser;
+  CharBitSet chars;
+
+  if (!regex)
+    return chars;
+
+  NODE_KIND kind = regex->getKind();
+
+  switch (kind) {
+  case NODE_KIND::NT_REG_CONCAT:
+  case NODE_KIND::NT_REG_UNION:
+    for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
+      chars |= extractCharsFromRegex(regex->getChild(i));
+    }
+    break;
+
+  case NODE_KIND::NT_REG_STAR:
+  case NODE_KIND::NT_REG_PLUS:
+  case NODE_KIND::NT_REG_OPT:
+    if (regex->getChildrenSize() > 0) {
+      chars = extractCharsFromRegex(regex->getChild(0));
+    }
+    break;
+
+  case NODE_KIND::NT_REG_RANGE:
+    if (regex->getChildrenSize() >= 2) {
+      NodeRef low = regex->getChild(0);
+      NodeRef high = regex->getChild(1);
+
+      if (low->isCStr() && high->isCStr() && !low->getName().empty() &&
+          !high->getName().empty()) {
+        char c1 = low->getName()[0];
+        char c2 = high->getName()[0];
+        for (char c = c1; c <= c2; ++c) {
+          chars.set(c);
+        }
+      }
+    }
+    break;
+
+  case NODE_KIND::NT_STR_TO_REG:
+    if (regex->getChildrenSize() > 0) {
+      NodeRef str = regex->getChild(0);
+      if (str->isCStr()) {
+        for (char c : str->getName()) {
+          chars.set(c);
+        }
+      }
+    }
+    break;
+
+  default:
+    break;
+  }
+
+  return chars;
 }
 
 } // namespace REGSplit

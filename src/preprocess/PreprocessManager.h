@@ -1,13 +1,11 @@
 /**
  * @file PreprocessManager.h
- * @brief Unified preprocessing manager using DAGNode-based CNF
+ * @brief Incremental preprocessing manager with three-phase processing
  *
- * Manages the complete preprocessing pipeline:
- * 1. Atom collection from assertions
- * 2. Atom rewriting (via Rewriter)
- * 3. Tseitin CNF conversion (via ParserWrapper)
- * 4. SAT processing (via SatProcessor)
- * 5. Building AtomResults from CNF mappings
+ * New Architecture:
+ * 1. Lemma Processing - Pop lemmas from queue, convert to CNF
+ * 2. Atom Processing - Handle simplifications and deduplication
+ * 3. Framework Processing - SAT simplification on clauses
  */
 
 #ifndef REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
@@ -16,8 +14,6 @@
 #include "preprocess/SatProcessor.h"
 #include "utils/Types.h"
 #include <memory>
-#include <set>
-#include <unordered_map>
 #include <vector>
 
 namespace REGSplit {
@@ -25,7 +21,7 @@ namespace REGSplit {
 class Context;
 
 /**
- * @brief Unified preprocessing manager (DAGNode-based)
+ * @brief Incremental preprocessing manager (three-phase architecture)
  */
 class PreprocessManager {
 public:
@@ -33,42 +29,107 @@ public:
   ~PreprocessManager() = default;
 
   /**
-   * @brief Execute the complete preprocessing pipeline
-   * @return Vector of AtomResult with SAT status and is_new flags
-   *         Empty vector if UNSAT detected
+   * @brief Initialize preprocessing with original assertions
+   *
+   * Pushes all original assertions to the lemma queue and prepares
+   * data structures for incremental processing.
    */
-  std::vector<AtomResult> process();
+  void initialize();
 
   /**
-   * @brief Check if last processing detected UNSAT
+   * @brief Execute one iteration of preprocessing
+   *
+   * Processes all pending lemmas and simplifications:
+   * 1. Lemma Processing - Convert lemmas to CNF, register bool vars
+   * 2. Atom Processing - Apply simplifications, deduplicate atoms
+   * 3. Framework Processing - Run SatProcessor on all clauses
+   *
+   * @return Vector of AtomInfo for theory processors
+   */
+  std::vector<AtomInfo> process();
+
+  /**
+   * @brief Check if UNSAT was detected
    */
   bool isUnsat() const { return is_unsat_; }
+
+  /**
+   * @brief Check if both queues are empty (fixpoint check)
+   */
+  bool queuesEmpty() const;
+
+  /**
+   * @brief Post-process: Convert SAT clauses back to SMT and update assertions
+   */
+  void finalize();
 
 private:
   Context &ctx_;
   std::unique_ptr<SatProcessor> sat_processor_;
 
-  // Processing state
+  // State
   bool is_unsat_ = false;
-  std::set<NodeRef> collected_atoms_; // Theory atoms collected this iteration
-  std::unordered_map<NodeRef, NodeRef> rewrite_map_; // old → rewritten
+  bool is_initialized_ = false;
 
-  // Internal methods
-  void reset();
+  // ==========================================================================
+  // Phase 1: Lemma Processing
+  // ==========================================================================
 
-  // Step 1: Collect theory atoms from assertions
-  void collectAtoms();
-  void collectAtomsFromNode(NodeRef node);
-  bool isTheoryAtom(NodeRef node) const;
+  /**
+   * @brief Process all pending lemmas from queue
+   * @return Number of lemmas processed
+   */
+  size_t processLemmas();
 
-  // Step 2: Apply rewrites to assertions
-  void applyRewrites();
+  /**
+   * @brief Convert a single lemma to CNF and register with InfoManager
+   */
+  void processOneLemma(NodeRef lemma);
 
-  // Step 3: Convert to Tseitin CNF and process with SAT
-  bool processCNF();
+  /**
+   * @brief Register bool vars from CNF atom map with InfoManager
+   */
+  void syncBoolVarsFromParser();
 
-  // Step 4: Build AtomResults from CNF mappings
-  std::vector<AtomResult> buildAtomResults();
+  // ==========================================================================
+  // Phase 2: Atom Processing
+  // ==========================================================================
+
+  /**
+   * @brief Rewrite all new atoms using Rewriter (normalization)
+   */
+  void rewriteNewAtoms();
+
+  /**
+   * @brief Process all pending simplifications from queue
+   * @return Number of simplifications processed
+   */
+  size_t processSimplifications();
+
+  /**
+   * @brief Apply a single simplification pair
+   */
+  void applySimplification(const SimplifyPair &pair);
+
+  /**
+   * @brief Deduplicate atoms that have become equivalent
+   */
+  void deduplicateAtoms();
+
+  // ==========================================================================
+  // Phase 3: Framework Processing
+  // ==========================================================================
+
+  /**
+   * @brief Run SAT processor on all clauses
+   * @return true if consistent, false if UNSAT detected
+   */
+  bool processSat();
+
+  /**
+   * @brief Update BoolVarInfo statuses from SAT assignments
+   */
+  void updateStatusFromSat();
 };
 
 } // namespace REGSplit

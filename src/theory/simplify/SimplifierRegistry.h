@@ -32,9 +32,9 @@ public:
 
   /**
    * @brief Run all registered simplifiers
-   * @param atom_results Vector of AtomResult from preprocessing
+   * @param atom_results Vector of AtomInfo from preprocessing
    */
-  void runAll(const std::vector<AtomResult> &atom_results);
+  void runAll(const std::vector<AtomInfo> &atom_results);
 
   /**
    * @brief Get number of registered simplifiers

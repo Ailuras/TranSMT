@@ -43,14 +43,14 @@ public:
 
   /**
    * @brief Simplify atoms based on their SAT assignment
-   * @param atom_results Vector of AtomResult from preprocessing
+   * @param atom_results Vector of AtomInfo from preprocessing
    *
    * This method may:
    * - Update atoms via InfoManager
    * - Assert new constraints to the parser
    * - Generate simplified equivalents
    */
-  virtual void simplify(const std::vector<AtomResult> &atom_results) = 0;
+  virtual void simplify(const std::vector<AtomInfo> &atom_results) = 0;
 
   // ==========================================================================
   // Optional Overrides
@@ -58,10 +58,10 @@ public:
 
   /**
    * @brief Check if a specific atom should be processed by this simplifier
-   * @param result The AtomResult with status and is_new flag
+   * @param result The AtomInfo with status and is_new flag
    * @return true if this simplifier should process the atom
    */
-  virtual bool shouldProcess(const AtomResult &result) const;
+  virtual bool shouldProcess(const AtomInfo &result) const;
 
   /**
    * @brief Reset tracking state
@@ -92,8 +92,10 @@ protected:
    */
   bool isProcessed(NodeRef atom) const;
 
-  // Helper: Get atom node by ID
-  NodeRef getAtom(NodeRef atom) const;
+  /**
+   * @brief Get the theory atom from AtomInfo
+   */
+  NodeRef getAtom(const AtomInfo &info) const;
 };
 
 } // namespace REGSplit

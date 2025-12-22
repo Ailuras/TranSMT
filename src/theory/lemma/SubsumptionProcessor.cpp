@@ -5,7 +5,6 @@
 
 #include "theory/lemma/SubsumptionProcessor.h"
 #include "Context.h"
-#include "core/InfoManager.h"
 #include "dag.h"
 #include "kind.h"
 #include "utils/Logger.h"
@@ -16,13 +15,13 @@ namespace REGSplit {
 SubsumptionProcessor::SubsumptionProcessor(Context &ctx)
     : LemmaGenerator(ctx, "Subsumption") {}
 
-bool SubsumptionProcessor::shouldProcess(const AtomResult &result) const {
-  NodeRef node = result.atom;
+bool SubsumptionProcessor::shouldProcess(const AtomInfo &result) const {
+  NodeRef node = getAtom(result);
   return isStrInRe(node);
 }
 
 std::vector<NodeRef>
-SubsumptionProcessor::generate(const std::vector<AtomResult> &atom_results) {
+SubsumptionProcessor::generate(const std::vector<AtomInfo> &atom_results) {
   std::vector<NodeRef> lemmas;
   lemma_count_ = 0;
 
@@ -41,7 +40,7 @@ SubsumptionProcessor::generate(const std::vector<AtomResult> &atom_results) {
     if (it != char_cache.end()) {
       return it->second;
     }
-    CharBitSet chars = InfoManager::extractChars(target);
+    CharBitSet chars = ParserWrapper::extractCharsFromRegex(target);
     char_cache[target] = chars;
     return chars;
   };
@@ -50,7 +49,7 @@ SubsumptionProcessor::generate(const std::vector<AtomResult> &atom_results) {
   std::vector<std::pair<NodeRef, NodeRef>> kleene_atoms;
 
   for (const auto &result : atom_results) {
-    NodeRef node = result.atom;
+    NodeRef node = getAtom(result);
     if (!node) {
       continue;
     }
@@ -63,7 +62,7 @@ SubsumptionProcessor::generate(const std::vector<AtomResult> &atom_results) {
 
     NodeRef rhs = node->getChild(1);
     if (isUnionKleeneStar(rhs)) {
-      kleene_atoms.emplace_back(result.atom, rhs);
+      kleene_atoms.emplace_back(getAtom(result), rhs);
     }
   }
 

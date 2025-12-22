@@ -4,7 +4,9 @@
  */
 
 #include "theory/simplify/SimplifierRegistry.h"
+#include "dag.h"
 #include "utils/Logger.h"
+#include "dag.h"
 
 namespace REGSplit {
 
@@ -17,7 +19,7 @@ void SimplifierRegistry::registerSimplifier(
   }
 }
 
-void SimplifierRegistry::runAll(const std::vector<AtomResult> &atom_results) {
+void SimplifierRegistry::runAll(const std::vector<AtomInfo> &atom_results) {
   for (auto &simplifier : simplifiers_) {
     LOG_DEBUG("SimplifierRegistry: Running simplifier '", simplifier->getName(),
               "'");

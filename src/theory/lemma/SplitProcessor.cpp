@@ -13,8 +13,8 @@ namespace REGSplit {
 
 SplitProcessor::SplitProcessor(Context &ctx) : LemmaGenerator(ctx, "Split") {}
 
-bool SplitProcessor::shouldProcess(const AtomResult &result) const {
-  NodeRef node = result.atom;
+bool SplitProcessor::shouldProcess(const AtomInfo &result) const {
+  NodeRef node = getAtom(result);
   return isStrInRe(node);
 }
 
@@ -83,16 +83,16 @@ static bool isSafeStringVar(NodeRef node) {
 }
 
 std::vector<NodeRef>
-SplitProcessor::generate(const std::vector<AtomResult> &atom_results) {
+SplitProcessor::generate(const std::vector<AtomInfo> &atom_results) {
   pending_lemmas_.clear();
   lemma_count_ = 0;
 
   for (const auto &result : atom_results) {
-    NodeRef node = result.atom;
+    NodeRef node = getAtom(result);
     if (!node || !shouldProcess(result))
       continue;
 
-    markProcessed(result.atom);
+    markProcessed(getAtom(result));
   }
 
   return pending_lemmas_;
@@ -677,8 +677,7 @@ bool SplitProcessor::detectConflict(NodeRef lhs, NodeRef rhs) {
 
         // Generate false lemma
         auto false_node = std::make_shared<DAGNode>("false");
-        ctx_.info().addLemma(false_node, "conflict",
-                             "Character mismatch conflict");
+        ctx_.addLemma(false_node, "conflict");
         lemma_count_++;
         return true;
       }

@@ -24,8 +24,8 @@ public:
 
   // LemmaGenerator interface
   std::vector<NodeRef>
-  generate(const std::vector<AtomResult> &atom_results) override;
-  bool shouldProcess(const AtomResult &result) const override;
+  generate(const std::vector<AtomInfo> &atom_results) override;
+  bool shouldProcess(const AtomInfo &result) const override;
 
 private:
   /**

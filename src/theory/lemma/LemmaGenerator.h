@@ -41,11 +41,11 @@ public:
 
   /**
    * @brief Generate lemmas for the given atom results
-   * @param atom_results Vector of AtomResult from preprocessing
+   * @param atom_results Vector of AtomInfo from preprocessing
    * @return Vector of generated lemma formulas
    */
   virtual std::vector<NodeRef>
-  generate(const std::vector<AtomResult> &atom_results) = 0;
+  generate(const std::vector<AtomInfo> &atom_results) = 0;
 
   // ==========================================================================
   // Optional Overrides
@@ -53,10 +53,10 @@ public:
 
   /**
    * @brief Check if a specific atom should be processed by this generator
-   * @param result The AtomResult with status and is_new flag
+   * @param result The AtomInfo with status and is_new flag
    * @return true if this generator should process the atom
    */
-  virtual bool shouldProcess(const AtomResult &result) const;
+  virtual bool shouldProcess(const AtomInfo &result) const;
 
   // ==========================================================================
   // Accessors
@@ -95,6 +95,13 @@ protected:
    * @return true if already processed
    */
   bool isProcessed(NodeRef atom) const;
+
+  /**
+   * @brief Get the theory atom from AtomInfo
+   *
+   * Helper method to retrieve atom via parser.getCNFAtom(info.bool_var)
+   */
+  NodeRef getAtom(const AtomInfo &info) const;
 
   // ==========================================================================
   // Utility Methods for Creating Formulas

@@ -30,17 +30,17 @@ public:
 
   /**
    * @brief Perform character-based simplification
-   * @param atom_results Vector of AtomResult from preprocessing
+   * @param atom_results Vector of AtomInfo from preprocessing
    *
    * Implements Simplifier interface. Collects simplifications and applies
    * batch replacement to parser assertions.
    */
-  void simplify(const std::vector<AtomResult> &atom_results) override;
+  void simplify(const std::vector<AtomInfo> &atom_results) override;
 
   /**
    * @brief Check if this simplifier should process the given atom
    */
-  bool shouldProcess(const AtomResult &result) const override;
+  bool shouldProcess(const AtomInfo &result) const override;
 
   /**
    * @brief Get the number of atoms simplified in last run

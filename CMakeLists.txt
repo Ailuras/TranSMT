@@ -77,8 +77,7 @@ set(REGSPLIT_SOURCES
     src/main.cpp
     src/Context.cpp
     src/Processor.cpp
-    src/core/InfoManager.cpp
-    src/core/ParserWrapper.cpp
+    src/utils/ParserWrapper.cpp
     src/utils/Comment.cpp
     src/preprocess/Rewriter.cpp
     src/preprocess/PreprocessManager.cpp

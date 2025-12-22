@@ -22,19 +22,19 @@ static std::string stripQuotes(const std::string &str) {
 CharSimplifier::CharSimplifier(Context &ctx)
     : Simplifier(ctx, "CharSimplifier") {}
 
-bool CharSimplifier::shouldProcess(const AtomResult &result) const {
+bool CharSimplifier::shouldProcess(const AtomInfo &result) const {
   // Only process TRUE atoms that are str.in_re
   if (result.status != SatStatus::TRUE) {
     return false;
   }
-  NodeRef node = result.atom;
+  NodeRef node = getAtom(result);
   if (!node) {
     return false;
   }
   return node->getKind() == SMTParser::NODE_KIND::NT_STR_IN_REG;
 }
 
-void CharSimplifier::simplify(const std::vector<AtomResult> &atom_results) {
+void CharSimplifier::simplify(const std::vector<AtomInfo> &atom_results) {
   simplified_count_ = 0;
   simplify_map_.clear();
 
@@ -42,15 +42,15 @@ void CharSimplifier::simplify(const std::vector<AtomResult> &atom_results) {
   // NOTE: This uses NodeRef-based map now instead of LitId indices
   std::unordered_map<NodeRef, bool> atom_status_map;
   for (const auto &result : atom_results) {
-    if (result.status == SatStatus::TRUE && result.atom) {
-      atom_status_map[result.atom] = true;
+    if (result.status == SatStatus::TRUE && getAtom(result)) {
+      atom_status_map[getAtom(result)] = true;
     }
   }
 
   // Step 2: Update variable allowed chars from TRUE atoms
   // TODO: This method needs to be updated to accept unordered_map<NodeRef,
   // bool> For now, skip this step during the transition
-  // ctx_.info().updateVarCharsFromTrueAtoms(atom_status_map);
+  // ctx_.updateVarCharsFromTrueAtoms(atom_status_map);
 
   // Step 3: For each TRUE atom, try to simplify
   for (const auto &result : atom_results) {
@@ -58,7 +58,7 @@ void CharSimplifier::simplify(const std::vector<AtomResult> &atom_results) {
       continue;
     }
 
-    NodeRef current_node = result.atom;
+    NodeRef current_node = getAtom(result);
     if (!current_node || current_node->getChildrenSize() < 2) {
       continue;
     }

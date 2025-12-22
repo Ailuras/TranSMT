@@ -35,8 +35,8 @@ public:
   ~LengthProcessor() override = default;
 
   // LemmaGenerator interface
-  std::vector<NodeRef> generate(const std::vector<AtomResult> &atom_results) override;
-  bool shouldProcess(const AtomResult &result) const override;
+  std::vector<NodeRef> generate(const std::vector<AtomInfo> &atom_results) override;
+  bool shouldProcess(const AtomInfo &result) const override;
 
   /**
    * @brief Get length constraints for a single str.in_re expression

@@ -49,7 +49,7 @@ private:
   // Two-Phase Processing
   // ==========================================================================
 
-  size_t theoryProcess(const std::vector<AtomResult> &atom_results);
+  size_t theoryProcess(const std::vector<AtomInfo> &atom_results);
 
   // ==========================================================================
   // Helpers
