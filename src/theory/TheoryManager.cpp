@@ -27,13 +27,9 @@ TheoryManager::process(const std::vector<AtomInfo> &atom_results) {
   // Step 1: Run all lemma generators (based on current atom structure)
   auto lemmas = lemma_registry_.runAll(atom_results);
 
-  // Step 2: Record lemmas for logging (will be processed via lemma queue)
-  for (auto &lemma : lemmas) {
-    ctx_.addLemma(lemma, "theory");
-    // Note: Lemmas are returned to Processor, which pushes them to lemma_queue_
-    // This ensures all lemmas go through PreprocessManager for uniform
-    // processing
-  }
+  // Step 2: Return lemmas to Processor (for queueing)
+  // Note: Lemmas will be pushed to lemma_queue_ by Processor
+  // This ensures all lemmas go through PreprocessManager for uniform processing
 
   // Step 3: Run all simplifiers (modify atoms for next iteration)
   simplifier_registry_.runAll(atom_results);

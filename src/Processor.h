@@ -45,6 +45,9 @@ private:
   // Theory manager (simplifiers + lemma generators)
   std::unique_ptr<TheoryManager> theory_manager_;
 
+  // Iteration tracking
+  int current_iteration_ = 0;
+
   // ==========================================================================
   // Two-Phase Processing
   // ==========================================================================

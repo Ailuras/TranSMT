@@ -43,7 +43,7 @@ void PreprocessManager::initialize() {
 // Main Process Loop
 // =============================================================================
 
-std::vector<AtomInfo> PreprocessManager::process() {
+std::vector<AtomInfo> PreprocessManager::process(int current_iteration) {
   LOG_INFO("=== Preprocessing Phase ===");
 
   // Ensure initialized
@@ -51,7 +51,7 @@ std::vector<AtomInfo> PreprocessManager::process() {
     initialize();
   }
 
-  ctx_.nextIteration();
+  current_iteration_ = current_iteration;
   ctx_.resetNewFlags();
 
   // Phase 1: Lemma Processing
@@ -143,7 +143,7 @@ void PreprocessManager::syncBoolVarsFromParser() {
         bool_var->isTempVar() ? AtomType::TSEITIN_VAR : AtomType::THEORY_ATOM;
 
     // Register new bool var (atom will be retrieved from parser when needed)
-    ctx_.registerBoolVar(bool_var, type);
+    ctx_.registerBoolVar(bool_var, type, current_iteration_);
   }
 }
 

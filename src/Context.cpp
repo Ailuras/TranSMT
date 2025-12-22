@@ -14,21 +14,6 @@ Context::Context() : parser_() {}
 
 Context::~Context() = default;
 
-bool Context::loadFile(const std::string &filename) {
-  LOG_INFO("Loading file: ", filename);
-
-  // Parse the file
-  if (!parser_.parse(filename)) {
-    LOG_ERROR("Failed to parse file: ", filename);
-    return false;
-  }
-
-  LOG_INFO("Context initialized successfully");
-  return true;
-}
-
-bool Context::isValid() const { return parser_.isValid(); }
-
 // ==========================================================================
 //  CNF Management (轻量级)
 // ==========================================================================
@@ -37,27 +22,29 @@ int Context::ensureAtomIndex(NodeRef bool_var) {
   if (!bool_var)
     return 0;
 
-  auto it = atom_to_index_.find(bool_var);
-  if (it != atom_to_index_.end()) {
-    return it->second;
+  // Check if already has index in AtomInfo
+  auto it = bool_var_map_.find(bool_var);
+  if (it != bool_var_map_.end() && it->second.index > 0) {
+    return it->second.index;
   }
 
-  // 优先使用理论原子作为回写载体
-  NodeRef atom = parser_.getCNFAtom(bool_var);
-  if (!atom)
-    atom = bool_var;
-
-  int new_index = static_cast<int>(index_to_atom_.size()) + 1; // 1-based
-  index_to_atom_.push_back(atom);
+  // Allocate new index
+  int new_index = static_cast<int>(index_to_bool_var_.size()) + 1; // 1-based
   index_to_bool_var_.push_back(bool_var);
-  atom_to_index_[bool_var] = new_index;
+
+  // Update AtomInfo if exists
+  if (it != bool_var_map_.end()) {
+    it->second.index = new_index;
+  }
+
   return new_index;
 }
 
 NodeRef Context::getAtomByIndex(int index) const {
-  if (index <= 0 || static_cast<size_t>(index) > index_to_atom_.size())
+  NodeRef bool_var = getBoolVarByIndex(index);
+  if (!bool_var)
     return nullptr;
-  return index_to_atom_[static_cast<size_t>(index - 1)];
+  return parser_.getCNFAtom(bool_var); // Dynamic query
 }
 
 NodeRef Context::getBoolVarByIndex(int index) const {
@@ -139,7 +126,7 @@ void Context::updateClausesWithReplacement(
 // Boolean Variable Info Management
 // ==========================================================================
 
-void Context::registerBoolVar(NodeRef bool_var, AtomType type) {
+void Context::registerBoolVar(NodeRef bool_var, AtomType type, int iteration) {
   if (!bool_var)
     return;
 
@@ -148,15 +135,11 @@ void Context::registerBoolVar(NodeRef bool_var, AtomType type) {
     return; // Already registered
   }
 
-  AtomInfo info(bool_var, type, current_iteration_);
+  AtomInfo info(bool_var, type, iteration);
   info.index = ensureAtomIndex(bool_var);
   bool_var_map_[bool_var] = info;
 
-  // Update reverse map (atom → bool_var)
-  NodeRef atom = parser_.getCNFAtom(bool_var);
-  if (atom) {
-    atom_to_bool_var_[atom] = bool_var;
-  }
+  // Note: atom → bool_var mapping is maintained in parser.getCNFAtomMap()
 }
 
 const AtomInfo *Context::getAtomInfo(NodeRef bool_var) const {
@@ -165,9 +148,12 @@ const AtomInfo *Context::getAtomInfo(NodeRef bool_var) const {
 }
 
 const AtomInfo *Context::getAtomInfoByAtom(NodeRef atom) const {
-  auto it = atom_to_bool_var_.find(atom);
-  if (it != atom_to_bool_var_.end()) {
-    return getAtomInfo(it->second);
+  // Use parser's CNF atom map to find bool_var for this atom
+  const auto &cnf_map = parser_.getCNFAtomMap();
+  for (const auto &[bool_var, mapped_atom] : cnf_map) {
+    if (mapped_atom == atom) {
+      return getAtomInfo(bool_var);
+    }
   }
   return nullptr;
 }
@@ -247,16 +233,6 @@ SimplifyPair Context::popSimplifyPair() {
   SimplifyPair pair = simplify_queue_.front();
   simplify_queue_.pop();
   return pair;
-}
-
-// ==========================================================================
-// Legacy Lemma Storage
-// ==========================================================================
-
-void Context::addLemma(NodeRef lemma, const std::string &source) {
-  if (!lemma)
-    return;
-  lemmas_.push_back({lemma, source});
 }
 
 // ==========================================================================

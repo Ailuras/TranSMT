@@ -675,9 +675,9 @@ bool SplitProcessor::detectConflict(NodeRef lhs, NodeRef rhs) {
         LOG_DEBUG("SplitProcessor: Conflict detected - char '", c,
                   "' in LHS but not in RHS");
 
-        // Generate false lemma
+        // Generate false lemma (will be returned via pending lemmas)
         auto false_node = std::make_shared<DAGNode>("false");
-        ctx_.addLemma(false_node, "conflict");
+        addPendingLemma(false_node);
         lemma_count_++;
         return true;
       }

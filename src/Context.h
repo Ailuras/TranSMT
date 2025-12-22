@@ -21,16 +21,7 @@
 namespace REGSplit {
 
 // Forward declarations
-using LemmaId = unsigned int;
 using VariableInfo = VarInfo; // Alias for compatibility
-
-/**
- * @brief Lemma structure for explicit lemma tracking
- */
-struct Lemma {
-  NodeRef formula;
-  std::string type;
-};
 
 /**
  * @brief Unified context for REG-Split (includes all data management)
@@ -54,22 +45,6 @@ public:
   ~Context();
 
   // ==========================================================================
-  // File Operations
-  // ==========================================================================
-
-  /**
-   * @brief Load and parse an SMT-LIB2 file
-   * @param filename Path to the SMT file
-   * @return true on success
-   */
-  bool loadFile(const std::string &filename);
-
-  /**
-   * @brief Check if context is valid (file loaded successfully)
-   */
-  bool isValid() const;
-
-  // ==========================================================================
   // Parser Access
   // ==========================================================================
 
@@ -78,13 +53,6 @@ public:
    */
   ParserWrapper &parser() { return parser_; }
   const ParserWrapper &parser() const { return parser_; }
-
-  // ==========================================================================
-  // Iteration Management
-  // ==========================================================================
-
-  int getCurrentIteration() const { return current_iteration_; }
-  void nextIteration() { ++current_iteration_; }
 
   // ==========================================================================
   // CNF Management (轻量级 SAT 表示)
@@ -107,7 +75,7 @@ public:
   // Boolean Variable Info Management
   // ==========================================================================
 
-  void registerBoolVar(NodeRef bool_var, AtomType type);
+  void registerBoolVar(NodeRef bool_var, AtomType type, int iteration);
   const AtomInfo *getAtomInfo(NodeRef bool_var) const;
   const AtomInfo *getAtomInfoByAtom(NodeRef atom) const;
   void updateBoolVarStatus(NodeRef bool_var, SatStatus status);
@@ -139,13 +107,6 @@ public:
   bool isSimplifyQueueEmpty() const { return simplify_queue_.empty(); }
 
   // ==========================================================================
-  // Legacy Lemma Storage (for compatibility)
-  // ==========================================================================
-
-  void addLemma(NodeRef lemma, const std::string &source);
-  const std::vector<Lemma> &getLemmas() const { return lemmas_; }
-
-  // ==========================================================================
   // Variable Information
   // ==========================================================================
 
@@ -161,28 +122,25 @@ private:
   // Parser wrapper
   ParserWrapper parser_;
 
-  // Iteration tracking
-  int current_iteration_ = 0;
-
   // 轻量 CNF 存储
   CNF cnf_;
 
   // Boolean variable tracking (unified)
-  std::unordered_map<NodeRef, AtomInfo> bool_var_map_;
-  std::unordered_map<NodeRef, NodeRef> atom_to_bool_var_;
+  std::unordered_map<NodeRef, AtomInfo>
+      bool_var_map_; // Primary: bool_var → AtomInfo (includes index)
+
+  // Reverse mapping for SAT → Theory lookup
+  std::vector<NodeRef> index_to_bool_var_; // index → bool_var
 
   // Processing queues
   std::queue<NodeRef> lemma_queue_;
   std::queue<SimplifyPair> simplify_queue_;
 
   // Legacy storage
-  std::vector<Lemma> lemmas_;
   std::vector<VariableInfo> variables_;
 
-  // 原子编号映射
-  std::unordered_map<NodeRef, int> atom_to_index_;
-  std::vector<NodeRef> index_to_atom_;     // index = position + 1 （理论原子）
-  std::vector<NodeRef> index_to_bool_var_; // index -> 原布尔变量
+  // Note: atom → bool_var mapping is in parser.getCNFAtomMap()
+  // Note: atom can be queried via parser.getCNFAtom(bool_var)
 };
 
 } // namespace REGSplit

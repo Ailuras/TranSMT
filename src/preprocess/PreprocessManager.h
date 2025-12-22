@@ -44,9 +44,10 @@ public:
    * 2. Atom Processing - Apply simplifications, deduplicate atoms
    * 3. Framework Processing - Run SatProcessor on all clauses
    *
+   * @param current_iteration The current CEGAR iteration number
    * @return Vector of AtomInfo for theory processors
    */
-  std::vector<AtomInfo> process();
+  std::vector<AtomInfo> process(int current_iteration);
 
   /**
    * @brief Check if UNSAT was detected
@@ -70,6 +71,7 @@ private:
   // State
   bool is_unsat_ = false;
   bool is_initialized_ = false;
+  int current_iteration_ = 0; // Passed from Processor
 
   // ==========================================================================
   // Phase 1: Lemma Processing

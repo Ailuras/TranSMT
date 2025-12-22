@@ -19,16 +19,14 @@ bool Processor::loadFile(const std::string &input_file) {
   input_file_ = input_file;
 
   ctx_ = std::make_unique<Context>();
-  if (!ctx_->loadFile(input_file)) {
-    LOG_ERROR("Failed to load file: ", input_file);
+
+  LOG_INFO("Loading file: ", input_file);
+  if (!ctx_->parser().parse(input_file)) {
+    LOG_ERROR("Failed to parse file: ", input_file);
     return false;
   }
 
-  if (!ctx_->isValid()) {
-    LOG_ERROR("Failed to create context for: ", input_file);
-    return false;
-  }
-
+  LOG_INFO("Context initialized successfully");
   return true;
 }
 
@@ -45,7 +43,7 @@ void Processor::initProcessors() {
 }
 
 void Processor::process() {
-  if (!ctx_ || !ctx_->isValid())
+  if (!ctx_)
     return;
 
   // Initialize data
@@ -61,10 +59,11 @@ void Processor::process() {
   // Main CEGAR Loop
   // ==========================================================================
   for (int iteration = 0; iteration < MAX_ITERATIONS; ++iteration) {
+    current_iteration_ = iteration;
     LOG_INFO("=== Iteration ", iteration + 1, " ===");
 
     // Preprocessing phase
-    auto atom_results = preprocess_manager_->process();
+    auto atom_results = preprocess_manager_->process(current_iteration_);
 
     debugPrintAtoms();
     debugPrintCNF();
