@@ -10,10 +10,13 @@
 
 #ifndef REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
 #define REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
-
+#include "Context.h"
 #include "preprocess/SatProcessor.h"
+#include "utils/TseitinEncoder.h"
 #include "utils/Types.h"
 #include <memory>
+#include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace REGSplit {

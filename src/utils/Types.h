@@ -25,21 +25,6 @@ namespace REGSplit {
 using NodeRef = std::shared_ptr<SMTParser::DAGNode>;
 using SortRef = std::shared_ptr<SMTParser::Sort>;
 
-// ID types for internal solver logic
-using LitId = int32_t; // Positive = positive polarity, negative = negated
-using ClauseId = uint32_t;
-using LemmaId = uint32_t;
-
-// 轻量级 SAT/CNF 表示：变量用正整数编号，文字用有符号整数表示极性
-using Lit = int;                  // ±var_id，var_id 从 1 开始
-using Clause = std::vector<Lit>;  // 子句：文字的或
-
-struct CNF {
-  std::vector<Clause> clauses; // 合取范式：子句的与
-  void clear() { clauses.clear(); }
-  bool empty() const { return clauses.empty(); }
-};
-
 // =============================================================================
 // SAT/CNF Types
 // =============================================================================
@@ -57,32 +42,60 @@ enum class AtomType {
   TSEITIN_VAR  // Auxiliary variable introduced by Tseitin transformation
 };
 
+// SAT result
+enum class SatResult {
+  SAT,    // SAT
+  UNSAT,  // UNSAT
+  UNKNOWN // UNKNOWN
+};
+
 // =============================================================================
 // Incremental CNF Data Structures
 // =============================================================================
 
+// ID types for internal solver logic
+using LitId = int32_t; // Positive = positive polarity, negative = negated
+using ClauseId = uint32_t;
+using LemmaId = uint32_t;
+
+// 轻量级 SAT/CNF 表示：变量用正整数编号，文字用有符号整数表示极性
+using Lit = int;                 // ±var_id，var_id 从 1 开始
+using Clause = std::vector<Lit>; // 子句：文字的或
+
+struct CNF {
+  std::vector<Clause> clauses; // 合取范式：子句的与
+  void clear() { clauses.clear(); }
+  bool empty() const { return clauses.empty(); }
+};
+
 /**
- * @brief Atom tracking info (unified structure)
+ * @brief Atom metadata with unified index management
  *
- * Tracks bool var status. To get the theory atom, use:
- *   parser.getCNFAtom(bool_var)
+ * UNIFIED ARCHITECTURE:
+ * - index: SAT variable number (primary key, immutable once assigned)
+ * - atom: Theory atom for THEORY_ATOM, nullptr for TSEITIN_VAR
+ * - Both theory atoms and auxiliary variables stored in same vector
+ * - Index access is unified: atom_infos_[idx].index == idx (always)
  */
 struct AtomInfo {
-  NodeRef bool_var; // Tseitin variable (temp_N) or the atom itself
-  int index;        // 轻量 CNF 编号（1-based），0 表示尚未注册
+  int index;        // SAT variable index (primary key, 1-based)
+  NodeRef atom;     // Theory atom (nullptr for auxiliary vars or tombstone)
   AtomType type;    // THEORY_ATOM or TSEITIN_VAR
-  SatStatus status; // TRUE/FALSE/UNKNOWN from SAT processing
-  int iteration;    // First seen iteration
-  bool is_new;      // New in current iteration
+  SatStatus status; // TRUE / FALSE / UNKNOWN
+  int iteration;    // CEGAR iteration when created
 
+  // Default constructor
   AtomInfo()
-      : bool_var(nullptr), index(0), type(AtomType::THEORY_ATOM),
-        status(SatStatus::UNKNOWN), iteration(0), is_new(true) {}
+      : index(0), atom(nullptr), type(AtomType::THEORY_ATOM),
+        status(SatStatus::UNKNOWN), iteration(0) {}
 
-  AtomInfo(NodeRef bv, AtomType t, int iter)
-      : bool_var(bv), index(0), type(t), status(SatStatus::UNKNOWN),
-        iteration(iter),
-        is_new(true) {}
+  // Constructor with all parameters
+  AtomInfo(int idx, NodeRef a, AtomType t, int iter)
+      : index(idx), atom(a), type(t), status(SatStatus::UNKNOWN),
+        iteration(iter) {}
+
+  // Check if this entry is deleted (tombstone)
+  bool isTombstone() const { return index == 0; }
 };
 
 /**
@@ -97,20 +110,29 @@ using SimplifyPair = std::pair<int, NodeRef>;
 // Other Types
 // =============================================================================
 
-// SAT result
-enum class SatResult { SAT, UNSAT, UNKNOWN };
-
 // Variable information
+// Variable information for declarations
 struct VarInfo {
   std::string name;
-  std::string sort;
+  std::string sort; // "Bool", "String", "Int", etc.
   std::set<char> allowed_chars;
 
+  // Constructor for generic variables
   VarInfo(const std::string &n, const std::string &s) : name(n), sort(s) {
-    // Default: allow all printable ASCII
-    for (char c = 32; c < 127; ++c) {
-      allowed_chars.insert(c);
+    // Only initialize allowed_chars for String variables if needed
+    // Logic for allowed_chars can be populated separately by domain theory
+    if (sort == "String") {
+      // Default: allow all printable ASCII for now
+      // This will be refined by character deduction logic
+      for (char c = 32; c < 127; ++c) {
+        allowed_chars.insert(c);
+      }
     }
+  }
+
+  // Equality for set/map
+  bool operator==(const VarInfo &other) const {
+    return name == other.name && sort == other.sort;
   }
 };
 

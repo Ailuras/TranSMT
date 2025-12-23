@@ -453,6 +453,29 @@ public:
   std::string dumpSMTLIB2(NodeRef node) const;
 
   /**
+   * @brief Dump complete SMT file (set-logic, declarations, assertions)
+   * @param filename Output file path
+   * @param logic Logic string (default: QF_SLIA)
+   * @return true on success
+   */
+  bool dumpToFile(const std::string &filename,
+                  const std::string &logic = "QF_SLIA") const;
+
+  /**
+   * @brief Get all declared variables (wrapper for
+   * parser->getDeclaredVariables())
+   * @return Vector of variable nodes
+   */
+  std::vector<NodeRef> getDeclaredVariables() const;
+
+  /**
+   * @brief Dump complete SMT file (wrapper for parser->dumpSMT2)
+   * @param filename Output file path
+   * @return Filename
+   */
+  std::string dumpSMT2(const std::string &filename) const;
+
+  /**
    * @brief Extract character set from a regex node
    * @param regex Regex node to analyze
    * @return CharBitSet containing all characters in the regex

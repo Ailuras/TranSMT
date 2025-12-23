@@ -1,6 +1,8 @@
 /**
  * @file Context.cpp
- * @brief Implementation of unified Context class (merged with InfoManager)
+ * @brief Implementation of unified Context class
+ *
+ * NEW ARCHITECTURE: Direct atom ↔ index mapping (no bool_var layer)
  */
 
 #include "Context.h"
@@ -15,43 +17,160 @@ Context::Context() : parser_() {}
 Context::~Context() = default;
 
 // ==========================================================================
-//  CNF Management (轻量级)
+// Atom-Index Mapping (UNIFIED ARCHITECTURE)
 // ==========================================================================
 
-int Context::ensureAtomIndex(NodeRef bool_var) {
-  if (!bool_var)
+int Context::getOrCreateAtomIndex(NodeRef atom, AtomType type, int iteration) {
+  if (!atom)
     return 0;
 
-  // Check if already has index in AtomInfo
-  auto it = bool_var_map_.find(bool_var);
-  if (it != bool_var_map_.end() && it->second.index > 0) {
-    return it->second.index;
+  // Check if already exists
+  auto it = atom_to_index_.find(atom);
+  if (it != atom_to_index_.end()) {
+    return it->second;
   }
 
   // Allocate new index
-  int new_index = static_cast<int>(index_to_bool_var_.size()) + 1; // 1-based
-  index_to_bool_var_.push_back(bool_var);
+  int idx = next_index_++;
+  atom_to_index_[atom] = idx;
 
-  // Update AtomInfo if exists
-  if (it != bool_var_map_.end()) {
-    it->second.index = new_index;
+  // Expand vector if needed
+  if (idx >= static_cast<int>(atom_infos_.size())) {
+    atom_infos_.resize(idx + 1);
   }
 
-  return new_index;
+  // Initialize AtomInfo with index
+  atom_infos_[idx] = AtomInfo(idx, atom, type, iteration);
+
+  LOG_DEBUG("Registered theory atom[", idx,
+            "]: ", SMTParser::dumpSMTLIB2(atom));
+
+  return idx;
+}
+
+int Context::allocateAuxiliaryVar(AtomType type, int iteration) {
+  // Allocate new index for auxiliary variable (no atom)
+  int idx = next_index_++;
+
+  // Expand vector if needed
+  if (idx >= static_cast<int>(atom_infos_.size())) {
+    atom_infos_.resize(idx + 1);
+  }
+
+  // Initialize AtomInfo with null atom (auxiliary variable)
+  atom_infos_[idx] = AtomInfo(idx, nullptr, type, iteration);
+
+  LOG_DEBUG("Allocated auxiliary var[", idx, "] type=", static_cast<int>(type));
+
+  return idx;
+}
+
+const AtomInfo *Context::getAtomInfo(NodeRef atom) const {
+  if (!atom)
+    return nullptr;
+  auto it = atom_to_index_.find(atom);
+  if (it == atom_to_index_.end())
+    return nullptr;
+  int idx = it->second;
+  if (idx <= 0 || idx >= static_cast<int>(atom_infos_.size()))
+    return nullptr;
+  if (atom_infos_[idx].isTombstone())
+    return nullptr;
+  return &atom_infos_[idx];
+}
+
+AtomInfo *Context::getAtomInfoMutable(NodeRef atom) {
+  return const_cast<AtomInfo *>(
+      static_cast<const Context *>(this)->getAtomInfo(atom));
+}
+
+const AtomInfo *Context::getAtomInfoByIndex(int index) const {
+  if (index <= 0 || index >= static_cast<int>(atom_infos_.size()))
+    return nullptr;
+  if (atom_infos_[index].isTombstone())
+    return nullptr;
+  return &atom_infos_[index];
 }
 
 NodeRef Context::getAtomByIndex(int index) const {
-  NodeRef bool_var = getBoolVarByIndex(index);
-  if (!bool_var)
-    return nullptr;
-  return parser_.getCNFAtom(bool_var); // Dynamic query
+  const AtomInfo *info = getAtomInfoByIndex(index);
+  return info ? info->atom : nullptr;
 }
 
-NodeRef Context::getBoolVarByIndex(int index) const {
-  if (index <= 0 || static_cast<size_t>(index) > index_to_bool_var_.size())
-    return nullptr;
-  return index_to_bool_var_[static_cast<size_t>(index - 1)];
+void Context::setAtomStatus(NodeRef atom, SatStatus status) {
+  auto it = atom_to_index_.find(atom);
+  if (it != atom_to_index_.end()) {
+    int idx = it->second;
+    if (idx > 0 && idx < static_cast<int>(atom_infos_.size())) {
+      atom_infos_[idx].status = status;
+    }
+  }
 }
+
+void Context::setAtomStatusByIndex(int index, SatStatus status) {
+  if (index > 0 && index < static_cast<int>(atom_infos_.size())) {
+    atom_infos_[index].status = status;
+  }
+}
+
+void Context::removeAtom(NodeRef atom) {
+  auto it = atom_to_index_.find(atom);
+  if (it == atom_to_index_.end())
+    return;
+
+  int idx = it->second;
+  if (idx > 0 && idx < static_cast<int>(atom_infos_.size())) {
+    atom_infos_[idx].index = 0; // Tombstone marker
+    atom_infos_[idx].atom = nullptr;
+  }
+  atom_to_index_.erase(it);
+
+  LOG_DEBUG("Removed atom[", idx, "] (tombstone)");
+}
+
+std::vector<AtomInfo> Context::getAtomInfos() const {
+  std::vector<AtomInfo> result;
+  for (size_t i = 1; i < atom_infos_.size(); ++i) {
+    if (!atom_infos_[i].isTombstone()) {
+      result.push_back(atom_infos_[i]);
+    }
+  }
+  return result;
+}
+
+bool Context::isValidIndex(int index) const {
+  return index > 0 && index < static_cast<int>(atom_infos_.size()) &&
+         !atom_infos_[index].isTombstone();
+}
+
+std::vector<Context::IndexedAtomInfo> Context::getIndexedAtomInfos() const {
+  std::vector<IndexedAtomInfo> result;
+  for (int i = 1; i < static_cast<int>(atom_infos_.size()); ++i) {
+    if (!atom_infos_[i].isTombstone()) {
+      result.push_back({i, atom_infos_[i].atom, atom_infos_[i].type,
+                        atom_infos_[i].status, atom_infos_[i].iteration});
+    }
+  }
+  return result;
+}
+
+// ==========================================================================
+// Legacy Compatibility Functions
+// ==========================================================================
+
+int Context::ensureAtomIndex(NodeRef atom) {
+  // Legacy wrapper: assume THEORY_ATOM type and current iteration
+  return getOrCreateAtomIndex(atom, AtomType::THEORY_ATOM, current_iteration_);
+}
+
+void Context::updateBoolVarStatusByIndex(int index, SatStatus status) {
+  // Legacy wrapper
+  setAtomStatusByIndex(index, status);
+}
+
+// ==========================================================================
+// CNF Management
+// ==========================================================================
 
 void Context::addClauseFromNode(NodeRef clause) {
   if (!clause)
@@ -120,99 +239,6 @@ void Context::updateClausesWithReplacement(
       }
     }
   }
-}
-
-// ==========================================================================
-// Boolean Variable Info Management
-// ==========================================================================
-
-void Context::registerBoolVar(NodeRef bool_var, AtomType type, int iteration) {
-  if (!bool_var)
-    return;
-
-  // Check if already registered
-  if (bool_var_map_.find(bool_var) != bool_var_map_.end()) {
-    return; // Already registered
-  }
-
-  AtomInfo info(bool_var, type, iteration);
-  info.index = ensureAtomIndex(bool_var);
-  bool_var_map_[bool_var] = info;
-
-  // Note: atom → bool_var mapping is maintained in parser.getCNFAtomMap()
-}
-
-void Context::removeBoolVarIndex(NodeRef bool_var) {
-  if (!bool_var)
-    return;
-
-  auto it = bool_var_map_.find(bool_var);
-  if (it == bool_var_map_.end())
-    return;
-
-  int index = it->second.index;
-  if (index >= 0 && index < static_cast<int>(index_to_bool_var_.size())) {
-    // Use tombstone approach: set to nullptr instead of removing
-    index_to_bool_var_[index] = nullptr;
-  }
-
-  // Also remove from bool_var_map_
-  bool_var_map_.erase(it);
-}
-
-const AtomInfo *Context::getAtomInfo(NodeRef bool_var) const {
-  auto it = bool_var_map_.find(bool_var);
-  return (it != bool_var_map_.end()) ? &it->second : nullptr;
-}
-
-const AtomInfo *Context::getAtomInfoByAtom(NodeRef atom) const {
-  // Use parser's CNF atom map to find bool_var for this atom
-  const auto &cnf_map = parser_.getCNFAtomMap();
-  for (const auto &[bool_var, mapped_atom] : cnf_map) {
-    if (mapped_atom == atom) {
-      return getAtomInfo(bool_var);
-    }
-  }
-  return nullptr;
-}
-
-void Context::updateBoolVarStatus(NodeRef bool_var, SatStatus status) {
-  auto it = bool_var_map_.find(bool_var);
-  if (it != bool_var_map_.end()) {
-    it->second.status = status;
-  }
-}
-
-void Context::updateBoolVarStatusByIndex(int index, SatStatus status) {
-  if (index <= 0)
-    return;
-  NodeRef var = getBoolVarByIndex(index);
-  if (var)
-    updateBoolVarStatus(var, status);
-}
-
-void Context::resetNewFlags() {
-  for (auto &[_, info] : bool_var_map_) {
-    info.is_new = false;
-  }
-}
-
-std::vector<AtomInfo> Context::getAtomInfos() const {
-  std::vector<AtomInfo> results;
-  results.reserve(bool_var_map_.size());
-
-  for (const auto &[_, info] : bool_var_map_) {
-    // Get atom from parser
-    NodeRef atom = parser_.getCNFAtom(info.bool_var);
-
-    // Only include entries that have a theory atom
-    if (atom) {
-      AtomInfo copy = info;
-      results.push_back(copy);
-    }
-  }
-
-  return results;
 }
 
 // ==========================================================================

@@ -64,7 +64,7 @@ public:
   size_t getLemmaGeneratorCount() const { return lemma_registry_.size(); }
 
 private:
-  Context &ctx_;
+  [[maybe_unused]] Context &ctx_;
   SimplifierRegistry simplifier_registry_;
   LemmaRegistry lemma_registry_;
 };

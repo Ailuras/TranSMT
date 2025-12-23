@@ -6,7 +6,6 @@
 #include "preprocess/PreprocessManager.h"
 #include "Context.h"
 #include "dag.h"
-#include "kind.h"
 #include "preprocess/Rewriter.h"
 #include "utils/Logger.h"
 #include "utils/ParserWrapper.h"
@@ -52,29 +51,33 @@ std::vector<AtomInfo> PreprocessManager::process(int current_iteration) {
   }
 
   current_iteration_ = current_iteration;
-  ctx_.resetNewFlags();
+  // ctx_.resetNewFlags();  // DISABLED: is_new field removed
 
   // Phase 1: Lemma Processing
   size_t lemmas_processed = processLemmas();
   LOG_INFO("Phase 1: Processed ", lemmas_processed, " lemmas");
 
-  // Phase 2: Atom Processing
-  // 2a: Apply simplifications from queue
-  size_t simplifications_processed = processSimplifications();
-  LOG_INFO("Phase 2: Processed ", simplifications_processed,
-           " simplifications");
-  // 2b: Rewrite new atoms (normalization)
-  rewriteNewAtoms();
+  // ==========================================================================
+  // Phase 2 & 3: TEMPORARILY DISABLED FOR REFACTORING
+  // ==========================================================================
+  // We are refactoring data structure to remove bool_var layer.
+  // These features will be re-implemented after refactoring is complete.
 
-  // 2c: Deduplication
-  deduplicateAtoms();
+  // Phase 2: Atom Processing - DISABLED
+  // size_t simplifications_processed = processSimplifications();
+  // LOG_INFO("Phase 2: Processed ", simplifications_processed,
+  //          " simplifications");
+  // rewriteNewAtoms();
+  // deduplicateAtoms();
 
-  // Phase 3: Framework Processing (SAT)
-  if (!processSat()) {
-    LOG_INFO("UNSAT detected in SAT processing");
-    is_unsat_ = true;
-    return {};
-  }
+  // Phase 3: Framework Processing (SAT) - DISABLED
+  // if (!processSat()) {
+  //   LOG_INFO("UNSAT detected in SAT processing");
+  //   is_unsat_ = true;
+  //   return {};
+  // }
+
+  LOG_INFO("=== Phase 2 & 3 disabled during refactoring ===");
 
   // Build and return AtomInfos
   return ctx_.getAtomInfos();
@@ -90,66 +93,40 @@ bool PreprocessManager::queuesEmpty() const {
 
 size_t PreprocessManager::processLemmas() {
   size_t count = 0;
+  TseitinEncoder encoder(ctx_);
 
   while (!ctx_.isLemmaQueueEmpty()) {
     NodeRef lemma = ctx_.popLemma();
-    if (lemma) {
-      processOneLemma(lemma);
-      ++count;
+    if (!lemma)
+      continue;
+
+    LOG_DEBUG("Processing lemma: ", SMTParser::dumpSMTLIB2(lemma));
+
+    // Use Tseitin encoder to convert lemma to CNF
+    encoder.reset();
+    int lemma_lit = encoder.encode(lemma, current_iteration_);
+
+    // Add all generated clauses to context
+    for (const Clause &clause : encoder.getClauses()) {
+      ctx_.addClause(clause);
     }
+
+    LOG_DEBUG("Encoded lemma to ", encoder.getClauses().size(), " clauses");
+    ++count;
   }
 
   return count;
 }
 
-void PreprocessManager::processOneLemma(NodeRef lemma) {
-  if (!lemma)
-    return;
-
-  NodeRef cnf_node = ctx_.parser().toCNF(lemma);
-  if (!cnf_node) {
-    LOG_WARN("toCNF returned null for lemma");
-    return;
-  }
-
-  if (cnf_node->isFalse()) {
-    is_unsat_ = true;
-    return;
-  }
-
-  ctx_.addCNFFromNode(cnf_node);
-  syncBoolVarsFromParser();
-
-  LOG_DEBUG("Lemma added to lightweight CNF");
-}
-
-void PreprocessManager::syncBoolVarsFromParser() {
-  // Get current CNF atom map from parser
-  const auto &cnf_map = ctx_.parser().getCNFAtomMap();
-
-  for (const auto &[bool_var, atom] : cnf_map) {
-    // Skip negations (they share the same info)
-    if (bool_var->isNot())
-      continue;
-
-    // Check if already registered
-    if (ctx_.getAtomInfo(bool_var) != nullptr) {
-      continue;
-    }
-
-    // Determine type: temp vars are auxiliary, others are theory atoms
-    AtomType type =
-        bool_var->isTempVar() ? AtomType::TSEITIN_VAR : AtomType::THEORY_ATOM;
-
-    // Register new bool var (atom will be retrieved from parser when needed)
-    ctx_.registerBoolVar(bool_var, type, current_iteration_);
-  }
-}
-
 // =============================================================================
-// Phase 2: Atom Processing
+// Phase 2: Atom Processing (DISABLED DURING REFACTORING)
 // =============================================================================
 
+// =============================================================================
+// Phase 2 Functions - DISABLED DURING REFACTORING
+// =============================================================================
+
+/*
 void PreprocessManager::rewriteNewAtoms() {
   // Apply Rewriter to all new atoms for normalization
   size_t rewritten = 0;
@@ -178,7 +155,9 @@ void PreprocessManager::rewriteNewAtoms() {
     LOG_INFO("Rewriter: Normalized ", rewritten, " new atoms");
   }
 }
+*/
 
+/*
 size_t PreprocessManager::processSimplifications() {
   size_t count = 0;
 
@@ -210,10 +189,13 @@ void PreprocessManager::applySimplification(const SimplifyPair &pair) {
   ctx_.parser().updateCNFAtom(bool_var, new_atom);
 
   LOG_DEBUG(
-      "Applied simplification for bool_var: ", SMTParser::dumpSMTLIB2(bool_var),
-      " -> new_atom: ", SMTParser::dumpSMTLIB2(new_atom));
+      "Applied simplification for bool_var: ",
+SMTParser::dumpSMTLIB2(bool_var), " -> new_atom: ",
+SMTParser::dumpSMTLIB2(new_atom));
 }
+*/
 
+/*
 void PreprocessManager::deduplicateAtoms() {
   // Phase 1: Build atom → bool_vars mapping
   auto atom_to_vars = buildAtomToVarsMap();
@@ -226,7 +208,8 @@ void PreprocessManager::deduplicateAtoms() {
     if (vars.size() <= 1)
       continue; // No duplicates
 
-    LOG_DEBUG("Found ", vars.size(), " bool_vars for atom: ", atom->toString());
+    LOG_DEBUG("Found ", vars.size(), " bool_vars for atom: ",
+atom->toString());
 
     // Check for status conflicts
     if (checkStatusConflict(vars)) {
@@ -238,14 +221,14 @@ void PreprocessManager::deduplicateAtoms() {
     // Select representative (min index)
     NodeRef representative = selectRepresentative(vars);
     if (!representative) {
-      LOG_WARN("Failed to select representative for atom: ", atom->toString());
-      continue;
+      LOG_WARN("Failed to select representative for atom: ",
+atom->toString()); continue;
     }
 
     // Remove non-representatives and build replacement map
     size_t removed =
-        removeNonRepresentatives(representative, vars, global_replacement_map);
-    total_removed += removed;
+        removeNonRepresentatives(representative, vars,
+global_replacement_map); total_removed += removed;
 
     if (removed > 0) {
       LOG_DEBUG("Selected representative: ", representative->toString(),
@@ -262,9 +245,11 @@ void PreprocessManager::deduplicateAtoms() {
   }
 }
 
-// =============================================================================
+//
+=============================================================================
 // Deduplication Helper Functions
-// =============================================================================
+//
+=============================================================================
 
 std::unordered_map<NodeRef, std::vector<NodeRef>>
 PreprocessManager::buildAtomToVarsMap() {
@@ -284,9 +269,8 @@ PreprocessManager::buildAtomToVarsMap() {
   return atom_to_vars;
 }
 
-bool PreprocessManager::checkStatusConflict(const std::vector<NodeRef> &vars) {
-  bool has_true = false;
-  bool has_false = false;
+bool PreprocessManager::checkStatusConflict(const std::vector<NodeRef> &vars)
+{ bool has_true = false; bool has_false = false;
 
   for (const auto &bool_var : vars) {
     const auto *info = ctx_.getAtomInfo(bool_var);
@@ -397,11 +381,13 @@ size_t PreprocessManager::removeNonRepresentatives(
 
   return removed_count;
 }
+*/
 
 // =============================================================================
 // Phase 3: Framework Processing
 // =============================================================================
 
+/*
 bool PreprocessManager::processSat() {
   CNF working = ctx_.getCNF(); // 轻量副本，内部就地化简
 
@@ -431,6 +417,7 @@ bool PreprocessManager::processSat() {
   }
   return sat;
 }
+*/
 
 // =============================================================================
 // Finalize (Post-processing)
@@ -439,6 +426,19 @@ bool PreprocessManager::processSat() {
 void PreprocessManager::finalize() {
   LOG_INFO("Finalizing: Converting SAT clauses back to SMT...");
 
+  // Step 1: Declare auxiliary variables
+  // Iterate through all atom_infos and find Tseitin auxiliary variables
+  auto indexed_infos = ctx_.getIndexedAtomInfos();
+  for (const auto &info : indexed_infos) {
+    if (info.type == AtomType::TSEITIN_VAR && !info.atom) {
+      // This is an auxiliary variable without an atom
+      // Generate a unique name and declare it
+      std::string aux_name = "aux_" + std::to_string(info.index);
+      ctx_.parser().declareBoolVar(aux_name);
+    }
+  }
+
+  // Step 2: Convert CNF clauses back to SMT assertions
   std::vector<NodeRef> smt_clauses;
   const CNF &cnf = ctx_.getCNF();
 
@@ -449,8 +449,20 @@ void PreprocessManager::finalize() {
     for (int lit : clause) {
       int var = std::abs(lit);
       NodeRef atom = ctx_.getAtomByIndex(var);
-      if (!atom)
+
+      // If atom is null, this is an auxiliary variable
+      if (!atom) {
+        std::string aux_name = "aux_" + std::to_string(var);
+        atom = ctx_.parser().getVariableByName(aux_name);
+        LOG_DEBUG("Retrieved auxiliary variable: ", aux_name,
+                  (atom ? " (found)" : " (NOT FOUND!)"));
+      }
+
+      if (!atom) {
+        LOG_WARN("Skipping null atom for variable index ", var);
         continue;
+      }
+
       NodeRef literal = (lit > 0) ? atom : ctx_.parser().mkNot(atom);
       literals.push_back(literal);
     }
@@ -462,6 +474,7 @@ void PreprocessManager::finalize() {
     smt_clauses.push_back(clause_node);
   }
 
+  // Step 3: Replace all assertions with the new CNF clauses
   ctx_.parser().setAssertions(smt_clauses);
   LOG_INFO("Finalized: Set ", smt_clauses.size(), " assertions");
 }
