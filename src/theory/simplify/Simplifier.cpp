@@ -4,7 +4,6 @@
  */
 
 #include "theory/simplify/Simplifier.h"
-#include "dag.h"
 #include "Context.h"
 #include "dag.h"
 
@@ -14,9 +13,8 @@ Simplifier::Simplifier(Context &ctx, const std::string &name)
     : ctx_(ctx), name_(name) {}
 
 bool Simplifier::shouldProcess(const AtomInfo &result) const {
-  // If we've already simplified this atom and it hasn't changed, we can skip
-  // it.
-  if (isProcessed(getAtom(result)) && !result.is_new) {
+  // If we've already simplified this atom, skip it
+  if (isProcessed(getAtom(result))) {
     return false;
   }
 
@@ -33,7 +31,8 @@ bool Simplifier::isProcessed(NodeRef atom) const {
 }
 
 NodeRef Simplifier::getAtom(const AtomInfo &info) const {
-  return ctx_.parser().getCNFAtom(info.bool_var);
+  // In new architecture, atom is directly in AtomInfo
+  return info.atom;
 }
 
 } // namespace REGSplit

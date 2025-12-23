@@ -17,8 +17,8 @@ LemmaGenerator::LemmaGenerator(Context &ctx, const std::string &name)
 bool LemmaGenerator::shouldProcess(const AtomInfo &info) const {
   NodeRef atom = getAtom(info);
 
-  // Skip if already processed and not new
-  if (isProcessed(atom) && !info.is_new) {
+  // Skip if already processed
+  if (isProcessed(atom)) {
     return false;
   }
 
@@ -39,7 +39,8 @@ bool LemmaGenerator::isProcessed(NodeRef atom) const {
 }
 
 NodeRef LemmaGenerator::getAtom(const AtomInfo &info) const {
-  return ctx_.parser().getCNFAtom(info.bool_var);
+  // In new architecture, atom is directly in AtomInfo
+  return info.atom;
 }
 
 NodeRef LemmaGenerator::mkImplication(NodeRef premise, NodeRef conclusion) {

@@ -6,7 +6,6 @@
 #include "preprocess/PreprocessManager.h"
 #include "Context.h"
 #include "dag.h"
-#include "kind.h"
 #include "preprocess/Rewriter.h"
 #include "utils/Logger.h"
 #include "utils/ParserWrapper.h"
@@ -52,31 +51,35 @@ std::vector<AtomInfo> PreprocessManager::process(int current_iteration) {
   }
 
   current_iteration_ = current_iteration;
-  ctx_.resetNewFlags();
+  if (is_unsat_) {
+    return {};
+  }
 
   // Phase 1: Lemma Processing
   size_t lemmas_processed = processLemmas();
   LOG_INFO("Phase 1: Processed ", lemmas_processed, " lemmas");
 
-  // Phase 2: Atom Processing
-  // 2a: Apply simplifications from queue
-  size_t simplifications_processed = processSimplifications();
-  LOG_INFO("Phase 2: Processed ", simplifications_processed,
-           " simplifications");
-  // 2b: Rewrite new atoms (normalization)
-  rewriteNewAtoms();
+  // ============================================================================
+  // Phase 2: Simplification + Deduplication
+  // ============================================================================
+  size_t simplify_count = processSimplifications();
+  if (simplify_count > 0) {
+    LOG_INFO("Phase 2: Applied ", simplify_count, " simplifications");
+  }
 
-  // 2c: Deduplication
-  deduplicateAtoms();
-
-  // Phase 3: Framework Processing (SAT)
-  if (!processSat()) {
-    LOG_INFO("UNSAT detected in SAT processing");
-    is_unsat_ = true;
+  if (is_unsat_) {
     return {};
   }
 
-  // Build and return AtomInfos
+  // ============================================================================
+  // Phase 3: SAT Propagation
+  // ============================================================================
+  bool sat = processSat();
+  if (!sat) {
+    return {};
+  }
+
+  // Return non-tombstone AtomInfos to TheoryManager
   return ctx_.getAtomInfos();
 }
 
@@ -90,66 +93,185 @@ bool PreprocessManager::queuesEmpty() const {
 
 size_t PreprocessManager::processLemmas() {
   size_t count = 0;
+  TseitinEncoder encoder(ctx_);
 
   while (!ctx_.isLemmaQueueEmpty()) {
     NodeRef lemma = ctx_.popLemma();
-    if (lemma) {
-      processOneLemma(lemma);
-      ++count;
+    if (!lemma)
+      continue;
+
+    LOG_DEBUG("Processing lemma: ", SMTParser::dumpSMTLIB2(lemma));
+
+    // Use Tseitin encoder to convert lemma to CNF
+    encoder.reset();
+    encoder.encode(lemma,
+                   current_iteration_); // Returns top-level literal (unused)
+
+    // Add all generated clauses to context
+    for (const Clause &clause : encoder.getClauses()) {
+      ctx_.addClause(clause);
     }
+
+    LOG_DEBUG("Encoded lemma to ", encoder.getClauses().size(), " clauses");
+    ++count;
   }
 
   return count;
 }
 
-void PreprocessManager::processOneLemma(NodeRef lemma) {
-  if (!lemma)
-    return;
+// =============================================================================
+// Phase 2: Simplification + Deduplication
+// =============================================================================
 
-  NodeRef cnf_node = ctx_.parser().toCNF(lemma);
-  if (!cnf_node) {
-    LOG_WARN("toCNF returned null for lemma");
+size_t PreprocessManager::processSimplifications() {
+  size_t count = 0;
+
+  while (!ctx_.isSimplifyQueueEmpty()) {
+    SimplifyPair pair = ctx_.popSimplifyPair();
+    if (pair.first > 0 && pair.second) {
+      applySimplification(pair);
+      ++count;
+    }
+  }
+
+  if (count > 0) {
+    LOG_INFO("Phase 2: Applied ", count, " simplifications");
+  }
+
+  return count;
+}
+
+void PreprocessManager::applySimplification(const SimplifyPair &pair) {
+  int atom_index = pair.first;
+  NodeRef new_atom = pair.second;
+
+  if (atom_index <= 0 || !new_atom) {
+    LOG_WARN("Invalid simplification pair");
     return;
   }
 
-  if (cnf_node->isFalse()) {
+  // ============================================================================
+  // Step 1: Rewrite new atom
+  // ============================================================================
+  NodeRef canonical = Rewriter::rewrite(new_atom);
+  if (!canonical) {
+    canonical = new_atom;
+  }
+
+  LOG_DEBUG("Simplifying atom[", atom_index,
+            "] to: ", SMTParser::dumpSMTLIB2(canonical));
+
+  // ============================================================================
+  // Step 2: Deduplication detection
+  // ============================================================================
+  int existing_idx = ctx_.getIndexByAtom(canonical);
+
+  if (existing_idx > 0 && existing_idx != atom_index) {
+    // Found duplicate! Merge required
+    LOG_INFO("Dedup detected: atom[", atom_index,
+             "] simplified to same as atom[", existing_idx, "]");
+
+    mergeAtomInfos(atom_index, existing_idx);
+    return;
+  }
+
+  // ============================================================================
+  // Step 3: No duplicate, normal update
+  // ============================================================================
+  AtomInfo *info = ctx_.getAtomInfoByIndexMutable(atom_index);
+  if (!info) {
+    LOG_WARN("AtomInfo not found for index ", atom_index);
+    return;
+  }
+
+  // Update atom_to_index_ mapping
+  ctx_.updateAtomInMap(info->atom, canonical, atom_index);
+
+  // Update AtomInfo
+  info->atom = canonical;
+
+  LOG_DEBUG("Updated atom[", atom_index, "] successfully");
+}
+
+void PreprocessManager::mergeAtomInfos(int from_idx, int to_idx) {
+  AtomInfo *from = ctx_.getAtomInfoByIndexMutable(from_idx);
+  AtomInfo *to = ctx_.getAtomInfoByIndexMutable(to_idx);
+
+  if (!from || !to) {
+    LOG_ERROR("Invalid indices for merge: ", from_idx, " -> ", to_idx);
+    return;
+  }
+
+  if (from->isTombstone() || to->isTombstone()) {
+    LOG_WARN("Cannot merge tombstone entries");
+    return;
+  }
+
+  // ============================================================================
+  // Step 1: Status conflict detection
+  // ============================================================================
+  bool from_known = (from->status != SatStatus::UNKNOWN);
+  bool to_known = (to->status != SatStatus::UNKNOWN);
+
+  if (from_known && to_known && from->status != to->status) {
+    // UNSAT: same atom with contradictory assignments
+    LOG_INFO("UNSAT: Status conflict during merge - atom[", from_idx,
+             "] = ", static_cast<int>(from->status), ", atom[", to_idx,
+             "] = ", static_cast<int>(to->status));
     is_unsat_ = true;
     return;
   }
 
-  ctx_.addCNFFromNode(cnf_node);
-  syncBoolVarsFromParser();
-
-  LOG_DEBUG("Lemma added to lightweight CNF");
-}
-
-void PreprocessManager::syncBoolVarsFromParser() {
-  // Get current CNF atom map from parser
-  const auto &cnf_map = ctx_.parser().getCNFAtomMap();
-
-  for (const auto &[bool_var, atom] : cnf_map) {
-    // Skip negations (they share the same info)
-    if (bool_var->isNot())
-      continue;
-
-    // Check if already registered
-    if (ctx_.getAtomInfo(bool_var) != nullptr) {
-      continue;
-    }
-
-    // Determine type: temp vars are auxiliary, others are theory atoms
-    AtomType type =
-        bool_var->isTempVar() ? AtomType::TSEITIN_VAR : AtomType::THEORY_ATOM;
-
-    // Register new bool var (atom will be retrieved from parser when needed)
-    ctx_.registerBoolVar(bool_var, type, current_iteration_);
+  // ============================================================================
+  // Step 2: Status propagation (keep non-UNKNOWN)
+  // ============================================================================
+  if (from_known && !to_known) {
+    // from has status, to doesn't -> propagate to to
+    to->status = from->status;
+    LOG_DEBUG("Propagated status ", static_cast<int>(from->status),
+              " from atom[", from_idx, "] to atom[", to_idx, "]");
   }
+  // else: to already has status or both UNKNOWN -> keep to's status
+
+  // ============================================================================
+  // Step 3: Replace from_idx with to_idx in CNF
+  // ============================================================================
+  ctx_.replaceIndexInCNF(from_idx, to_idx);
+
+  // ============================================================================
+  // Step 4: Delete from (mark as tombstone)
+  // ============================================================================
+  if (from->atom) {
+    ctx_.removeAtomFromMap(from->atom);
+  }
+  from->index = 0; // Tombstone
+  from->atom = nullptr;
+
+  LOG_INFO("Merged atom[", from_idx, "] into atom[", to_idx, "]");
 }
 
 // =============================================================================
-// Phase 2: Atom Processing
+// Phase 3: SAT Propagation
 // =============================================================================
 
+bool PreprocessManager::processSat() {
+  LOG_INFO("Phase 3: SAT propagation");
+
+  bool sat = sat_processor_->process(ctx_);
+
+  if (!sat) {
+    LOG_INFO("UNSAT detected by SAT processor");
+    is_unsat_ = true;
+  }
+
+  return sat;
+}
+
+// =============================================================================
+// Old Disabled Functions (to be deleted)
+// =============================================================================
+
+/*
 void PreprocessManager::rewriteNewAtoms() {
   // Apply Rewriter to all new atoms for normalization
   size_t rewritten = 0;
@@ -178,7 +300,9 @@ void PreprocessManager::rewriteNewAtoms() {
     LOG_INFO("Rewriter: Normalized ", rewritten, " new atoms");
   }
 }
+*/
 
+/*
 size_t PreprocessManager::processSimplifications() {
   size_t count = 0;
 
@@ -210,10 +334,13 @@ void PreprocessManager::applySimplification(const SimplifyPair &pair) {
   ctx_.parser().updateCNFAtom(bool_var, new_atom);
 
   LOG_DEBUG(
-      "Applied simplification for bool_var: ", SMTParser::dumpSMTLIB2(bool_var),
-      " -> new_atom: ", SMTParser::dumpSMTLIB2(new_atom));
+      "Applied simplification for bool_var: ",
+SMTParser::dumpSMTLIB2(bool_var), " -> new_atom: ",
+SMTParser::dumpSMTLIB2(new_atom));
 }
+*/
 
+/*
 void PreprocessManager::deduplicateAtoms() {
   // Phase 1: Build atom → bool_vars mapping
   auto atom_to_vars = buildAtomToVarsMap();
@@ -226,7 +353,8 @@ void PreprocessManager::deduplicateAtoms() {
     if (vars.size() <= 1)
       continue; // No duplicates
 
-    LOG_DEBUG("Found ", vars.size(), " bool_vars for atom: ", atom->toString());
+    LOG_DEBUG("Found ", vars.size(), " bool_vars for atom: ",
+atom->toString());
 
     // Check for status conflicts
     if (checkStatusConflict(vars)) {
@@ -238,14 +366,14 @@ void PreprocessManager::deduplicateAtoms() {
     // Select representative (min index)
     NodeRef representative = selectRepresentative(vars);
     if (!representative) {
-      LOG_WARN("Failed to select representative for atom: ", atom->toString());
-      continue;
+      LOG_WARN("Failed to select representative for atom: ",
+atom->toString()); continue;
     }
 
     // Remove non-representatives and build replacement map
     size_t removed =
-        removeNonRepresentatives(representative, vars, global_replacement_map);
-    total_removed += removed;
+        removeNonRepresentatives(representative, vars,
+global_replacement_map); total_removed += removed;
 
     if (removed > 0) {
       LOG_DEBUG("Selected representative: ", representative->toString(),
@@ -262,9 +390,11 @@ void PreprocessManager::deduplicateAtoms() {
   }
 }
 
-// =============================================================================
+//
+=============================================================================
 // Deduplication Helper Functions
-// =============================================================================
+//
+=============================================================================
 
 std::unordered_map<NodeRef, std::vector<NodeRef>>
 PreprocessManager::buildAtomToVarsMap() {
@@ -284,9 +414,8 @@ PreprocessManager::buildAtomToVarsMap() {
   return atom_to_vars;
 }
 
-bool PreprocessManager::checkStatusConflict(const std::vector<NodeRef> &vars) {
-  bool has_true = false;
-  bool has_false = false;
+bool PreprocessManager::checkStatusConflict(const std::vector<NodeRef> &vars)
+{ bool has_true = false; bool has_false = false;
 
   for (const auto &bool_var : vars) {
     const auto *info = ctx_.getAtomInfo(bool_var);
@@ -397,11 +526,13 @@ size_t PreprocessManager::removeNonRepresentatives(
 
   return removed_count;
 }
+*/
 
 // =============================================================================
 // Phase 3: Framework Processing
 // =============================================================================
 
+/*
 bool PreprocessManager::processSat() {
   CNF working = ctx_.getCNF(); // 轻量副本，内部就地化简
 
@@ -431,15 +562,64 @@ bool PreprocessManager::processSat() {
   }
   return sat;
 }
+*/
 
 // =============================================================================
 // Finalize (Post-processing)
 // =============================================================================
 
 void PreprocessManager::finalize() {
-  LOG_INFO("Finalizing: Converting SAT clauses back to SMT...");
+  LOG_INFO("Finalizing: Converting to SMT and preserving statuses...");
 
-  std::vector<NodeRef> smt_clauses;
+  std::vector<NodeRef> all_assertions;
+
+  // ============================================================================
+  // Step 1: Declare auxiliary variables
+  // ============================================================================
+  auto indexed_infos = ctx_.getIndexedAtomInfos();
+  for (const auto &info : indexed_infos) {
+    if (info.type == AtomType::TSEITIN_VAR && !info.atom) {
+      std::string aux_name = "aux_" + std::to_string(info.index);
+      ctx_.parser().declareBoolVar(aux_name);
+    }
+  }
+
+  // ============================================================================
+  // Step 2: Assert known theory atom statuses
+  // ============================================================================
+  size_t status_assertions = 0;
+  for (const auto &info : indexed_infos) {
+    // Only process theory atoms (not auxiliary variables)
+    if (info.type != AtomType::THEORY_ATOM)
+      continue;
+
+    if (info.isTombstone())
+      continue;
+
+    // If status is known, assert it
+    if (info.status == SatStatus::TRUE) {
+      if (info.atom) {
+        all_assertions.push_back(info.atom); // (assert atom)
+        status_assertions++;
+        LOG_DEBUG("Asserting TRUE: ", SMTParser::dumpSMTLIB2(info.atom));
+      }
+    } else if (info.status == SatStatus::FALSE) {
+      if (info.atom) {
+        NodeRef negated = ctx_.parser().mkNot(info.atom);
+        all_assertions.push_back(negated); // (assert (not atom))
+        status_assertions++;
+        LOG_DEBUG("Asserting FALSE: ", SMTParser::dumpSMTLIB2(info.atom));
+      }
+    }
+  }
+
+  if (status_assertions > 0) {
+    LOG_INFO("Added ", status_assertions, " status assertions");
+  }
+
+  // ============================================================================
+  // Step 3: Convert CNF clauses to SMT assertions
+  // ============================================================================
   const CNF &cnf = ctx_.getCNF();
 
   for (const auto &clause : cnf.clauses) {
@@ -449,21 +629,48 @@ void PreprocessManager::finalize() {
     for (int lit : clause) {
       int var = std::abs(lit);
       NodeRef atom = ctx_.getAtomByIndex(var);
-      if (!atom)
-        continue;
+
+      // If atom is null, try to get auxiliary variable
+      if (!atom) {
+        std::string aux_name = "aux_" + std::to_string(var);
+        atom = ctx_.parser().getVariableByName(aux_name);
+
+        if (!atom) {
+          // Check if this is a tombstone (normal) or error (critical)
+          const AtomInfo *info = ctx_.getAtomInfoByIndex(var);
+          if (info && info->isTombstone()) {
+            LOG_DEBUG("Skipping tombstone in clause: index ", var);
+            continue; // Tombstone - skip is correct
+          } else {
+            // Critical error: valid index but no atom found
+            LOG_ERROR("CRITICAL: Valid index ", var, " has no atom or aux var");
+            throw std::runtime_error(
+                "Finalize failed: missing atom for index " +
+                std::to_string(var));
+          }
+        }
+      }
+
       NodeRef literal = (lit > 0) ? atom : ctx_.parser().mkNot(atom);
       literals.push_back(literal);
     }
 
     if (literals.empty())
       continue;
+
     NodeRef clause_node =
         (literals.size() == 1) ? literals[0] : ctx_.parser().mkOr(literals);
-    smt_clauses.push_back(clause_node);
+    all_assertions.push_back(clause_node);
   }
 
-  ctx_.parser().setAssertions(smt_clauses);
-  LOG_INFO("Finalized: Set ", smt_clauses.size(), " assertions");
+  // ============================================================================
+  // Step 4: Replace all assertions (complete replacement)
+  // ============================================================================
+  ctx_.parser().setAssertions(all_assertions);
+
+  LOG_INFO("Finalized: Set ", all_assertions.size(), " total assertions");
+  LOG_INFO("  - Status assertions: ", status_assertions);
+  LOG_INFO("  - CNF clauses: ", cnf.clauses.size());
 }
 
 } // namespace REGSplit

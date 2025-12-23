@@ -79,6 +79,9 @@ set(REGSPLIT_SOURCES
     src/Processor.cpp
     src/utils/ParserWrapper.cpp
     src/utils/Comment.cpp
+    # CNF encoding
+    src/utils/TseitinEncoder.cpp
+    # Preprocessing
     src/preprocess/Rewriter.cpp
     src/preprocess/PreprocessManager.cpp
     src/preprocess/SatProcessor.cpp

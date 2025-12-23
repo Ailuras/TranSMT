@@ -1,14 +1,14 @@
 /**
  * @file Context.h
- * @brief Unified context for REG-Split processing (merged with InfoManager)
+ * @brief Unified context for REG-Split processing
  *
- * Context serves as the single entry point for all components,
- * managing both parser operations and all business data.
+ * NEW ARCHITECTURE: Direct atom ↔ index mapping (no bool_var layer)
  */
 
 #ifndef REGSPLIT_CONTEXT_H
 #define REGSPLIT_CONTEXT_H
 
+#include "preprocess/Rewriter.h" // For atom canonicalization
 #include "utils/CharBitSet.h"
 #include "utils/ParserWrapper.h"
 #include "utils/Types.h"
@@ -26,41 +26,26 @@ using VariableInfo = VarInfo; // Alias for compatibility
 /**
  * @brief Unified context for REG-Split (includes all data management)
  *
- * Combines:
- * - ParserWrapper: AST operations and node creation
- * - All business data (atoms, lemmas, clauses, queues)
- *
- * All processors should take Context& as their only initialization parameter.
+ * NEW ARCHITECTURE (refactored):
+ * - Direct atom ↔ index mapping (removed bool_var intermediate layer)
+ * - O(1) bidirectional lookup via atom_to_index_ + atom_infos_
+ * - Tombstone deletion for removed atoms
  */
 class Context {
 public:
-  /**
-   * @brief Default constructor
-   */
   Context();
-
-  /**
-   * @brief Destructor
-   */
   ~Context();
 
   // ==========================================================================
   // Parser Access
   // ==========================================================================
 
-  /**
-   * @brief Get Parser wrapper (for AST operations)
-   */
   ParserWrapper &parser() { return parser_; }
   const ParserWrapper &parser() const { return parser_; }
 
   // ==========================================================================
-  // CNF Management (轻量级 SAT 表示)
+  // CNF Management
   // ==========================================================================
-
-  int ensureAtomIndex(NodeRef bool_var);
-  NodeRef getAtomByIndex(int index) const;
-  NodeRef getBoolVarByIndex(int index) const;
 
   void addClauseFromNode(NodeRef clause);
   void addCNFFromNode(NodeRef cnf_expr);
@@ -72,39 +57,105 @@ public:
       const std::unordered_map<int, int> &replacement_map);
 
   // ==========================================================================
-  // Boolean Variable Info Management
+  // Atom-Index Mapping (NEW ARCHITECTURE)
   // ==========================================================================
 
   /**
-   * @brief Register a new bool variable with its metadata
-   * @param bool_var The boolean variable (Tseitin variable)
-   * @param type The type of the atom
-   * @param iteration The iteration number when this bool_var was created
+   * @brief Get or create SAT index for a theory atom
+   * @return SAT variable index (1-based), or 0 if atom is null
    */
-  void registerBoolVar(NodeRef bool_var, AtomType type, int iteration);
+  int getOrCreateAtomIndex(NodeRef atom, AtomType type, int iteration);
 
   /**
-   * @brief Remove a bool_var from index mapping (tombstone approach)
-   * @param bool_var The boolean variable to remove
-   *
-   * Sets the corresponding entry in index_to_bool_var_ to nullptr,
-   * creating a "hole" without compacting the vector. This preserves
-   * the stability of existing indices during deduplication.
+   * @brief Allocate an auxiliary variable (e.g., Tseitin)
    */
-  void removeBoolVarIndex(NodeRef bool_var);
+  int allocateAuxiliaryVar(AtomType type, int iteration);
 
-  const AtomInfo *getAtomInfo(NodeRef bool_var) const;
-  const AtomInfo *getAtomInfoByAtom(NodeRef atom) const;
-  void updateBoolVarStatus(NodeRef bool_var, SatStatus status);
-  void updateBoolVarStatusByIndex(int index, SatStatus status);
-  void resetNewFlags();
-  const std::unordered_map<NodeRef, AtomInfo> &getBoolVarMap() const {
-    return bool_var_map_;
-  }
-  std::unordered_map<NodeRef, AtomInfo> &getBoolVarMapMutable() {
-    return bool_var_map_;
-  }
+  /**
+   * @brief Get mutable AtomInfo by index (for updates)
+   */
+  AtomInfo *getAtomInfoByIndexMutable(int index);
+
+  /**
+   * @brief Reverse lookup: get index by atom
+   * @return index if found, 0 otherwise
+   */
+  int getIndexByAtom(NodeRef atom) const;
+
+  /**
+   * @brief Remove atom from atom_to_index_ map
+   */
+  void removeAtomFromMap(NodeRef atom);
+
+  /**
+   * @brief Update atom in map (remove old, add new)
+   */
+  void updateAtomInMap(NodeRef old_atom, NodeRef new_atom, int index);
+
+  /**
+   * @brief Replace all occurrences of from_idx with to_idx in CNF
+   */
+  void replaceIndexInCNF(int from_idx, int to_idx);
+
+  /**
+   * @brief Get maximum allocated index
+   */
+  int getMaxIndex() const { return next_index_ - 1; }
+
+  /**
+   * @brief Get AtomInfo by atom (for theory atoms only)
+   */
+  const AtomInfo *getAtomInfo(NodeRef atom) const;
+  AtomInfo *getAtomInfoMutable(NodeRef atom);
+
+  /**
+   * @brief Get AtomInfo by SAT index
+   */
+  const AtomInfo *getAtomInfoByIndex(int index) const;
+
+  /**
+   * @brief Get atom by SAT index
+   */
+  NodeRef getAtomByIndex(int index) const;
+
+  /**
+   * @brief Update atom status
+   */
+  void setAtomStatus(NodeRef atom, SatStatus status);
+  void setAtomStatusByIndex(int index, SatStatus status);
+
+  /**
+   * @brief Remove atom (tombstone deletion)
+   */
+  void removeAtom(NodeRef atom);
+
+  /**
+   * @brief Get all valid atoms
+   */
   std::vector<AtomInfo> getAtomInfos() const;
+
+  /**
+   * @brief Check if index is valid
+   */
+  bool isValidIndex(int index) const;
+
+  /**
+   * @brief Helper for iteration with index
+   */
+  struct IndexedAtomInfo {
+    int index;
+    NodeRef atom;
+    AtomType type;
+    SatStatus status;
+    int iteration;
+  };
+  std::vector<IndexedAtomInfo> getIndexedAtomInfos() const;
+
+  /**
+   * @brief Legacy compatibility (will be removed)
+   */
+  int ensureAtomIndex(NodeRef atom);
+  void updateBoolVarStatusByIndex(int index, SatStatus status);
 
   // ==========================================================================
   // Lemma Queue
@@ -130,24 +181,22 @@ public:
   void addVariable(const VariableInfo &var);
   const std::vector<VariableInfo> &getVariables() const { return variables_; }
 
-  // ==========================================================================
-  // Static Helper Methods
-  // ==========================================================================
-  // (Moved to ParserWrapper::extractCharsFromRegex)
-
 private:
   // Parser wrapper
   ParserWrapper parser_;
 
-  // 轻量 CNF 存储
+  // CNF storage
   CNF cnf_;
 
-  // Boolean variable tracking (unified)
-  std::unordered_map<NodeRef, AtomInfo>
-      bool_var_map_; // Primary: bool_var → AtomInfo (includes index)
+  // ==========================================================================
+  // NEW ARCHITECTURE: Direct atom ↔ index mapping
+  // ==========================================================================
 
-  // Reverse mapping for SAT → Theory lookup
-  std::vector<NodeRef> index_to_bool_var_; // index → bool_var
+  // Core bidirectional mappings
+  std::unordered_map<NodeRef, int> atom_to_index_; // atom → SAT index (O(1))
+  std::vector<AtomInfo> atom_infos_;               // index → AtomInfo (O(1))
+  int next_index_ = 1;        // SAT variable allocation (1-based)
+  int current_iteration_ = 0; // Current CEGAR iteration
 
   // Processing queues
   std::queue<NodeRef> lemma_queue_;
@@ -155,9 +204,6 @@ private:
 
   // Legacy storage
   std::vector<VariableInfo> variables_;
-
-  // Note: atom → bool_var mapping is in parser.getCNFAtomMap()
-  // Note: atom can be queried via parser.getCNFAtom(bool_var)
 };
 
 } // namespace REGSplit

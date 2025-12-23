@@ -6,6 +6,8 @@
 
 namespace REGSplit {
 
+class Context; // Forward declaration
+
 /**
  * @brief 轻量级 CNF SAT 预处理器：单元传播至不动点
  *
@@ -18,12 +20,11 @@ public:
   ~SatProcessor() = default;
 
   /**
-   * @brief 对 CNF 进行单元传播化简
-   * @param cnf      轻量 CNF，函数内会原地删除已满足/已判假的文字
-   * @param atoms    AtomInfo 指针列表，按 index 对应变量编号
-   * @return true 若未检测到冲突；false 表示 UNSAT
+   * @brief Process Context's CNF with unit propagation
+   * @param ctx Context reference (CNF and AtomInfos modified in-place)
+   * @return true if SAT, false if UNSAT
    */
-  bool process(CNF &cnf, const std::vector<AtomInfo *> &atoms);
+  bool process(Context &ctx);
 
 private:
   static int maxVar(const CNF &cnf);

@@ -10,10 +10,13 @@
 
 #ifndef REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
 #define REGSPLIT_PREPROCESS_PREPROCESSMANAGER_H
-
+#include "Context.h"
 #include "preprocess/SatProcessor.h"
+#include "utils/TseitinEncoder.h"
 #include "utils/Types.h"
 #include <memory>
+#include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace REGSplit {
@@ -83,50 +86,28 @@ private:
    */
   size_t processLemmas();
 
-  /**
-   * @brief Convert a single lemma to CNF and register with InfoManager
-   */
-  void processOneLemma(NodeRef lemma);
+  // ==========================================================================
+  // Phase 2: Simplification + Deduplication
+  // ==========================================================================
 
+  size_t processSimplifications();
+  void applySimplification(const SimplifyPair &pair);
+  void mergeAtomInfos(int from_idx, int to_idx);
   /**
    * @brief Register bool vars from CNF atom map with InfoManager
    */
   void syncBoolVarsFromParser();
 
   // ==========================================================================
-  // Phase 2: Atom Processing
+  // Phase 3: SAT Propagation
   // ==========================================================================
 
-  /**
-   * @brief Rewrite all new atoms using Rewriter (normalization)
-   */
-  void rewriteNewAtoms();
-
-  /**
-   * @brief Process all pending simplifications from queue
-   * @return Number of simplifications processed
-   */
-  size_t processSimplifications();
-
-  /**
-   * @brief Apply a single simplification pair
-   */
-  void applySimplification(const SimplifyPair &pair);
-
-  /**
-   * @brief Deduplicate atoms that have become equivalent
-   */
-  void deduplicateAtoms();
-
-  // ==========================================================================
-  // Phase 3: Framework Processing
-  // ==========================================================================
+  bool processSat();
 
   /**
    * @brief Run SAT processor on all clauses
    * @return true if consistent, false if UNSAT detected
    */
-  bool processSat();
 
   /**
    * @brief Update BoolVarInfo statuses from SAT assignments

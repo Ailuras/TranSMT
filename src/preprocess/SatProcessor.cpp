@@ -1,139 +1,119 @@
-/**
- * @file SatProcessor.cpp
- * @brief 轻量级 CNF 单元传播实现
- */
-
-#include "preprocess/SatProcessor.h"
+#include "SatProcessor.h"
+#include "Context.h"
+#include "utils/Logger.h"
+#include <algorithm>
 #include <cstdlib>
-#include <queue>
 
 namespace REGSplit {
 
-// 计算 CNF 中最大的变量编号
-int SatProcessor::maxVar(const CNF &cnf) {
-  int m = 0;
-  for (const auto &clause : cnf.clauses) {
-    for (int lit : clause) {
-      int v = std::abs(lit);
-      if (v > m)
-        m = v;
-    }
-  }
-  return m;
-}
+bool SatProcessor::process(Context &ctx) {
+  CNF &cnf = ctx.getCNFMutable();
 
-// 用已有 AtomInfo.status 预置赋值
-void SatProcessor::seedAssignments(const std::vector<AtomInfo *> &atoms,
-                                   std::vector<int8_t> &assign) {
-  for (auto *info : atoms) {
-    if (!info || info->index <= 0)
-      continue;
-    switch (info->status) {
-    case SatStatus::TRUE:
-      assign[info->index] = 1;
-      break;
-    case SatStatus::FALSE:
-      assign[info->index] = -1;
-      break;
-    default:
-      break;
-    }
-  }
-}
-
-// 将求得的赋值回写 AtomInfo.status
-void SatProcessor::applyAssignmentsToAtoms(const std::vector<int8_t> &assign,
-                                           const std::vector<AtomInfo *> &atoms) {
-  for (auto *info : atoms) {
-    if (!info || info->index <= 0)
-      continue;
-    int8_t v = assign[info->index];
-    if (v == 1)
-      info->status = SatStatus::TRUE;
-    else if (v == -1)
-      info->status = SatStatus::FALSE;
-  }
-}
-
-bool SatProcessor::process(CNF &cnf, const std::vector<AtomInfo *> &atoms) {
-  int max_var = std::max(maxVar(cnf), 0);
-  std::vector<int8_t> assign(static_cast<size_t>(max_var + 1), 0); // 0=U,1=T,-1=F
-  std::queue<int> unit_queue;
-
-  seedAssignments(atoms, assign);
-
-  auto enqueue_unit = [&](int lit) {
-    int var = std::abs(lit);
-    int8_t val = (lit > 0) ? 1 : -1;
-    if (assign[var] == 0) {
-      assign[var] = val;
-      unit_queue.push(lit);
-    } else if (assign[var] != val) {
-      return false; // 冲突
-    }
+  if (cnf.empty()) {
+    LOG_DEBUG("SatProcessor: CNF is empty, trivially SAT");
     return true;
-  };
+  }
 
-  // 初始单位子句
-  for (const auto &clause : cnf.clauses) {
-    if (clause.size() == 1) {
-      if (!enqueue_unit(clause[0]))
-        return false;
+  // ============================================================================
+  // Step 1: Initialize assignment array
+  // ============================================================================
+  int max_var = ctx.getMaxIndex();
+  if (max_var <= 0) {
+    LOG_DEBUG("SatProcessor: No variables, trivially SAT");
+    return true;
+  }
+
+  std::vector<int8_t> assign(max_var + 1, 0); // 0=unknown, 1=true, -1=false
+
+  // ============================================================================
+  // Step 2: Seed with known statuses from AtomInfos
+  // ============================================================================
+  for (const auto &info : ctx.getAtomInfos()) {
+    if (info.isTombstone())
+      continue;
+
+    if (info.status == SatStatus::TRUE) {
+      assign[info.index] = 1;
+    } else if (info.status == SatStatus::FALSE) {
+      assign[info.index] = -1;
     }
   }
 
+  // ============================================================================
+  // Step 3: Unit propagation main loop
+  // ============================================================================
   bool changed = true;
+  int iterations = 0;
+
   while (changed) {
     changed = false;
+    iterations++;
 
-    // 传播现有队列
-    while (!unit_queue.empty()) {
-      unit_queue.pop(); // 赋值已记录，实际传播在下面遍历子句时完成
-    }
+    for (auto &clause : cnf.clauses) {
+      if (clause.empty())
+        continue;
 
-    std::vector<Clause> new_clauses;
-    new_clauses.reserve(cnf.clauses.size());
-
-    for (const auto &clause : cnf.clauses) {
+      // Check clause status
+      int unassigned_count = 0;
+      int unassigned_lit = 0;
       bool satisfied = false;
-      Clause trimmed;
 
       for (int lit : clause) {
         int var = std::abs(lit);
-        int8_t val =
-            (var < static_cast<int>(assign.size())) ? assign[var] : 0;
+        if (var > max_var)
+          continue;
 
-        if (val == 0) {
-          trimmed.push_back(lit); // 未赋值，保留
-        } else if ((val == 1 && lit > 0) || (val == -1 && lit < 0)) {
-          satisfied = true; // 子句已满足，忽略剩余文字
+        int8_t val = assign[var];
+        bool polarity = (lit > 0);
+
+        // Check if literal is satisfied
+        if ((val > 0 && polarity) || (val < 0 && !polarity)) {
+          satisfied = true;
           break;
-        } else {
-          // val 与 lit 极性相反，丢弃该文字
+        }
+
+        // Count unassigned
+        if (val == 0) {
+          unassigned_count++;
+          unassigned_lit = lit;
         }
       }
 
-      if (satisfied) {
-        continue; // 丢弃已满足子句
-      }
+      if (satisfied)
+        continue;
 
-      if (trimmed.empty()) {
-        return false; // 产生空子句 → UNSAT
-      }
+      // Unit clause: exactly one unassigned literal
+      if (unassigned_count == 1) {
+        int var = std::abs(unassigned_lit);
+        int8_t new_val = (unassigned_lit > 0) ? 1 : -1;
 
-      if (trimmed.size() == 1) {
-        if (!enqueue_unit(trimmed[0]))
+        if (assign[var] == 0) {
+          assign[var] = new_val;
+          changed = true;
+
+          // ✅ Write back to Context immediately
+          SatStatus new_status =
+              (new_val > 0) ? SatStatus::TRUE : SatStatus::FALSE;
+          ctx.setAtomStatusByIndex(var, new_status);
+
+          LOG_DEBUG("Unit propagation: atom[", var,
+                    "] = ", (new_val > 0 ? "TRUE" : "FALSE"));
+        } else if (assign[var] != new_val) {
+          // Conflict!
+          LOG_INFO("UNSAT: Conflict detected for atom[", var, "]");
           return false;
-        changed = true;
+        }
       }
 
-      new_clauses.push_back(std::move(trimmed));
+      // Empty clause (all literals false)
+      if (unassigned_count == 0 && !satisfied) {
+        LOG_INFO("UNSAT: Empty clause detected");
+        return false;
+      }
     }
-
-    cnf.clauses.swap(new_clauses);
   }
 
-  applyAssignmentsToAtoms(assign, atoms);
+  LOG_INFO("SatProcessor: Completed in ", iterations, " iterations");
   return true;
 }
 
