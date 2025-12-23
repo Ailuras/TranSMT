@@ -8,6 +8,7 @@
 #ifndef REGSPLIT_CONTEXT_H
 #define REGSPLIT_CONTEXT_H
 
+#include "preprocess/Rewriter.h" // For atom canonicalization
 #include "utils/CharBitSet.h"
 #include "utils/ParserWrapper.h"
 #include "utils/Types.h"
@@ -66,10 +67,40 @@ public:
   int getOrCreateAtomIndex(NodeRef atom, AtomType type, int iteration);
 
   /**
-   * @brief Allocate a new SAT index for auxiliary variable (Tseitin)
-   * @return New SAT variable index (1-based)
+   * @brief Allocate an auxiliary variable (e.g., Tseitin)
    */
   int allocateAuxiliaryVar(AtomType type, int iteration);
+
+  /**
+   * @brief Get mutable AtomInfo by index (for updates)
+   */
+  AtomInfo *getAtomInfoByIndexMutable(int index);
+
+  /**
+   * @brief Reverse lookup: get index by atom
+   * @return index if found, 0 otherwise
+   */
+  int getIndexByAtom(NodeRef atom) const;
+
+  /**
+   * @brief Remove atom from atom_to_index_ map
+   */
+  void removeAtomFromMap(NodeRef atom);
+
+  /**
+   * @brief Update atom in map (remove old, add new)
+   */
+  void updateAtomInMap(NodeRef old_atom, NodeRef new_atom, int index);
+
+  /**
+   * @brief Replace all occurrences of from_idx with to_idx in CNF
+   */
+  void replaceIndexInCNF(int from_idx, int to_idx);
+
+  /**
+   * @brief Get maximum allocated index
+   */
+  int getMaxIndex() const { return next_index_ - 1; }
 
   /**
    * @brief Get AtomInfo by atom (for theory atoms only)

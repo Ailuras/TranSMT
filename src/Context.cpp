@@ -24,26 +24,32 @@ int Context::getOrCreateAtomIndex(NodeRef atom, AtomType type, int iteration) {
   if (!atom)
     return 0;
 
-  // Check if already exists
-  auto it = atom_to_index_.find(atom);
+  // ✅ Embed rewriter: canonicalize atom before registration
+  NodeRef canonical = Rewriter::rewrite(atom);
+  if (!canonical) {
+    canonical = atom; // Fallback if rewrite fails
+  }
+
+  // Check if already exists (using canonical form)
+  auto it = atom_to_index_.find(canonical);
   if (it != atom_to_index_.end()) {
-    return it->second;
+    return it->second; // Auto-deduplication
   }
 
   // Allocate new index
   int idx = next_index_++;
-  atom_to_index_[atom] = idx;
+  atom_to_index_[canonical] = idx;
 
   // Expand vector if needed
   if (idx >= static_cast<int>(atom_infos_.size())) {
     atom_infos_.resize(idx + 1);
   }
 
-  // Initialize AtomInfo with index
-  atom_infos_[idx] = AtomInfo(idx, atom, type, iteration);
+  // Initialize AtomInfo with canonical atom
+  atom_infos_[idx] = AtomInfo(idx, canonical, type, iteration);
 
   LOG_DEBUG("Registered theory atom[", idx,
-            "]: ", SMTParser::dumpSMTLIB2(atom));
+            "]: ", SMTParser::dumpSMTLIB2(canonical));
 
   return idx;
 }
@@ -64,6 +70,56 @@ int Context::allocateAuxiliaryVar(AtomType type, int iteration) {
 
   return idx;
 }
+
+// ==========================================================================
+// New Interfaces for Preprocessing
+// ==========================================================================
+
+AtomInfo *Context::getAtomInfoByIndexMutable(int index) {
+  if (index > 0 && index < static_cast<int>(atom_infos_.size())) {
+    return &atom_infos_[index];
+  }
+  return nullptr;
+}
+
+int Context::getIndexByAtom(NodeRef atom) const {
+  if (!atom)
+    return 0;
+
+  auto it = atom_to_index_.find(atom);
+  return (it != atom_to_index_.end()) ? it->second : 0;
+}
+
+void Context::removeAtomFromMap(NodeRef atom) {
+  if (atom) {
+    atom_to_index_.erase(atom);
+  }
+}
+
+void Context::updateAtomInMap(NodeRef old_atom, NodeRef new_atom, int index) {
+  if (old_atom) {
+    atom_to_index_.erase(old_atom);
+  }
+  if (new_atom) {
+    atom_to_index_[new_atom] = index;
+  }
+}
+
+void Context::replaceIndexInCNF(int from_idx, int to_idx) {
+  for (auto &clause : cnf_.clauses) {
+    for (int &lit : clause) {
+      int var = std::abs(lit);
+      if (var == from_idx) {
+        lit = (lit > 0) ? to_idx : -to_idx;
+      }
+    }
+  }
+  LOG_DEBUG("Replaced index ", from_idx, " -> ", to_idx, " in CNF");
+}
+
+// ==========================================================================
+// Atom Info Access
+// ==========================================================================
 
 const AtomInfo *Context::getAtomInfo(NodeRef atom) const {
   if (!atom)
