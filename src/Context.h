@@ -181,6 +181,12 @@ public:
   void addVariable(const VariableInfo &var);
   const std::vector<VariableInfo> &getVariables() const { return variables_; }
 
+  // Variable character set management
+  VarInfo *getVarInfoByNode(NodeRef var);
+  const VarInfo *getVarInfoByNode(NodeRef var) const;
+  void updateVarAllowedChars(NodeRef var, const std::set<char> &chars);
+  void intersectVarAllowedChars(NodeRef var, const std::set<char> &chars);
+
 private:
   // Parser wrapper
   ParserWrapper parser_;

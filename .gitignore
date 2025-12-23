@@ -48,6 +48,6 @@ charts/result*.csv
 charts/*.png
 
 # Dependency library
-# external/mata
+external/
 test/
 benchmarks_REG/

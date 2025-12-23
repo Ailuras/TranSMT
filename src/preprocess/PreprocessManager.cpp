@@ -593,7 +593,7 @@ void PreprocessManager::finalize() {
     if (info.type != AtomType::THEORY_ATOM)
       continue;
 
-    if (info.isTombstone())
+    if (info.index == 0) // Tombstone
       continue;
 
     // If status is known, assert it

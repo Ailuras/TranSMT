@@ -23,8 +23,11 @@ CharSimplifier::CharSimplifier(Context &ctx)
     : Simplifier(ctx, "CharSimplifier") {}
 
 bool CharSimplifier::shouldProcess(const AtomInfo &result) const {
-  // Only process TRUE atoms that are str.in_re
+  // Only process TRUE atoms that are theory atoms (skip Tseitin variables)
   if (result.status != SatStatus::TRUE) {
+    return false;
+  }
+  if (result.type != AtomType::THEORY_ATOM) {
     return false;
   }
   NodeRef node = getAtom(result);
@@ -37,9 +40,7 @@ bool CharSimplifier::shouldProcess(const AtomInfo &result) const {
 void CharSimplifier::simplify(const std::vector<AtomInfo> &atom_results) {
   simplified_count_ = 0;
 
-  // Step 1: Collect allowed characters for each variable
-  std::unordered_map<NodeRef, CharBitSet> var_allowed_chars;
-
+  // Step 1: Collect allowed characters for each variable and update Context
   for (const auto &info : atom_results) {
     if (!shouldProcess(info))
       continue;
@@ -54,15 +55,11 @@ void CharSimplifier::simplify(const std::vector<AtomInfo> &atom_results) {
     // Extract character set from regex
     CharBitSet regex_chars = ParserWrapper::extractCharsFromRegex(regex);
 
-    // Update variable's allowed characters: intersection
-    if (var_allowed_chars.count(var)) {
-      var_allowed_chars[var] &= regex_chars;
-    } else {
-      var_allowed_chars[var] = regex_chars;
-    }
+    // Update Context's variable character set (intersection)
+    ctx_.intersectVarAllowedChars(var, regex_chars.toSet());
   }
 
-  // Step 2: For each TRUE atom, try to simplify
+  // Step 2: Use Context's character sets to simplify regex
   for (const auto &info : atom_results) {
     if (!shouldProcess(info))
       continue;
@@ -74,12 +71,13 @@ void CharSimplifier::simplify(const std::vector<AtomInfo> &atom_results) {
     NodeRef var = atom->getChild(0);
     NodeRef regex = atom->getChild(1);
 
-    // Get allowed characters for this variable
-    auto it = var_allowed_chars.find(var);
-    if (it == var_allowed_chars.end())
+    // Get allowed characters from Context
+    const VarInfo *var_info = ctx_.getVarInfoByNode(var);
+    if (!var_info || var_info->allowed_chars.empty())
       continue;
 
-    const CharBitSet &allowed = it->second;
+    // Convert to CharBitSet for efficient operations
+    CharBitSet allowed = CharBitSet::fromSet(var_info->allowed_chars);
 
     // Simplify regex by removing forbidden characters
     NodeRef simplified_regex = removeTabuChars(regex, allowed);

@@ -343,4 +343,59 @@ void Context::addVariable(const VariableInfo &var) {
   variables_.push_back(var);
 }
 
+// ==========================================================================
+// Variable Character Set Management
+// ==========================================================================
+
+VarInfo *Context::getVarInfoByNode(NodeRef var) {
+  if (!var)
+    return nullptr;
+
+  std::string var_name = var->getName();
+  for (auto &v : variables_) {
+    if (v.name == var_name) {
+      return &v;
+    }
+  }
+  return nullptr;
+}
+
+const VarInfo *Context::getVarInfoByNode(NodeRef var) const {
+  if (!var)
+    return nullptr;
+
+  std::string var_name = var->getName();
+  for (const auto &v : variables_) {
+    if (v.name == var_name) {
+      return &v;
+    }
+  }
+  return nullptr;
+}
+
+void Context::updateVarAllowedChars(NodeRef var,
+                                    const std::set<char> &chars) {
+  VarInfo *var_info = getVarInfoByNode(var);
+  if (var_info) {
+    var_info->allowed_chars = chars;
+  }
+}
+
+void Context::intersectVarAllowedChars(NodeRef var,
+                                       const std::set<char> &chars) {
+  VarInfo *var_info = getVarInfoByNode(var);
+  if (!var_info)
+    return;
+
+  // Compute intersection
+  std::set<char> intersection;
+  for (char c : var_info->allowed_chars) {
+    if (chars.count(c)) {
+      intersection.insert(c);
+    }
+  }
+
+  var_info->allowed_chars = intersection;
+}
+
 } // namespace REGSplit

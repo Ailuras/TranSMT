@@ -11,9 +11,8 @@ namespace REGSplit {
 
 SimplifierRegistry::SimplifierRegistry(Context &ctx) {
   // Register all simplifiers here
-  // Temporarily disabled for debugging preprocessing phase
-  // registerSimplifier(std::make_unique<CharSimplifier>(ctx));
-  LOG_INFO("SimplifierRegistry: All simplifiers disabled for debugging");
+  registerSimplifier(std::make_unique<CharSimplifier>(ctx));
+  LOG_INFO("SimplifierRegistry: CharSimplifier enabled");
 }
 
 void SimplifierRegistry::registerSimplifier(
