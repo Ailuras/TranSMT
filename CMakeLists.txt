@@ -54,14 +54,6 @@ endif()
 message(STATUS "Found MPFR: ${MPFR_LIBRARIES}")
 message(STATUS "MPFR include: ${MPFR_INCLUDE_DIRS}")
 
-# Include directories
-include_directories(
-    ${CMAKE_SOURCE_DIR}/src
-    ${CMAKE_SOURCE_DIR}/external/SMTParser/include
-    ${GMP_INCLUDE_DIRS}
-    ${MPFR_INCLUDE_DIRS}
-)
-
 # SMTParser library sources
 file(GLOB_RECURSE SMTPARSER_SOURCES
     "${CMAKE_SOURCE_DIR}/external/SMTParser/src/*.cpp"
@@ -120,4 +112,12 @@ target_include_directories(REG-Split PRIVATE
 # Compiler warnings
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(REG-Split PRIVATE -Wall -Wextra)
+endif()
+
+# ============================================================================#
+# Tests / demos (kept opt-in)
+# ============================================================================#
+option(BUILD_REGSPLIT_TESTS "Build REG-Split tests and demos under debug/" OFF)
+if(BUILD_REGSPLIT_TESTS)
+    add_subdirectory(debug)
 endif()
