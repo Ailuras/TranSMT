@@ -1,33 +1,50 @@
 /**
  * @file LengthProcessor.cpp
- * @brief Implementation of length constraint generation using Parser factory
- * methods
+ * @brief Implementation of length constraint generation
  */
 
 #include "theory/lemma/LengthProcessor.h"
-#include "dag.h"
 #include "Context.h"
-#include "dag.h"
 #include "utils/Logger.h"
-#include "dag.h"
-#include <sstream>
 #include "dag.h"
 
 namespace REGSplit {
-
-std::string LengthConstraint::toSMTLIB2() const {
-  std::ostringstream oss;
-  oss << "(" << op << " " << SMTParser::dumpSMTLIB2(left_expr) << " "
-      << right_val << ")";
-  return oss.str();
-}
 
 LengthProcessor::LengthProcessor(Context &ctx)
     : LemmaGenerator(ctx, "Length") {}
 
 bool LengthProcessor::shouldProcess(const AtomInfo &result) const {
+  // Skip if already processed by index
+  if (processed_indices_.count(result.index) > 0) {
+    return false;
+  }
+
   NodeRef node = getAtom(result);
-  return isStrInRe(node);
+  if (!node) {
+    return false;
+  }
+
+  using namespace SMTParser;
+  NODE_KIND kind = node->getKind();
+
+  // Process word equations (string equality)
+  if (kind == NODE_KIND::NT_EQ) {
+    // Check if it's a string equation (not integer/bool)
+    if (node->getChildrenSize() >= 2) {
+      NodeRef lhs = node->getChild(0);
+      if (lhs && lhs->getSort() && lhs->getSort()->isStr()) {
+        return true;  // String equation
+      }
+    }
+    return false;
+  }
+
+  // Process regex constraints
+  if (kind == NODE_KIND::NT_STR_IN_REG) {
+    return true;
+  }
+
+  return false;
 }
 
 std::vector<NodeRef>
@@ -35,130 +52,189 @@ LengthProcessor::generate(const std::vector<AtomInfo> &atom_results) {
   std::vector<NodeRef> lemmas;
   lemma_count_ = 0;
 
-  using namespace SMTParser;
-
   for (const auto &result : atom_results) {
-    NodeRef node = getAtom(result);
-    if (!node || !shouldProcess(result)) {
+    if (!shouldProcess(result)) {
       continue;
     }
-    auto constraints = getLengthConstraints(node);
 
-    for (const auto &constraint : constraints) {
-      if (!constraint.left_expr)
-        continue;
+    // Process atom and collect constraints
+    auto constraints = processAtom(result);
+    lemmas.insert(lemmas.end(), constraints.begin(), constraints.end());
+    lemma_count_ += constraints.size();
 
-      // Build proper Boolean constraint: (op left_expr right_val)
-      NodeRef right_node =
-          ctx_.parser().mkConstInt(std::stoi(constraint.right_val));
-      NODE_KIND cmp_kind;
-      if (constraint.op == "=") {
-        cmp_kind = NODE_KIND::NT_EQ;
-      } else if (constraint.op == ">=") {
-        cmp_kind = NODE_KIND::NT_GE;
-      } else if (constraint.op == "<=") {
-        cmp_kind = NODE_KIND::NT_LE;
-      } else {
-        continue; // Unknown operator
-      }
-
-      NodeRef bool_constraint = ctx_.parser().mkComparison(
-          static_cast<int>(cmp_kind), constraint.left_expr, right_node);
-
-      lemmas.push_back(bool_constraint);
-      lemma_count_++;
-    }
+    // Mark as processed
+    processed_indices_.insert(result.index);
   }
 
   return lemmas;
 }
 
-std::vector<LengthConstraint>
-LengthProcessor::getLengthConstraints(NodeRef node) {
-  std::vector<LengthConstraint> result;
+std::vector<NodeRef>
+LengthProcessor::processAtom(const AtomInfo &atom_info) {
+  NodeRef atom = getAtom(atom_info);
+  if (!atom) {
+    return {};
+  }
 
   using namespace SMTParser;
+  NODE_KIND kind = atom->getKind();
 
-  // Only process str.in_re atoms
-  if (!node || node->getKind() != NODE_KIND::NT_STR_IN_REG ||
-      node->getChildrenSize() < 2) {
-    return result;
+  // Case 1: Word equation
+  if (kind == NODE_KIND::NT_EQ) {
+    return processWordEquation(atom);
   }
 
-  NodeRef lhs = node->getChild(0);
-  NodeRef rhs = node->getChild(1);
+  // Case 2-4: Regex constraint
+  if (kind == NODE_KIND::NT_STR_IN_REG) {
+    return processRegexConstraint(atom);
+  }
+
+  return {};
+}
+
+std::vector<NodeRef>
+LengthProcessor::processWordEquation(NodeRef eq_node) {
+  using namespace SMTParser;
+
+  if (!eq_node || eq_node->getChildrenSize() < 2) {
+    return {};
+  }
+
+  NodeRef lhs = eq_node->getChild(0);
+  NodeRef rhs = eq_node->getChild(1);
 
   if (!lhs || !rhs) {
-    return result;
+    return {};
   }
 
-  // Get length expression for LHS
-  NodeRef str_len_expr = getStrLengthExpr(lhs);
-  if (!str_len_expr) {
-    return result;
+  // Get length expressions for both sides
+  NodeRef lhs_len = getStrLengthExpr(lhs);
+  NodeRef rhs_len = getStrLengthExpr(rhs);
+
+  if (!lhs_len || !rhs_len) {
+    return {};
   }
 
-  // Get bias (fixed parts length)
-  int bias = getBiasLengthExpr(rhs);
-  if (bias < 0) {
-    return result;
+  // Generate: len(lhs) = len(rhs)
+  NodeRef constraint = ctx_.parser().mkEq(lhs_len, rhs_len);
+
+  LOG_DEBUG("LengthProcessor: Word equation constraint generated");
+
+  return {constraint};
+}
+
+std::vector<NodeRef>
+LengthProcessor::processRegexConstraint(NodeRef str_in_re_node) {
+  using namespace SMTParser;
+
+  if (!str_in_re_node ||
+      str_in_re_node->getKind() != NODE_KIND::NT_STR_IN_REG ||
+      str_in_re_node->getChildrenSize() < 2) {
+    return {};
   }
 
-  // Get base (GCD of repeating parts)
-  int base = getBaseLengthExpr(rhs);
-  if (base < 0) {
-    return result;
+  NodeRef str_expr = str_in_re_node->getChild(0);
+  NodeRef regex = str_in_re_node->getChild(1);
+
+  if (!str_expr || !regex) {
+    return {};
+  }
+
+  // Get length expression for string
+  NodeRef len_expr = getStrLengthExpr(str_expr);
+  if (!len_expr) {
+    return {};
+  }
+
+  // Analyze regex pattern
+  int bias = getBiasLengthExpr(regex);
+  int base = getBaseLengthExpr(regex);
+
+  // Case 4: Cannot determine bias (union with different branch lengths)
+  if (bias < 0 || base < 0) {
+    return {};  // Skip - cannot generate meaningful constraints
   }
 
   // Simplify: len(x) - bias
-  NodeRef simplified = simplifyArithmetic(str_len_expr, bias);
+  NodeRef simplified = simplifyArithmetic(len_expr, bias);
   if (!simplified) {
-    return result;
+    return {};
   }
 
-  // Case 1: base == 0 AND no Kleene star means only fixed parts, length must
-  // equal bias If there's a Kleene star, we can't generate equality constraint
-  if (base == 0 && !hasKleeneStar(rhs)) {
-    LengthConstraint eq_constraint;
-    eq_constraint.op = "=";
-    eq_constraint.left_expr = simplified;
-    eq_constraint.right_val = "0";
-    result.push_back(eq_constraint);
-    return result;
+  std::vector<NodeRef> constraints;
+
+  // Case 2: Fixed length (no Kleene star)
+  if (base == 0 && !hasKleeneStar(regex)) {
+    // Generate: len(x) - bias = 0  =>  len(x) = bias
+    NodeRef eq_constraint = ctx_.parser().mkEq(
+        simplified, ctx_.parser().mkConstInt(0));
+    constraints.push_back(eq_constraint);
+    LOG_DEBUG("LengthProcessor: Fixed length constraint (=)");
+    return constraints;
   }
 
-  // Case 2: Add >= 0 constraint
-  LengthConstraint ge_constraint;
-  ge_constraint.op = ">=";
-  ge_constraint.left_expr = simplified;
-  ge_constraint.right_val = "0";
-  result.push_back(ge_constraint);
-
-  // Case 3: Modulo constraints disabled due to soundness issues
-  // When multiple regex constraints apply to the same string, they may generate
-  // conflicting modulo constraints (e.g., len≡0 mod 2 and len≡1 mod 2)
-  // This makes the formula unsat even though the original regex constraints are
-  // sat
-  // TODO: Research safer length approximation techniques
-  /*
-  if (base > 1) {
-    // Create mod node with explicit "mod" name (SMTParser uses "%" which is
-    // wrong)
-    NodeRef base_node = ctx_.parser().mkConstInt(base);
-    NodeRef mod_expr = std::make_shared<DAGNode>(
-        SortManager::INT_SORT, NODE_KIND::NT_MOD, "mod",
-        std::vector<NodeRef>{simplified, base_node});
-
-    LengthConstraint mod_constraint;
-    mod_constraint.op = "=";
-    mod_constraint.left_expr = mod_expr;
-    mod_constraint.right_val = "0";
-    result.push_back(mod_constraint);
+  // Case 3: Has Kleene star or repeating pattern
+  // Only generate >= constraint if bias > 0 (avoid trivial len(x) >= 0)
+  if (bias > 0) {
+    // Generate: len(x) - bias >= 0  =>  len(x) >= bias
+    NodeRef ge_constraint = ctx_.parser().mkGe(
+        simplified, ctx_.parser().mkConstInt(0));
+    constraints.push_back(ge_constraint);
+    LOG_DEBUG("LengthProcessor: Lower bound constraint (>=)");
   }
-  */
 
-  return result;
+  // Case 3b/3c: Modulo constraint (conservative enablement)
+  if (base > 1 && isSafeForModulo(regex, base)) {
+    NodeRef mod_expr = ctx_.parser().mkMod(
+        simplified, ctx_.parser().mkConstInt(base));
+    NodeRef mod_constraint = ctx_.parser().mkEq(
+        mod_expr, ctx_.parser().mkConstInt(0));
+    constraints.push_back(mod_constraint);
+    LOG_DEBUG("LengthProcessor: Modulo constraint (mod ", base, ")");
+  }
+
+  return constraints;
 }
+
+bool LengthProcessor::isSafeForModulo(NodeRef regex, int base) const {
+  if (base <= 1) {
+    return false;
+  }
+
+  // Check if regex contains union with conflicting bases
+  return !hasConflictingUnion(regex, base);
+}
+
+bool LengthProcessor::hasConflictingUnion(NodeRef regex, int target_base) const {
+  if (!regex) {
+    return false;
+  }
+
+  using namespace SMTParser;
+  NODE_KIND kind = regex->getKind();
+
+  // Check if this is a union with conflicting bases
+  if (kind == NODE_KIND::NT_REG_UNION) {
+    // Check if all branches have compatible base
+    for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
+      int branch_base = getBaseLengthExpr(regex->getChild(i));
+      // Conflict if branch has different base (and not 0)
+      if (branch_base > 0 && branch_base != target_base) {
+        return true;  // Conflicting base found
+      }
+    }
+  }
+
+  // Recursively check children
+  for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
+    if (hasConflictingUnion(regex->getChild(i), target_base)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 
 // Helper to safely check if node is a string constant
 // Guards against null sort which would crash isCStr()
@@ -232,7 +308,7 @@ NodeRef LengthProcessor::getStrLengthExpr(NodeRef str_expr) {
   return nullptr;
 }
 
-int LengthProcessor::getBiasLengthExpr(NodeRef regex) {
+int LengthProcessor::getBiasLengthExpr(NodeRef regex) const {
   using namespace SMTParser;
 
   if (!regex)
@@ -304,15 +380,17 @@ int LengthProcessor::getBiasLengthExpr(NodeRef regex) {
   return -1;
 }
 
-int LengthProcessor::getBaseLengthExpr(NodeRef regex) {
+int LengthProcessor::getBaseLengthExpr(NodeRef regex) const {
   std::vector<int> base_set = getBaseSet(regex);
+
   if (base_set.empty()) {
     return 0;
   }
-  return gcdOfList(base_set);
+  int gcd_result = gcdOfList(base_set);
+  return gcd_result;
 }
 
-std::vector<int> LengthProcessor::getBaseSet(NodeRef regex) {
+std::vector<int> LengthProcessor::getBaseSet(NodeRef regex) const {
   std::vector<int> result;
 
   using namespace SMTParser;
@@ -320,11 +398,23 @@ std::vector<int> LengthProcessor::getBaseSet(NodeRef regex) {
   if (!regex)
     return result;
 
+  NODE_KIND kind = regex->getKind();
+  size_t num_children = regex->getChildrenSize();
+
   // re.* or re.+ contributes the inner length
-  if (regex->getKind() == NODE_KIND::NT_REG_STAR ||
-      regex->getKind() == NODE_KIND::NT_REG_PLUS) {
-    if (regex->getChildrenSize() == 0)
+  if (kind == NODE_KIND::NT_REG_STAR ||
+      kind == NODE_KIND::NT_REG_PLUS) {
+    if (num_children == 0)
       return result;
+
+    // First, recursively collect bases from the inner regex
+    auto child_bases = getBaseSet(regex->getChild(0));
+    if (!child_bases.empty()) {
+      result.insert(result.end(), child_bases.begin(), child_bases.end());
+      return result;
+    }
+
+    // If child has no Kleene stars, use its bias as the base
     int inner_bias = getBiasLengthExpr(regex->getChild(0));
     if (inner_bias > 0) {
       result.push_back(inner_bias);
@@ -333,8 +423,8 @@ std::vector<int> LengthProcessor::getBaseSet(NodeRef regex) {
   }
 
   // re.++: collect from all children
-  if (regex->getKind() == NODE_KIND::NT_REG_CONCAT) {
-    for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
+  if (kind == NODE_KIND::NT_REG_CONCAT) {
+    for (size_t i = 0; i < num_children; ++i) {
       auto child_set = getBaseSet(regex->getChild(i));
       result.insert(result.end(), child_set.begin(), child_set.end());
     }
@@ -342,8 +432,8 @@ std::vector<int> LengthProcessor::getBaseSet(NodeRef regex) {
   }
 
   // re.union: collect from all branches
-  if (regex->getKind() == NODE_KIND::NT_REG_UNION) {
-    for (size_t i = 0; i < regex->getChildrenSize(); ++i) {
+  if (kind == NODE_KIND::NT_REG_UNION) {
+    for (size_t i = 0; i < num_children; ++i) {
       auto child_set = getBaseSet(regex->getChild(i));
       result.insert(result.end(), child_set.begin(), child_set.end());
     }
@@ -393,7 +483,7 @@ NodeRef LengthProcessor::createStrLen(NodeRef var) {
   return ctx_.parser().mkStrLen(var);
 }
 
-bool LengthProcessor::hasKleeneStar(NodeRef regex) {
+bool LengthProcessor::hasKleeneStar(NodeRef regex) const {
   using namespace SMTParser;
 
   if (!regex)

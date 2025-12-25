@@ -240,10 +240,10 @@ NodeRef Rewriter::mergeKleeneStar(NodeRef node) {
 
       if (child->getKind() == NODE_KIND::NT_REG_STAR && !merged.empty() &&
           merged.back()->getKind() == NODE_KIND::NT_REG_STAR) {
-        // Check if they have the same body
-        if (merged.back()->getChild(0)->toString() ==
-            child->getChild(0)->toString()) {
-          // Same Kleene star, skip adding duplicate
+        // Check if they have the same body by pointer comparison
+        // Using pointer comparison since toString() only returns type name
+        if (merged.back()->getChild(0) == child->getChild(0)) {
+          // Same Kleene star body (same pointer), skip adding duplicate
           continue;
         }
       }

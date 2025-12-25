@@ -88,7 +88,7 @@ def iter_input_files(input_path: Path) -> tuple[Path, Sequence[Path]]:
     if input_path.is_file():
         return input_path, [input_path]
     if input_path.is_dir():
-        files: List[Path] = sorted(p for p in input_path.rglob("*") if p.is_file())
+        files: List[Path] = sorted(p for p in input_path.rglob("*.smt2") if p.is_file())
         return input_path, files
     print(f"error: input path does not exist: {input_path}", file=sys.stderr)
     sys.exit(1)

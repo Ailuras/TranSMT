@@ -13,11 +13,10 @@ namespace REGSplit {
 
 LemmaRegistry::LemmaRegistry(Context &ctx) {
   // Register all lemma generators here
-  // Temporarily disabled for debugging preprocessing phase
-  // registerGenerator(std::make_unique<LengthProcessor>(ctx));
+  registerGenerator(std::make_unique<LengthProcessor>(ctx));
   // registerGenerator(std::make_unique<SplitProcessor>(ctx));
   // registerGenerator(std::make_unique<SubsumptionProcessor>(ctx));
-  LOG_INFO("LemmaRegistry: All generators disabled for debugging");
+  LOG_INFO("LemmaRegistry: LengthProcessor enabled");
 }
 
 void LemmaRegistry::registerGenerator(

@@ -1,9 +1,12 @@
 /**
  * @file LengthProcessor.h
- * @brief Generates length constraint lemmas for regex expressions
+ * @brief Generates length constraint lemmas for word equations and regex expressions
  *
- * For a constraint x in R where R = "abc" ++ (de)* ++ "f"
- * generates: len(x) >= 4 AND (len(x) - 4) mod 2 == 0
+ * Supports:
+ * - Word equations: (= (str.++ x "a") (str.++ "b" y)) → len(x) + 1 = 1 + len(y)
+ * - Fixed length regex: x in "abc" → len(x) = 3
+ * - Regex with Kleene star: x in "ab" ++ [c]* → len(x) >= 2
+ * - Modulo constraints: x in [ab]{2}* → len(x) mod 2 = 0 (conservative)
  */
 
 #ifndef REGSPLIT_LEMMA_LENGTHPROCESSOR_H
@@ -12,22 +15,12 @@
 #include "theory/lemma/LemmaGenerator.h"
 #include <string>
 #include <vector>
+#include <unordered_set>
 
 namespace REGSplit {
 
 /**
- * @brief Represents a length constraint expression
- */
-struct LengthConstraint {
-  std::string op;        // ">=" or "="
-  NodeRef left_expr;     // len(x) - bias or (len(x) - bias) mod base
-  std::string right_val; // "0" typically
-
-  std::string toSMTLIB2() const;
-};
-
-/**
- * @brief Generates length constraints from regex expressions
+ * @brief Generates length constraints from word equations and regex expressions
  */
 class LengthProcessor : public LemmaGenerator {
 public:
@@ -38,21 +31,61 @@ public:
   std::vector<NodeRef> generate(const std::vector<AtomInfo> &atom_results) override;
   bool shouldProcess(const AtomInfo &result) const override;
 
-  /**
-   * @brief Get length constraints for a single str.in_re expression
-   */
-  std::vector<LengthConstraint> getLengthConstraints(NodeRef node);
-
 private:
-  NodeRef getStrLengthExpr(NodeRef str_expr);
-  int getBiasLengthExpr(NodeRef regex);
-  int getBaseLengthExpr(NodeRef regex);
-  std::vector<int> getBaseSet(NodeRef regex);
-  bool hasKleeneStar(NodeRef regex);
+  /**
+   * @brief Track processed atoms by index to avoid reprocessing
+   */
+  mutable std::unordered_set<int> processed_indices_;
 
+  /**
+   * @brief Process a single atom and generate length constraints
+   * @param atom_info The atom to process
+   * @return Vector of generated constraint nodes
+   */
+  std::vector<NodeRef> processAtom(const AtomInfo &atom_info);
+
+  /**
+   * @brief Process word equation and generate length constraint
+   * @param eq_node The equality node (str.= lhs rhs)
+   * @return Vector containing single constraint: len(lhs) = len(rhs)
+   */
+  std::vector<NodeRef> processWordEquation(NodeRef eq_node);
+
+  /**
+   * @brief Process regex constraint
+   * @param str_in_re_node The str.in_re node
+   * @return Vector of generated constraints
+   */
+  std::vector<NodeRef> processRegexConstraint(NodeRef str_in_re_node);
+
+  /**
+   * @brief Check if it's safe to generate modulo constraint for this regex
+   * @param regex The regex pattern
+   * @param base The base (GCD of repeating parts)
+   * @return true if safe to generate modulo constraint
+   */
+  bool isSafeForModulo(NodeRef regex, int base) const;
+
+  /**
+   * @brief Check if regex contains union with conflicting bases
+   * @param regex The regex pattern
+   * @param target_base The base to check against
+   * @return true if conflicting union found
+   */
+  bool hasConflictingUnion(NodeRef regex, int target_base) const;
+
+  // String expression analysis
+  NodeRef getStrLengthExpr(NodeRef str_expr);
+
+  // Regex analysis
+  int getBiasLengthExpr(NodeRef regex) const;
+  int getBaseLengthExpr(NodeRef regex) const;
+  std::vector<int> getBaseSet(NodeRef regex) const;
+  bool hasKleeneStar(NodeRef regex) const;
+
+  // Utilities
   static int gcd(int a, int b);
   static int gcdOfList(const std::vector<int> &nums);
-
   NodeRef simplifyArithmetic(NodeRef len_expr, int bias);
   NodeRef createStrLen(NodeRef var);
 };
