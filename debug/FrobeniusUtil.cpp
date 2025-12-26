@@ -93,6 +93,28 @@ std::set<int> compute_exceptions_multiple(const std::vector<int>& periods,
     return {};
   }
 
+  // CRITICAL: Reduce to coprime case first!
+  // If gcd > 1, only multiples of gcd can be represented
+  int g = gcd_list(valid_periods);
+  if (g > 1) {
+    // Reduce periods
+    std::vector<int> reduced_periods;
+    for (int p : valid_periods) {
+      reduced_periods.push_back(p / g);
+    }
+    // Recursively compute exceptions for reduced case
+    int reduced_bound = max_bound / g;
+    auto reduced_exceptions = compute_exceptions_multiple(reduced_periods, reduced_bound);
+
+    // Scale exceptions back
+    std::set<int> scaled_exceptions;
+    for (int e : reduced_exceptions) {
+      scaled_exceptions.insert(e * g);
+    }
+    return scaled_exceptions;
+  }
+
+  // Now gcd = 1, proceed with standard DP
   // Dynamic programming: dp[i] = true if i can be represented
   std::vector<bool> dp(max_bound + 1, false);
   dp[0] = true;  // 0 can always be represented (empty combination)
@@ -137,7 +159,14 @@ int estimate_frobenius_bound(const std::vector<int>& periods) {
   // Check if GCD is 1
   int g = gcd_list(valid_periods);
   if (g > 1) {
-    return 0;  // Infinite exceptions
+    // Reduce to coprime case: divide all periods by gcd
+    std::vector<int> reduced_periods;
+    for (int p : valid_periods) {
+      reduced_periods.push_back(p / g);
+    }
+    // Recursively compute bound for reduced case, then scale back
+    int reduced_bound = estimate_frobenius_bound(reduced_periods);
+    return reduced_bound * g;
   }
 
   // Heuristic: use max^2 as conservative estimate

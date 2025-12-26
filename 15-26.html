@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REG-Split Progress Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-color: #e6edf3;
+            --accent-color: #58a6ff;
+            --secondary-color: #8b949e;
+            --card-bg: rgba(22, 27, 34, 0.8);
+            --border-color: #30363d;
+            --gradient-1: linear-gradient(135deg, #1f6feb, #b392f0);
+            --gradient-title: linear-gradient(90deg, #58a6ff, #d2a8ff);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px 80px;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: radial-gradient(circle at top right, rgba(31, 111, 235, 0.1), transparent 40%);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            z-index: 10;
+        }
+
+        .slide.prev {
+            opacity: 0;
+            transform: translateY(-50px);
+            z-index: 5;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: var(--gradient-title);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        h3 {
+             font-size: 1.5rem;
+             color: var(--text-color);
+             margin-top: 20px;
+        }
+
+        p, li {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: var(--secondary-color);
+            max-width: 800px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .code-block {
+            background: #0d1117;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            height: 80%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+        }
+
+        .highlight {
+            color: #d2a8ff;
+            font-weight: 600;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: #fff;
+            border-color: var(--accent-color);
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: var(--gradient-title);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="slide-container">
+
+        <!-- Slide 1: Introduction -->
+        <div class="slide active" id="slide1">
+            <h1 style="font-size: 5rem; margin-bottom: 10px;">REG-Split</h1>
+            <h2 style="border: none; color: var(--secondary-color);">Progress Report: Dec 12 - Dec 26</h2>
+            <div style="margin-top: 40px;">
+                <p class="animate-in" style="font-size: 1.5rem; color: #fff;">Architecture Refactoring &bull; New Processors &bull; Performance Tuning</p>
+                <div class="animate-in" style="margin-top: 30px; display: inline-block; padding: 10px 20px; border: 1px solid var(--accent-color); border-radius: 30px; color: var(--accent-color);">
+                    Two weeks of intensive development
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: The "Limitless" Refactor -->
+        <div class="slide" id="slide2">
+            <h2>The "Limitless" Architecture</h2>
+            <div class="grid-container">
+                <div>
+                    <h3>Complexity Reduction</h3>
+                    <ul>
+                        <li><span class="highlight">Merged</span> <code>InfoManager</code> into <code>Context</code> to eliminate split sources of truth.</li>
+                        <li><span class="highlight">Centralized</span> <code>CharSimplifier</code> logic.</li>
+                        <li><span class="highlight">Removed</span> redundant <code>CharSetAnalyzer</code> (Completed yesterday).</li>
+                        <li><strong>Impact:</strong> Massive reduction in state synchronization bugs.</li>
+                    </ul>
+                </div>
+                <div class="mermaid">
+                    graph TD
+                    subgraph "Old Architecture"
+                        IM[InfoManager]
+                        Ctx[Context]
+                        CSA[CharSetAnalyzer]
+                        IM <--> Ctx
+                        Ctx --> CSA
+                    end
+                    subgraph "New Architecture"
+                        NewCtx[Unified Context]
+                        NewCtx -->|Internalizes| Info
+                        NewCtx -->|Internalizes| CharAnalysis
+                    end
+                    style NewCtx fill:#1f6feb,stroke:#fff,stroke-width:2px,color:#fff
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Core Algorithm Upgrade -->
+        <div class="slide" id="slide3">
+            <h2>SplitProcessor: Evolution</h2>
+            <div class="grid-container">
+                <div>
+                    <div class="code-block">
+// OLD: Recursive (Stack Overflow Prone)
+void process(Node* node) {
+    // ... logic ...
+    process(child1); 
+    process(child2);
+}
+                    </div>
+                    <div class="code-block" style="border-color: var(--accent-color);">
+// NEW: Iterative (Queue Based)
+void process() {
+    std::queue&lt;Node*&gt; taskQueue;
+    taskQueue.push(root);
+    while(!taskQueue.empty()) {
+        Node* curr = taskQueue.front();
+        // ... safe processing ...
+        if(needsSplit) taskQueue.push(next);
+    }
+}
+                    </div>
+                </div>
+                <div>
+                    <h3>From Recursive to Iterative</h3>
+                    <ul>
+                        <li><strong>Problem:</strong> Deep regex trees caused stack overflows in the recursive implementation.</li>
+                        <li><strong>Solution:</strong> Completely rewrote <code>SplitProcessor</code> using a Queue-based iterative approach.</li>
+                        <li><strong>Benefit:</strong> Can handle theoretical infinite depth without crashing.</li>
+                        <li>Added robust state management via the new <code>Context</code>.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: New Features -->
+        <div class="slide" id="slide4">
+            <h2>Expanding Solvability</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <h3>SubsumptionProcessor</h3>
+                    <p>New capability to detect <span class="highlight">R1* ⊆ R2*</span> relationships.</p>
+                    <p>Generates implication lemmas: <code>¬lit1 ∨ lit2</code>.</p>
+                    <p><i>Added: Dec 16</i></p>
+                </div>
+                <div class="card">
+                    <h3>LengthProcessor</h3>
+                    <p>Enhanced to generate constraints for:</p>
+                    <ul>
+                        <li>Word Equations</li>
+                        <li>Advanced Regex Patterns</li>
+                    </ul>
+                    <p><i>Enhanced: Dec 23</i></p>
+                </div>
+                <div class="card">
+                    <h3>BooleanProcessor</h3>
+                    <p>Integrated De Morgan's laws for normalization.</p>
+                    <p>Improved SAT solver interaction.</p>
+                    <p><i>Added: Dec 15</i></p>
+                </div>
+                <div class="card">
+                    <h3>Preprocessing</h3>
+                    <p>Restored Rewriting, Simplification, and Deduplication.</p>
+                    <p><i>Restored: Dec 22</i></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Quality & Tooling -->
+        <div class="slide" id="slide5">
+            <h2>Quality of Life</h2>
+            <div class="grid-container">
+                <div class="mermaid">
+                    mindmap
+                      root((Tooling))
+                        Logging
+                            Cleaned Redundancy
+                            Structured Output
+                        Testing
+                            New Suite Structure
+                            Benchmark Integration
+                        Scripts
+                            convert.py
+                            collect.py
+                </div>
+                <div>
+                    <ul>
+                        <li><strong>Log Cleanup:</strong> Removed massive amounts of redundant logging to make output readable.</li>
+                        <li><strong>Test Suite:</strong> Restructured `test/` folder and added specialized cases for new processors.</li>
+                        <li><strong>Scripts:</strong> `convert.py` now auto-filters for `.smt2` files.</li>
+                        <li><strong>Git Hygiene:</strong> Clean commit history with clear tags [add], [mod], [refactor].</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Conclusion -->
+        <div class="slide" id="slide6">
+            <h2>The Verdict</h2>
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h3>"Is this enough for 2 weeks?"</h3>
+            </div>
+            <div class="grid-container" style="text-align: center;">
+                <div>
+                    <div class="stat-number">450+</div>
+                    <p>Files Changed</p>
+                </div>
+                <div>
+                    <div class="stat-number">4</div>
+                    <p>Major Modules Refactored</p>
+                </div>
+                <div>
+                    <div class="stat-number">3</div>
+                    <p>New Processors Active</p>
+                </div>
+                <div>
+                    <div class="stat-number">YES</div>
+                    <p>Expectations Exceeded 🚀</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="prevSlide()">← Prev</button>
+        <button class="btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+        updateSlide();
+    </script>
+</body>
+</html>

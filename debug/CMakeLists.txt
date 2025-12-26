@@ -33,3 +33,26 @@ target_link_libraries(demo semilinear)
 # Optional: add install targets
 install(TARGETS demo test_frobenius test_operations
         RUNTIME DESTINATION bin)
+
+# Test for multi-union case
+add_executable(test_multi_union test_multi_union.cpp)
+target_link_libraries(test_multi_union semilinear)
+
+add_executable(test_multi_union2 test_multi_union2.cpp)
+target_link_libraries(test_multi_union2 semilinear)
+add_executable(test_multi_union3 test_multi_union3.cpp)
+target_link_libraries(test_multi_union3 semilinear)
+add_executable(test_period_extraction test_period_extraction.cpp)
+target_link_libraries(test_period_extraction semilinear)
+
+add_executable(test_extreme_cases test_extreme_cases.cpp)
+target_link_libraries(test_extreme_cases semilinear)
+
+add_executable(test_quantifier_elimination test_quantifier_elimination.cpp)
+target_link_libraries(test_quantifier_elimination semilinear)
+
+add_executable(test_debug_concat test_debug_concat.cpp)
+target_link_libraries(test_debug_concat semilinear)
+
+add_executable(test_three_periods test_three_periods.cpp)
+target_link_libraries(test_three_periods semilinear)
