@@ -1,0 +1,7 @@
+solver	profile	family	total	sat	unsat	unknown	timeout	error	decided	total_wall_seconds
+z3	default	ALL	2854	134	234	1519	967	0	368	1239565.600000
+z3	default	PCP	1000	0	0	1000	0	0	0	189.217000
+z3	default	RNA	1000	96	5	0	899	0	101	1148318.203000
+z3	default	Transducer+	91	0	1	90	0	0	1	10.238000
+z3	default	WebApp	255	3	151	61	40	0	154	51038.591000
+z3	default	SplitSMT	508	35	77	368	28	0	112	40009.351000

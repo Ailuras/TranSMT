@@ -1,0 +1,51 @@
+{
+  "benchmark_subset": "1,000 SMT-LIB PCP formulas",
+  "by_order": {
+    "k=1": {
+      "total": 1000,
+      "UNSAT": 514,
+      "UNKNOWN": 486,
+      "SAT": 0,
+      "TIMEOUT": 0,
+      "ERROR": 0
+    },
+    "k=2": {
+      "total": 1000,
+      "UNSAT": 625,
+      "UNKNOWN": 375,
+      "SAT": 0,
+      "TIMEOUT": 0,
+      "ERROR": 0
+    },
+    "k=3": {
+      "total": 1000,
+      "UNSAT": 713,
+      "UNKNOWN": 287,
+      "SAT": 0,
+      "TIMEOUT": 0,
+      "ERROR": 0
+    },
+    "k=4": {
+      "total": 1000,
+      "UNSAT": 754,
+      "UNKNOWN": 246,
+      "SAT": 0,
+      "TIMEOUT": 0,
+      "ERROR": 0
+    },
+    "k=5": {
+      "total": 1000,
+      "UNSAT": 786,
+      "UNKNOWN": 214,
+      "SAT": 0,
+      "TIMEOUT": 0,
+      "ERROR": 0
+    }
+  },
+  "k4_vs_k5_common_unsat": {
+    "common_count": 754,
+    "k4_mean_seconds": 0.34588,
+    "k5_mean_seconds": 0.432287,
+    "relative_increase_percent": 24.98
+  }
+}

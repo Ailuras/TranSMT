@@ -1,0 +1,16 @@
+metric	value
+archive_sha256	3d170f231a8e4720f9384513ebecd94a8499a09c0fdaa361638d0e9b283ed931
+unique_total	276
+unique_sat	15
+unique_unsat	261
+attribution_missing	0
+attribution_ambiguous	0
+producer_parikh	14
+producer_factor	240
+producer_witness	15
+producer_path	5
+producer_local	2
+replay_executed	1
+validation_pass	276
+validation_fail	0
+model_validation_pass	15

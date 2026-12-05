@@ -1,0 +1,12 @@
+unsat
+(:max-memory                   17.10
+ :memory                       17.10
+ :num-allocs                   10347
+ :rlimit-count                 591
+ :total-time                   0.00
+ :transmt-factor-recognized    1
+ :transmt-parikh-attempted     1
+ :transmt-parikh-consumed      1
+ :transmt-parikh-produced      1
+ :transmt-parikh-recognized    1
+ :transmt-pcp-parikh-conflicts 1)

@@ -1,0 +1,19 @@
+unsat
+(:max-memory                            17.10
+ :memory                                17.10
+ :num-allocs                            10226
+ :rlimit-count                          7601
+ :solve-eqs-elim-vars                   3
+ :solve-eqs-steps                       5
+ :time                                  0.00
+ :total-time                            0.00
+ :transmt-path-attempted                1
+ :transmt-path-consumed                 1
+ :transmt-path-equalities               1
+ :transmt-path-produced                 1
+ :transmt-path-recognized               1
+ :transmt-transducer-equality           1
+ :transmt-witness-attempted             1
+ :transmt-witness-produced              1
+ :transmt-witness-recognized            1
+ :transmt-witness-transducer-candidates 16)

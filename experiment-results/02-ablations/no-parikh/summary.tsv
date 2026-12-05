@@ -1,0 +1,7 @@
+solver	profile	family	total	sat	unsat	unknown	timeout	error	decided	total_wall_seconds
+transmt	no-parikh	ALL	2854	888	1567	359	38	2	2455	48393.675757
+transmt	no-parikh	PCP	1000	0	754	246	0	0	754	126.447015
+transmt	no-parikh	RNA	1000	500	500	0	0	0	1000	124.785497
+transmt	no-parikh	Transducer+	91	82	9	0	0	0	91	498.572640
+transmt	no-parikh	WebApp	255	97	158	0	0	0	255	99.591753
+transmt	no-parikh	SplitSMT	508	209	146	113	38	2	355	47544.278852

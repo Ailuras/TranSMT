@@ -1,0 +1,3 @@
+config	n	sat	unsat	unknown	timeout	error
+full-cvc5	14	6	4	0	4	0
+full-ostrich	24	3	2	0	7	12

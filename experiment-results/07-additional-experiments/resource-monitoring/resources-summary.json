@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "min_mem_available_kib_across_hosts": 813764276,
+    "min_mem_available_gib_across_hosts": 776.07,
+    "total_swap_in_pages": 0,
+    "total_swap_out_pages": 0,
+    "any_task_swap": false,
+    "any_oom_kills": false
+  },
+  "configurations": {
+    "main-cvc5": {
+      "count": 2854,
+      "tasks_with_swap": 0,
+      "max_task_swap_bytes": 0,
+      "max_task_memory_bytes": 3123445760,
+      "oom_kills": 0,
+      "failure_reasons": {
+        "wall_timeout": 2253
+      },
+      "cpu_seconds": 2483958.342502,
+      "wall_seconds": 2728842.101271045
+    },
+    "main-ostrich": {
+      "count": 2854,
+      "tasks_with_swap": 0,
+      "max_task_swap_bytes": 0,
+      "max_task_memory_bytes": 2327031808,
+      "oom_kills": 0,
+      "failure_reasons": {
+        "wall_timeout": 744,
+        "other_error": 12
+      },
+      "cpu_seconds": 868546.493408,
+      "wall_seconds": 957952.2689097184
+    },
+    "main-transmt": {
+      "count": 2854,
+      "tasks_with_swap": 0,
+      "max_task_swap_bytes": 0,
+      "max_task_memory_bytes": 8553631744,
+      "oom_kills": 0,
+      "failure_reasons": {
+        "other_error": 500,
+        "memory_allocation_failure_reported": 9,
+        "wall_timeout": 31
+      },
+      "cpu_seconds": 41295.880604,
+      "wall_seconds": 45214.01124846097
+    },
+    "main-z3": {
+      "count": 2854,
+      "tasks_with_swap": 0,
+      "max_task_swap_bytes": 0,
+      "max_task_memory_bytes": 7958474752,
+      "oom_kills": 0,
+      "failure_reasons": {
+        "wall_timeout": 987,
+        "memory_allocation_failure_reported": 9,
+        "other_error": 1
+      },
+      "cpu_seconds": 1137493.366191,
+      "wall_seconds": 1253684.7750542
+    },
+    "main-z3-noodler": {
+      "count": 2854,
+      "tasks_with_swap": 0,
+      "max_task_swap_bytes": 0,
+      "max_task_memory_bytes": 8565272576,
+      "oom_kills": 0,
+      "failure_reasons": {
+        "other_error": 500,
+        "memory_allocation_failure_reported": 22,
+        "wall_timeout": 65
+      },
+      "cpu_seconds": 81342.526649,
+      "wall_seconds": 94303.79284327803
+    }
+  },
+  "hosts": {
+    "host-1": {
+      "samples": 3399,
+      "min_mem_available_kib": 1387068940,
+      "initial_swap_used_kib": 1012624,
+      "max_swap_used_kib": 1012624,
+      "swap_in_pages": 0,
+      "swap_out_pages": 0
+    },
+    "host-2": {
+      "samples": 3439,
+      "min_mem_available_kib": 813764276,
+      "initial_swap_used_kib": 8388484,
+      "max_swap_used_kib": 8388484,
+      "swap_in_pages": 0,
+      "swap_out_pages": 0
+    },
+    "host-3": {
+      "samples": 3478,
+      "min_mem_available_kib": 1569020304,
+      "initial_swap_used_kib": 32632,
+      "max_swap_used_kib": 32632,
+      "swap_in_pages": 0,
+      "swap_out_pages": 0
+    },
+    "host-4": {
+      "samples": 3449,
+      "min_mem_available_kib": 1824521900,
+      "initial_swap_used_kib": 12036,
+      "max_swap_used_kib": 12036,
+      "swap_in_pages": 0,
+      "swap_out_pages": 0
+    }
+  },
+  "note": "cgroup memory includes anonymous, cache and kernel memory; sampled RSS sums may count shared pages more than once; host swap IO includes other users"
+}

@@ -1,0 +1,11 @@
+pair	common_n	ref_mean	other_mean	ref_par2	other_par2
+full-transmt vs full-z3	356	0.464	188.601	0.464	188.601
+full-transmt vs full-cvc5	531	1.992	52.575	1.992	52.575
+full-transmt vs full-ostrich	1455	0.356	19.422	0.356	19.422
+full-transmt vs full-z3-noodler	2145	0.775	1.761	0.775	1.761
+full-transmt vs ablation-no-pcp	2201	0.768	0.746	0.768	0.746
+full-transmt vs ablation-no-parikh	2455	0.7	0.804	0.7	0.804
+full-transmt vs ablation-no-factor	2215	0.763	0.702	0.763	0.702
+full-transmt vs ablation-no-witness	2413	0.702	2.088	0.702	2.088
+full-transmt vs ablation-no-path	2450	0.702	0.831	0.702	0.831
+full-transmt vs ablation-no-local	2447	0.702	0.838	0.702	0.838

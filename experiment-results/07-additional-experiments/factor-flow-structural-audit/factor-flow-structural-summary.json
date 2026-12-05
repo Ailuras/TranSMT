@@ -1,0 +1,88 @@
+{
+  "audited_queries": 254,
+  "matched_queries": 254,
+  "expected_conjuncts": 111041,
+  "actual_conjuncts": 111041,
+  "conjuncts_by_family": {
+    "domain": 76200,
+    "boundary": 8128,
+    "occurrence_flow": 19812,
+    "output_balance": 6901
+  },
+  "nonzero_output_coefficients": 27415,
+  "negative_controls": {
+    "base_formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_101.smt2",
+    "base_query_sha256": "af128d6c67bb99be91eacac3cc67229081483be61facee6c9f4c0be4a59c68e8",
+    "controls": [
+      {
+        "mutation": "change_one_output_coefficient",
+        "detected": true,
+        "mutant_text_sha256": "317ad8a4ee62f806d086a63974c3c2cc21acec8bd902e9eafbdc51cf5f15002f",
+        "missing": 1,
+        "extra": 1,
+        "missing_examples": [
+          "('=', (('c:0', 4), ('c:1', -1)))"
+        ],
+        "extra_examples": [
+          "('=', (('c:0', 3), ('c:1', -1)))"
+        ]
+      },
+      {
+        "mutation": "remove_output_equation",
+        "detected": true,
+        "mutant_text_sha256": "1fa3551958e76158566172d15b5f737bdc6409488b94d99eef9188244f2c8dd9",
+        "missing": 1,
+        "extra": 0,
+        "missing_examples": [
+          "('=', (('c:0', 4), ('c:1', -1)))"
+        ],
+        "extra_examples": []
+      },
+      {
+        "mutation": "remove_occurrence_flow",
+        "detected": true,
+        "mutant_text_sha256": "7db76732e94c41fd65ef9355b9466869b688116cce8c30adf0cc1b4334c538c9",
+        "missing": 1,
+        "extra": 0,
+        "missing_examples": [
+          "('=', (('c:0', 1), ('c:00', -1), ('c:10', -1), ('c:20', -1), ('p:0', -1)))"
+        ],
+        "extra_examples": []
+      },
+      {
+        "mutation": "remove_prefix_refinement",
+        "detected": true,
+        "mutant_text_sha256": "dfb93b0b144cc74f5695aebb9a5eb2e4fb72cc343dc4e482b336b71dbd261070",
+        "missing": 1,
+        "extra": 0,
+        "missing_examples": [
+          "('=', (('e:0', 1), ('p:0', -1), ('p:00', 1), ('p:01', 1), ('p:02', 1)))"
+        ],
+        "extra_examples": []
+      },
+      {
+        "mutation": "relax_prefix_binary_upper_bound",
+        "detected": true,
+        "mutant_text_sha256": "99c6c1424cb67ec06b6be179b62751eefedc1dd996df25ac076ce4802f4d3cfa",
+        "missing": 1,
+        "extra": 1,
+        "missing_examples": [
+          "('<=', (('', -1), ('p:0', 1)))"
+        ],
+        "extra_examples": [
+          "('<=', (('', -2), ('p:0', 1)))"
+        ]
+      }
+    ]
+  },
+  "input_and_auditor_sha256": {
+    "manifest": "9eda724458ab8b3b2100c1d50e60b4ea1aa1c8bec1c4ea9fd02d165ff098eca7",
+    "auditor": "850635cbb6c0e7032435ff2db564d3e2a9a007d5f2fc1442794ab52417673491",
+    "specification_checker": "134d3ce70c589ad97032c1bf123df61bc1c50dc63a60218589428dd32fdcec81",
+    "emitter_reference_for_name_decoding_only": "ab5766fa3dcdaa405945904bf7ac277d676b6cfedccffd06247def03977d5389"
+  },
+  "scope": "Exact normalized linear-conjunct multiset comparison, including variable domains, boundary constraints, occurrence flow, and output-factor coefficients, for the 254 submitted order-four no-parikh exports.",
+  "normalization": "Flatten let/and, collect linear terms, move RHS to LHS, orient >= as <= and equality sign canonically; retain duplicate conjuncts and coefficient magnitudes. Omit only identically-zero expected output equations, as serialization does.",
+  "decoder_dependency": "Uses C++ emitter allocation convention (c,p,s,e families; factors in length/lexicographic order) only to assign semantic names. Source maps come from benchmark assertions. Expected equations come from supplement A.3; beta is reused from the Python specification checker, not from C++.",
+  "excluded": "No solver calls or whole-query SMT equivalence; no proof of universal soundness; no full support-guard validation, rejected-recognition checks, or end-to-end learned-clause validation."
+}

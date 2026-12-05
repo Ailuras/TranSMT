@@ -1,0 +1,7 @@
+solver	profile	family	total	sat	unsat	unknown	timeout	error	decided	total_wall_seconds
+z3-noodler	upstream	ALL	2854	845	1300	623	84	2	2145	105837.682000
+z3-noodler	upstream	PCP	1000	0	500	500	0	0	500	105.872000
+z3-noodler	upstream	RNA	1000	500	500	0	0	0	1000	115.560000
+z3-noodler	upstream	Transducer+	91	39	4	0	48	0	43	60124.015000
+z3-noodler	upstream	WebApp	255	97	158	0	0	0	255	74.296000
+z3-noodler	upstream	SplitSMT	508	209	138	123	36	2	347	45417.939000

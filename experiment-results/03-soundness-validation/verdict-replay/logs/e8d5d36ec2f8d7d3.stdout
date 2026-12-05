@@ -1,0 +1,13 @@
+sat
+(:max-memory                            17.19
+ :memory                                17.19
+ :num-allocs                            14089
+ :rlimit-count                          4228
+ :time                                  0.01
+ :total-time                            0.00
+ :transmt-validated-candidate-sat       1
+ :transmt-witness-attempted             1
+ :transmt-witness-consumed              1
+ :transmt-witness-produced              1
+ :transmt-witness-recognized            1
+ :transmt-witness-transducer-candidates 16)

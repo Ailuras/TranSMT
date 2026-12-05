@@ -1,0 +1,51 @@
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.clangd/
+.cache/
+*.swp
+*~
+*.orig
+
+# Build outputs
+/build*/
+/transmt/build*/
+/compile_commands.json
+Testing/
+bin/
+lib/
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+
+# Fetched local baseline checkouts
+/solvers/z3/
+/solvers/cvc5/
+/solvers/ostrich/
+/solvers/z3-noodler/
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.venv/
+venv/
+env/
+
+# Solver and experiment outputs
+/runs/
+/results/
+*.log
+*.tmp
+*.bak
+nohup.out
+.z3-trace

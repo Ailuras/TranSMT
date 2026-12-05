@@ -1,0 +1,9 @@
+item	value
+operating_system	Ubuntu 24.04.3
+processor	AMD EPYC 7702
+physical_cores	128
+hardware_threads	256
+memory	approximately 2 TB
+timeout_seconds_per_formula	1200
+maximum_concurrent_solver_processes	200
+benchmark_formulas	2854

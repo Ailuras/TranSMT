@@ -1,0 +1,5590 @@
+[
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_101.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1001",
+      "1"
+    ],
+    "bottom": [
+      "0000",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_102.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "111"
+    ],
+    "bottom": [
+      "0000",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_103.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "11"
+    ],
+    "bottom": [
+      "0000",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_104.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "1"
+    ],
+    "bottom": [
+      "0000",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_105.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1110",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_107.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1110",
+      "1"
+    ],
+    "bottom": [
+      "111",
+      "11",
+      "011"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_108.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1110",
+      "11"
+    ],
+    "bottom": [
+      "111",
+      "1",
+      "0111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_109.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1110",
+      "1"
+    ],
+    "bottom": [
+      "111",
+      "1",
+      "011"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_110.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1110",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1",
+      "1001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_112.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1110",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_117.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1101",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_123.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "10"
+    ],
+    "bottom": [
+      "111",
+      "110",
+      "0101"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_128.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "01"
+    ],
+    "bottom": [
+      "111",
+      "011",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_136.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "01"
+    ],
+    "bottom": [
+      "111",
+      "01",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_14.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1110",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_140.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "10"
+    ],
+    "bottom": [
+      "111",
+      "0",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_141.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0",
+      "1001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_142.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1001",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0",
+      "010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_143.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1100",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_145.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0011",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_147.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "011",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_148.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "001",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_150.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "00",
+      "0010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_151.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "00",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_152.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1110",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_153.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1010",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_154.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1001",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_155.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_156.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "01"
+    ],
+    "bottom": [
+      "111",
+      "0011",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_157.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0011",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_158.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "01"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_161.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_162.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "110",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_163.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "011",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_164.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "001",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_165.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "01"
+    ],
+    "bottom": [
+      "111",
+      "11",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_166.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "11",
+      "000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_167.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "00",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_168.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "00",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_169.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0100",
+      "01"
+    ],
+    "bottom": [
+      "111",
+      "1",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_170.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_172.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "110",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_174.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "100",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_177.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "01"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_178.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "00"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_179.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_18.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1001",
+      "1"
+    ],
+    "bottom": [
+      "1101",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_180.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_181.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_182.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_183.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_184.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "11",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_185.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "11"
+    ],
+    "bottom": [
+      "111",
+      "1",
+      "0111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_188.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "101",
+      "00"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_189.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "101",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_190.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "101",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_191.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "101",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_192.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "10"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0101"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_193.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "01"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_194.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_195.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1110",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_196.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "01"
+    ],
+    "bottom": [
+      "111",
+      "0111",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_197.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_199.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "110",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_200.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_201.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0",
+      "0010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_202.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "100",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_203.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "00"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_204.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_205.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_206.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_209.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1110",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_210.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1101",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_211.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_213.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "101",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_214.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "101",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_216.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "010",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_217.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "10"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0101"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_218.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_219.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "10"
+    ],
+    "bottom": [
+      "111",
+      "1110",
+      "0101"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_22.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1101",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_220.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1100",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_221.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_222.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "100",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_223.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "11",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_224.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "10",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_227.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "00"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_228.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_229.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_230.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_231.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1111",
+      "000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_238.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "00"
+    ],
+    "bottom": [
+      "111",
+      "0101",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_239.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "00"
+    ],
+    "bottom": [
+      "111",
+      "0101",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_240.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "00"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_241.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "1000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_242.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_243.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "0000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_244.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "111",
+      "000"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_245.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "11",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_246.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "10",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_247.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "1110",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_248.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "110",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_249.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "10",
+      "0001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_250.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "111",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_251.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0110",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_252.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0110",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_253.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0110",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_254.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1",
+      "0"
+    ],
+    "bottom": [
+      "111",
+      "0110",
+      "1"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_264.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "01",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_265.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "01",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_268.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "01",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_269.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "01",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_270.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "01",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_274.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_275.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_283.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0101",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "10",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_29.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1100",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_293.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0001",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "00",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_295.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0001",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_296.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0001",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_297.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "00",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_298.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "00",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_299.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "00",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_30.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1100",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_300.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "00",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_301.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "00",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_302.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_303.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_304.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_305.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_306.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_31.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1100",
+      "0",
+      "0011"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_311.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "011",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "11",
+      "1101"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_314.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "011",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "1",
+      "1101"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_317.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "001",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_319.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "00",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_320.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_321.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "11"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_322.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_323.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_324.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_325.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_326.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_327.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "110",
+      "0",
+      "0011"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_331.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1100",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_341.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "01",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_345.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1001",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_346.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "11"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_347.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_348.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "101",
+      "00",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_349.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "101",
+      "00",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_350.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "00",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_351.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "00",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_352.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "00",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_353.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_354.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_355.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_356.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_357.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_360.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "110",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "1",
+      "1011"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_362.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "11"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_363.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "11"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_364.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_365.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_366.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_367.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "101",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_37.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1001",
+      "1"
+    ],
+    "bottom": [
+      "1010",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_372.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "11"
+    ],
+    "bottom": [
+      "100",
+      "01",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_373.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "11"
+    ],
+    "bottom": [
+      "100",
+      "01",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_376.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "01",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_377.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "01",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_378.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "01",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_381.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0101",
+      "11"
+    ],
+    "bottom": [
+      "100",
+      "10",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_382.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0101",
+      "11"
+    ],
+    "bottom": [
+      "100",
+      "10",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_385.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0101",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "10",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_386.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0101",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "10",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_387.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0101",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "10",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_398.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "100",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_399.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "100",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_400.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_401.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_402.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_407.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "001",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "1",
+      "1100"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_408.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "001",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "1",
+      "1001"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_410.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "00",
+      "0111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_415.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "0",
+      "0111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_416.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_417.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "100",
+      "0",
+      "0011"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_419.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1100",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_433.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1001",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_434.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "11"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_435.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "11"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_436.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_437.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_438.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "010",
+      "00",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_439.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "010",
+      "00",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_440.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "00",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_441.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "00",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_442.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "00",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_443.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_444.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "11"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_445.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_446.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_447.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_448.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "11"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_449.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "11"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_450.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_451.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_452.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_453.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "010",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_454.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1100",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_458.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "11"
+    ],
+    "bottom": [
+      "000",
+      "01",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_459.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "11"
+    ],
+    "bottom": [
+      "000",
+      "01",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_462.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "01",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_463.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "01",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_464.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "01",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_465.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1001",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_467.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "11"
+    ],
+    "bottom": [
+      "000",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_468.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1000",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_469.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "00",
+      "1110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_47.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1010",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_470.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "0",
+      "1110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_471.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "0",
+      "1100"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_472.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "000",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_480.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1110",
+      "11"
+    ],
+    "bottom": [
+      "11",
+      "1",
+      "0111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_481.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1110",
+      "1"
+    ],
+    "bottom": [
+      "11",
+      "1",
+      "011"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_489.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1100",
+      "0"
+    ],
+    "bottom": [
+      "11",
+      "111",
+      "00"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_490.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1100",
+      "0"
+    ],
+    "bottom": [
+      "11",
+      "011",
+      "1100"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_499.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "10"
+    ],
+    "bottom": [
+      "11",
+      "110",
+      "1010"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_51.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1001",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_52.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1100",
+      "1"
+    ],
+    "bottom": [
+      "1000",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_54.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1001",
+      "1"
+    ],
+    "bottom": [
+      "1000",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_58.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0011",
+      "1"
+    ],
+    "bottom": [
+      "1000",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_60.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0000",
+      "1"
+    ],
+    "bottom": [
+      "1000",
+      "000",
+      "0111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_63.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "1000",
+      "00",
+      "0111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_69.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1000",
+      "0",
+      "0111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_7.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0001",
+      "111"
+    ],
+    "bottom": [
+      "1110",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_70.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1000",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_71.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "1000",
+      "0",
+      "0011"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_79.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "0110",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_8.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0001",
+      "11"
+    ],
+    "bottom": [
+      "1110",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_81.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "111"
+    ],
+    "bottom": [
+      "0100",
+      "01",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_82.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "11"
+    ],
+    "bottom": [
+      "0100",
+      "01",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_83.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "0100",
+      "01",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_84.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1010",
+      "1"
+    ],
+    "bottom": [
+      "0100",
+      "01",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_85.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1001",
+      "1"
+    ],
+    "bottom": [
+      "0100",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_9.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0001",
+      "1"
+    ],
+    "bottom": [
+      "1110",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_90.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "0011",
+      "1"
+    ],
+    "bottom": [
+      "0100",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_94.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "111",
+      "000"
+    ],
+    "bottom": [
+      "0100",
+      "1111",
+      "0"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_95.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "11"
+    ],
+    "bottom": [
+      "0100",
+      "0",
+      "111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_96.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "0100",
+      "0",
+      "1111"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_97.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "000",
+      "1"
+    ],
+    "bottom": [
+      "0100",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_98.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "00",
+      "1"
+    ],
+    "bottom": [
+      "0100",
+      "0",
+      "0110"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  },
+  {
+    "formula_id": "smtlib-string:QF_S/20250403-pcp-string/pcp-3-4-hard/unsolved_pcp_instance_99.smt2",
+    "selectors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "top": [
+      "1111",
+      "1100",
+      "1"
+    ],
+    "bottom": [
+      "0000",
+      "0",
+      "11"
+    ],
+    "missing": 0,
+    "extra": 0,
+    "missing_examples": [],
+    "extra_examples": []
+  }
+]

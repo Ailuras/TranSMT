@@ -1,0 +1,3 @@
+config	binary	binary_sha256	version
+full-cvc5	cvc5	9222d6a39a0416c7c752d835d5e4d1a996cd872a28ce2addeefbabe1338f38bb	cvc5 1.3.5.dev (ed5e08073b)
+full-ostrich	ostrich	cff4bc9324c9d0db210d43e807d2a387882269b76855300ab584c8d8b8017517	OSTRICH 2.0.1

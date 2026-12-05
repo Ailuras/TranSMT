@@ -1,0 +1,2 @@
+source_path	family	no_pcp_status	no_pcp_wall	no_factor_status	no_factor_wall	full_status	host_status
+benchmarks/SMTLIB-String/replace-all/QF_SLIA/20230331-transducer-plus/Duality/toLower-toUpper.smt2	Transducer+	SAT	249.155506	TIMEOUT	1200.17324	SAT	SAT

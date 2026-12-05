@@ -1,0 +1,68 @@
+{
+  "configuration": "ostrich -portfolio=strings -threads=1 (on compatibility-normalized SplitSMT inputs)",
+  "total": 2854,
+  "counts": {
+    "ERROR": 12,
+    "SAT": 765,
+    "TIMEOUT": 738,
+    "UNSAT": 1339
+  },
+  "decided": 2104,
+  "by_family": {
+    "PCP": {
+      "total": 1000,
+      "sat": 0,
+      "unsat": 478,
+      "decided": 478,
+      "unknown": 0,
+      "timeout": 522,
+      "error": 0
+    },
+    "RNA": {
+      "total": 1000,
+      "sat": 500,
+      "unsat": 500,
+      "decided": 1000,
+      "unknown": 0,
+      "timeout": 0,
+      "error": 0
+    },
+    "Transducer+": {
+      "total": 91,
+      "sat": 43,
+      "unsat": 1,
+      "decided": 44,
+      "unknown": 0,
+      "timeout": 47,
+      "error": 0
+    },
+    "WebApp": {
+      "total": 255,
+      "sat": 30,
+      "unsat": 155,
+      "decided": 185,
+      "unknown": 0,
+      "timeout": 70,
+      "error": 0
+    },
+    "SplitSMT": {
+      "total": 508,
+      "sat": 192,
+      "unsat": 205,
+      "decided": 397,
+      "unknown": 0,
+      "timeout": 99,
+      "error": 12
+    }
+  },
+  "transmt_unique_against_default_baselines_plus_ostrich_portfolio": {
+    "total": 274,
+    "SAT": 14,
+    "UNSAT": 260
+  },
+  "transmt_unique_replacing_default_ostrich_with_portfolio": {
+    "total": 275,
+    "SAT": 15,
+    "UNSAT": 260
+  }
+}

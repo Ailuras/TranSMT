@@ -1,0 +1,162 @@
+{
+  "method": "Coverage union over SAT/UNSAT; all other outcomes unsolved; exact source_path join; pairwise opposite-verdict check over every input.",
+  "normalization": "Only submitted cvc5/OSTRICH ERROR rows are replaced by existing compatibility-normalized control outcomes; this is not a new solver run.",
+  "failure_taxonomy_limit": "UNKNOWN/TIMEOUT/ERROR are observed outcomes, not causal classifications of unsupported structure or failed abstraction.",
+  "inputs": [
+    {
+      "path": "experiment-results/01-main-comparison/transmt/results.tsv",
+      "sha256": "65e0f9cedde01746697883c0ae5cbf3148b298dcc1e4637cd4a573ace6d17d62"
+    },
+    {
+      "path": "experiment-results/01-main-comparison/z3-noodler/results.tsv",
+      "sha256": "f8e3ced8b73d87622bc151047dcd701ee2fae36696b396b73841ff1d8d49b03c"
+    },
+    {
+      "path": "experiment-results/01-main-comparison/z3/results.tsv",
+      "sha256": "c6dbf3a67b458f9e7d2aa097164c39d900cc53dbf7c86ab6da27c0e043dab7dd"
+    },
+    {
+      "path": "experiment-results/01-main-comparison/cvc5/results.tsv",
+      "sha256": "9028bc09ee104a708f842c2b5655bb9df7853abedd9aa5704cc806b70efc1d8f"
+    },
+    {
+      "path": "experiment-results/01-main-comparison/ostrich/results.tsv",
+      "sha256": "c678021d5b3bb4daf25e515e62564833f603c4d037f805dd67bc4b80296abe53"
+    },
+    {
+      "path": "experiment-results/06-splitsmt-normalized-control/results.tsv",
+      "sha256": "6562dda04a15c40565cdb3b76a389653413bccbbad6b5ee0e0e4414185649045"
+    }
+  ],
+  "raw": {
+    "population": 2854,
+    "solved_by_solver": {
+      "transmt": 2455,
+      "z3-noodler": 2145,
+      "z3": 368,
+      "cvc5": 593,
+      "ostrich": 1546
+    },
+    "baseline_vbs": 2297,
+    "vbs_with_transmt": 2573,
+    "transmt_unique_decisions": 276,
+    "transmt_misses": 399,
+    "baseline_rescues_of_transmt_misses": 118,
+    "still_unsolved_by_all": 281,
+    "rescues_by_baseline": {
+      "z3-noodler": 0,
+      "z3": 12,
+      "cvc5": 62,
+      "ostrich": 91
+    },
+    "rescues_by_family": {
+      "SplitSMT": 118
+    },
+    "rescues_by_status": {
+      "SAT": 38,
+      "UNSAT": 80
+    },
+    "transmt_misses_by_family_and_status": [
+      {
+        "family": "PCP",
+        "status": "UNKNOWN",
+        "count": 246
+      },
+      {
+        "family": "SplitSMT",
+        "status": "ERROR",
+        "count": 2
+      },
+      {
+        "family": "SplitSMT",
+        "status": "TIMEOUT",
+        "count": 38
+      },
+      {
+        "family": "SplitSMT",
+        "status": "UNKNOWN",
+        "count": 113
+      }
+    ],
+    "opposite_verdict_count": 0,
+    "opposite_verdicts": []
+  },
+  "normalized": {
+    "population": 2854,
+    "solved_by_solver": {
+      "transmt": 2455,
+      "z3-noodler": 2145,
+      "z3": 368,
+      "cvc5": 603,
+      "ostrich": 1551
+    },
+    "baseline_vbs": 2303,
+    "vbs_with_transmt": 2579,
+    "transmt_unique_decisions": 276,
+    "transmt_misses": 399,
+    "baseline_rescues_of_transmt_misses": 124,
+    "still_unsolved_by_all": 275,
+    "rescues_by_baseline": {
+      "z3-noodler": 0,
+      "z3": 12,
+      "cvc5": 68,
+      "ostrich": 92
+    },
+    "rescues_by_family": {
+      "SplitSMT": 124
+    },
+    "rescues_by_status": {
+      "SAT": 42,
+      "UNSAT": 82
+    },
+    "transmt_misses_by_family_and_status": [
+      {
+        "family": "PCP",
+        "status": "UNKNOWN",
+        "count": 246
+      },
+      {
+        "family": "SplitSMT",
+        "status": "ERROR",
+        "count": 2
+      },
+      {
+        "family": "SplitSMT",
+        "status": "TIMEOUT",
+        "count": 38
+      },
+      {
+        "family": "SplitSMT",
+        "status": "UNKNOWN",
+        "count": 113
+      }
+    ],
+    "opposite_verdict_count": 0,
+    "opposite_verdicts": []
+  },
+  "control_replacement_counts": {
+    "cvc5": 14,
+    "ostrich": 24
+  },
+  "control_outcomes_by_solver": {
+    "cvc5": {
+      "SAT": 6,
+      "TIMEOUT": 4,
+      "UNSAT": 4
+    },
+    "ostrich": {
+      "ERROR": 12,
+      "SAT": 3,
+      "TIMEOUT": 7,
+      "UNSAT": 2
+    }
+  },
+  "new_rescues_after_normalization": [
+    "benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0024.smt2",
+    "benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0030.smt2",
+    "benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0039.smt2",
+    "benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0044.smt2",
+    "benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0067.smt2",
+    "benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0071.smt2"
+  ]
+}

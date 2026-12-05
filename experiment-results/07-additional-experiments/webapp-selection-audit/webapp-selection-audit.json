@@ -1,0 +1,19 @@
+{
+  "source_record": "https://zenodo.org/records/19814331",
+  "source_archive": "https://zenodo.org/api/records/19814331/files/artifact.zip/content",
+  "archive_size_bytes": 244883104,
+  "archive_checksum_from_metadata": "md5:c86ac3122a13d8bcbf120b374bde4584",
+  "checksum_scope": "Whole-archive checksum is recorded, not reverified; each fetched entry passed ZIP CRC and size validation.",
+  "artifact_prefix": "artifact/formulae/QF_SLIA/20230403-webapp/",
+  "local_submission_directory": "benchmarks/SMTLIB-String/replace-all/QF_SLIA/20230403-webapp",
+  "artifact_webapp_count": 340,
+  "operator_categories": {
+    "literal_and_regex": 12,
+    "literal_only": 243,
+    "regex_only": 85
+  },
+  "literal_replace_all_count": 255,
+  "exact_local_path_and_sha256_matches": 255,
+  "path_set_equal": true,
+  "selection": "Include exactly files with a str.replace_all application; regex-only replacements are excluded."
+}

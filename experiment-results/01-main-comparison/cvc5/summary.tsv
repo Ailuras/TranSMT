@@ -1,0 +1,7 @@
+solver	profile	family	total	sat	unsat	unknown	timeout	error	decided	total_wall_seconds
+cvc5	strings-exp	ALL	2854	308	285	9	2238	14	593	2716748.394000
+cvc5	strings-exp	PCP	1000	0	0	0	1000	0	0	1201822.782000
+cvc5	strings-exp	RNA	1000	0	0	0	1000	0	0	1200098.367000
+cvc5	strings-exp	Transducer+	91	57	1	0	33	0	58	53660.515000
+cvc5	strings-exp	WebApp	255	78	156	0	21	0	234	37361.694000
+cvc5	strings-exp	SplitSMT	508	173	128	9	184	14	301	223805.036000

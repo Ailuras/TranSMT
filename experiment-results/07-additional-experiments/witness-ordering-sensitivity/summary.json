@@ -1,0 +1,261 @@
+{
+  "benchmark_population": 2854,
+  "note": "Evaluates interaction-priority (witness-default), traversal order (witness-traversal), and five seeded random shuffles (seeds 17, 101, 2027, 104729, 20261027). The 500 RNA UNSAT files execute a trailing (get-model) command after UNSAT; recovered_post_unsat_model_errors reflects those UNSAT verdicts already recorded prior to the post-UNSAT model-request error.",
+  "configurations": {
+    "witness-default": {
+      "counts": {
+        "UNSAT": 1566,
+        "UNKNOWN": 359,
+        "SAT": 888,
+        "TIMEOUT": 33,
+        "ERROR": 8
+      },
+      "by_family": {
+        "PCP": {
+          "UNSAT": 754,
+          "UNKNOWN": 246
+        },
+        "RNA": {
+          "SAT": 500,
+          "UNSAT": 500
+        },
+        "Transducer+": {
+          "SAT": 82,
+          "UNSAT": 9
+        },
+        "WebApp": {
+          "SAT": 97,
+          "UNSAT": 158
+        },
+        "Split": {
+          "SAT": 209,
+          "UNKNOWN": 113,
+          "UNSAT": 145,
+          "TIMEOUT": 33,
+          "ERROR": 8
+        }
+      },
+      "recovered_post_unsat_model_errors": 500
+    },
+    "witness-random-101": {
+      "counts": {
+        "UNSAT": 1566,
+        "UNKNOWN": 359,
+        "SAT": 886,
+        "TIMEOUT": 34,
+        "ERROR": 9
+      },
+      "by_family": {
+        "PCP": {
+          "UNSAT": 754,
+          "UNKNOWN": 246
+        },
+        "RNA": {
+          "SAT": 500,
+          "UNSAT": 500
+        },
+        "Transducer+": {
+          "SAT": 80,
+          "UNSAT": 9,
+          "TIMEOUT": 2
+        },
+        "WebApp": {
+          "SAT": 97,
+          "UNSAT": 158
+        },
+        "Split": {
+          "SAT": 209,
+          "UNKNOWN": 113,
+          "UNSAT": 145,
+          "ERROR": 9,
+          "TIMEOUT": 32
+        }
+      },
+      "recovered_post_unsat_model_errors": 500
+    },
+    "witness-random-104729": {
+      "counts": {
+        "UNSAT": 1566,
+        "UNKNOWN": 359,
+        "SAT": 884,
+        "TIMEOUT": 36,
+        "ERROR": 9
+      },
+      "by_family": {
+        "PCP": {
+          "UNSAT": 754,
+          "UNKNOWN": 246
+        },
+        "RNA": {
+          "SAT": 500,
+          "UNSAT": 500
+        },
+        "Transducer+": {
+          "SAT": 78,
+          "UNSAT": 9,
+          "TIMEOUT": 4
+        },
+        "WebApp": {
+          "SAT": 97,
+          "UNSAT": 158
+        },
+        "Split": {
+          "SAT": 209,
+          "UNKNOWN": 113,
+          "UNSAT": 145,
+          "ERROR": 9,
+          "TIMEOUT": 32
+        }
+      },
+      "recovered_post_unsat_model_errors": 500
+    },
+    "witness-random-17": {
+      "counts": {
+        "UNSAT": 1567,
+        "UNKNOWN": 359,
+        "SAT": 883,
+        "TIMEOUT": 35,
+        "ERROR": 10
+      },
+      "by_family": {
+        "PCP": {
+          "UNSAT": 754,
+          "UNKNOWN": 246
+        },
+        "RNA": {
+          "SAT": 500,
+          "UNSAT": 500
+        },
+        "Transducer+": {
+          "SAT": 77,
+          "UNSAT": 9,
+          "TIMEOUT": 4,
+          "ERROR": 1
+        },
+        "WebApp": {
+          "SAT": 97,
+          "UNSAT": 158
+        },
+        "Split": {
+          "SAT": 209,
+          "UNKNOWN": 113,
+          "UNSAT": 146,
+          "ERROR": 9,
+          "TIMEOUT": 31
+        }
+      },
+      "recovered_post_unsat_model_errors": 500
+    },
+    "witness-random-20261027": {
+      "counts": {
+        "UNSAT": 1567,
+        "UNKNOWN": 359,
+        "SAT": 884,
+        "TIMEOUT": 34,
+        "ERROR": 10
+      },
+      "by_family": {
+        "PCP": {
+          "UNSAT": 754,
+          "UNKNOWN": 246
+        },
+        "RNA": {
+          "SAT": 500,
+          "UNSAT": 500
+        },
+        "Transducer+": {
+          "SAT": 78,
+          "UNSAT": 9,
+          "TIMEOUT": 3,
+          "ERROR": 1
+        },
+        "WebApp": {
+          "SAT": 97,
+          "UNSAT": 158
+        },
+        "Split": {
+          "SAT": 209,
+          "UNKNOWN": 113,
+          "UNSAT": 146,
+          "ERROR": 9,
+          "TIMEOUT": 31
+        }
+      },
+      "recovered_post_unsat_model_errors": 500
+    },
+    "witness-random-2027": {
+      "counts": {
+        "UNSAT": 1567,
+        "UNKNOWN": 359,
+        "SAT": 879,
+        "TIMEOUT": 38,
+        "ERROR": 11
+      },
+      "by_family": {
+        "PCP": {
+          "UNSAT": 754,
+          "UNKNOWN": 246
+        },
+        "RNA": {
+          "SAT": 500,
+          "UNSAT": 500
+        },
+        "Transducer+": {
+          "SAT": 73,
+          "UNSAT": 9,
+          "TIMEOUT": 7,
+          "ERROR": 2
+        },
+        "WebApp": {
+          "SAT": 97,
+          "UNSAT": 158
+        },
+        "Split": {
+          "SAT": 209,
+          "UNKNOWN": 113,
+          "UNSAT": 146,
+          "ERROR": 9,
+          "TIMEOUT": 31
+        }
+      },
+      "recovered_post_unsat_model_errors": 500
+    },
+    "witness-traversal": {
+      "counts": {
+        "UNSAT": 1567,
+        "UNKNOWN": 359,
+        "SAT": 879,
+        "TIMEOUT": 38,
+        "ERROR": 11
+      },
+      "by_family": {
+        "PCP": {
+          "UNSAT": 754,
+          "UNKNOWN": 246
+        },
+        "RNA": {
+          "SAT": 500,
+          "UNSAT": 500
+        },
+        "Transducer+": {
+          "SAT": 73,
+          "UNSAT": 9,
+          "TIMEOUT": 7,
+          "ERROR": 2
+        },
+        "WebApp": {
+          "SAT": 97,
+          "UNSAT": 158
+        },
+        "Split": {
+          "SAT": 209,
+          "UNKNOWN": 113,
+          "UNSAT": 146,
+          "ERROR": 9,
+          "TIMEOUT": 31
+        }
+      },
+      "recovered_post_unsat_model_errors": 500
+    }
+  }
+}

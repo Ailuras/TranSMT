@@ -1,0 +1,55 @@
+config	family	source_path	exit_code	wall_seconds	cause
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0053.smt2	1	0.048	non-standard (RegEx String) sort; normalize to RegLan
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0024.smt2	1	0.051	declaration shadows theory symbol to_int; rename user function
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0030.smt2	1	0.052	declaration shadows theory symbol to_int; rename user function
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0031.smt2	1	0.046	declaration shadows theory symbol str.to_int; rename user function
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0039.smt2	1	0.347	declaration shadows theory symbol to_int; rename user function
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0043.smt2	1	0.292	non-standard (RegEx String) sort; normalize to RegLan
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0044.smt2	1	0.216	declaration shadows theory symbol to_int; rename user function
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0046.smt2	1	0.04	non-standard (RegEx String) sort; normalize to RegLan
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0049.smt2	1	0.047	non-standard (RegEx String) sort; normalize to RegLan
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0063.smt2	1	0.041	declaration shadows theory symbol to_int; rename user function
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0067.smt2	1	0.048	declaration shadows theory symbol to_int; rename user function
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0071.smt2	1	0.04	declaration shadows theory symbol to_int; rename user function
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0081.smt2	1	0.049	non-standard (RegEx String) sort; normalize to RegLan
+full-cvc5	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0083.smt2	1	0.06	non-standard (RegEx String) sort; normalize to RegLan
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0053.smt2	0	3.099	non-standard (RegEx String) sort; normalize to RegLan
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0024.smt2	0	2.482	declaration shadows theory symbol to_int; rename user function
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0030.smt2	0	2.102	declaration shadows theory symbol to_int; rename user function
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0039.smt2	0	3.11	declaration shadows theory symbol to_int; rename user function
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0043.smt2	0	2.855	non-standard (RegEx String) sort; normalize to RegLan
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0044.smt2	0	2.781	declaration shadows theory symbol to_int; rename user function
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0046.smt2	0	2.741	non-standard (RegEx String) sort; normalize to RegLan
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0049.smt2	0	2.69	non-standard (RegEx String) sort; normalize to RegLan
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0063.smt2	0	2.126	declaration shadows theory symbol to_int; rename user function
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0071.smt2	0	2.794	declaration shadows theory symbol to_int; rename user function
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0081.smt2	0	2.589	non-standard (RegEx String) sort; normalize to RegLan
+full-ostrich	SplitSMT	benchmarks/SplitSMT/Constructed/application-scenarios/scenario_0083.smt2	0	2.769	non-standard (RegEx String) sort; normalize to RegLan
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/10794.smt2	0	3.13	unsupported undeclared floating-point sort
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/20200.smt2	0	2.123	unsupported undeclared floating-point sort
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/21345.smt2	0	2.454	unsupported undeclared floating-point sort
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/21382.smt2	0	2.981	unsupported undeclared floating-point sort
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/40692.smt2	0	2.718	unsupported undeclared floating-point sorts
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/437.smt2	0	2.224	unsupported undeclared floating-point sort
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/4762.smt2	0	2.911	undeclared symbol in input
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/4935.smt2	0	3.126	unsupported undeclared floating-point sort
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/5844.smt2	0	3.05	unsupported undeclared floating-point sort
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/650.smt2	0	2.814	unsupported undeclared floating-point sort
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/awesome/768.smt2	0	2.74	unsupported undeclared floating-point sort
+full-ostrich	SplitSMT	benchmarks/SplitSMT/JavaProgramPaths/top20_gh/4906.smt2	0	2.387	unsupported undeclared floating-point sort
+full-z3-noodler	SplitSMT	benchmarks/SplitSMT/Constructed/basic/basic_0100.smt2	134	347.173	std::bad_alloc
+full-z3-noodler	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0078.smt2	134	322.672	std::bad_alloc
+full-transmt	SplitSMT	benchmarks/SplitSMT/Constructed/basic/basic_0100.smt2	134	226.533623	std::bad_alloc
+full-transmt	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0078.smt2	134	274.305089	std::bad_alloc
+ablation-no-pcp	SplitSMT	benchmarks/SplitSMT/Constructed/basic/basic_0100.smt2	134	216.475351	std::bad_alloc
+ablation-no-pcp	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0078.smt2	134	180.43788	std::bad_alloc
+ablation-no-parikh	SplitSMT	benchmarks/SplitSMT/Constructed/basic/basic_0100.smt2	134	216.83461	std::bad_alloc
+ablation-no-parikh	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0078.smt2	134	293.150053	std::bad_alloc
+ablation-no-factor	SplitSMT	benchmarks/SplitSMT/Constructed/basic/basic_0100.smt2	134	219.743309	std::bad_alloc
+ablation-no-factor	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0078.smt2	134	268.24105	std::bad_alloc
+ablation-no-witness	SplitSMT	benchmarks/SplitSMT/Constructed/basic/basic_0100.smt2	134	248.246014	std::bad_alloc
+ablation-no-witness	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0078.smt2	134	216.027461	std::bad_alloc
+ablation-no-path	SplitSMT	benchmarks/SplitSMT/Constructed/basic/basic_0100.smt2	134	224.993525	std::bad_alloc
+ablation-no-path	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0078.smt2	134	266.901544	std::bad_alloc
+ablation-no-local	SplitSMT	benchmarks/SplitSMT/Constructed/basic/basic_0100.smt2	134	227.298505	std::bad_alloc
+ablation-no-local	SplitSMT	benchmarks/SplitSMT/Constructed/compound/compound_0078.smt2	134	285.76417	std::bad_alloc

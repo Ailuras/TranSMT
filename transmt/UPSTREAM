@@ -1,0 +1,9 @@
+Repository: https://github.com/VeriFIT/z3-noodler.git
+Revision: 859a0eddc70954a2526a00e093d146ace93d996a
+Revision date: 2026-07-16T11:55:25+02:00
+Imported: 2026-07-19
+
+This is a source-only CMake import for the z3 executable and libz3. Git
+metadata, tests, examples, documentation, CI/container files, release tooling,
+and optional language bindings were removed. LICENSE.md and LICENSE_Z3.txt are
+preserved. CMake retains the upstream pinned MATA dependency v1.32.33.

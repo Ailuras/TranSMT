@@ -1,0 +1,7 @@
+solver	profile	family	total	sat	unsat	unknown	timeout	error	decided	total_wall_seconds
+transmt	no-witness	ALL	2854	846	1567	359	80	2	2413	101990.593538
+transmt	no-witness	PCP	1000	0	754	246	0	0	754	171.159859
+transmt	no-witness	RNA	1000	500	500	0	0	0	1000	226.716303
+transmt	no-witness	Transducer+	91	40	9	0	42	0	49	53993.274506
+transmt	no-witness	WebApp	255	97	158	0	0	0	255	104.592736
+transmt	no-witness	SplitSMT	508	209	146	113	38	2	355	47494.850134

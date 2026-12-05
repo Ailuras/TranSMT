@@ -1,0 +1,13 @@
+unsat
+(:max-memory                     19.74
+ :memory                         18.18
+ :num-allocs                     438876
+ :rlimit-count                   23178
+ :time                           0.06
+ :total-time                     0.05
+ :transmt-factor-attempted       1
+ :transmt-factor-consumed        1
+ :transmt-factor-produced        1
+ :transmt-factor-recognized      1
+ :transmt-pcp-kgram-abstractions 1
+ :transmt-pcp-kgram-conflict     1)

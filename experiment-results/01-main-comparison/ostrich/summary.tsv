@@ -1,0 +1,7 @@
+solver	profile	family	total	sat	unsat	unknown	timeout	error	decided	total_wall_seconds
+ostrich	default	ALL	2854	726	820	2	1282	24	1546	1571936.994000
+ostrich	default	PCP	1000	0	0	0	1000	0	0	1201699.510000
+ostrich	default	RNA	1000	500	500	0	0	0	1000	15662.389000
+ostrich	default	Transducer+	91	45	1	0	45	0	46	57690.962000
+ostrich	default	WebApp	255	28	150	0	77	0	178	95075.321000
+ostrich	default	SplitSMT	508	153	169	2	160	24	322	201808.812000
